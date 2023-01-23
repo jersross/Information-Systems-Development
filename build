@@ -32,8 +32,8 @@ CREATE TABLE user (
     token varchar(255) NOT NULL DEFAULT '',
     password varchar(200) NOT NULL DEFAULT '',
     session varchar(200) NOT NULL DEFAULT '',
-    user_type varchar(200) NOT NULL DEFAULT 'STUDENT',
-    profile_picture VARBINARY(max),
+    user_type varchar(200) NOT NULL DEFAULT "STUDENT",
+    profile_picture VARBINARY(Max),
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
