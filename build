@@ -79,7 +79,7 @@ CREATE TABLE messages (
     realtor_fname varchar(128) NOT NULL DEFAULT '',
     realtor_lname varchar(128) NOT NULL DEFAULT '',
     listing varchar(128) DEFAULT '',
-    body varchar DEFAULT NULL,
+    body varchar(21844) DEFAULT NULL,
     PRIMARY KEY (id),
     FOREIGN KEY (studentID) REFERENCES user(id),
     FOREIGN KEY (realtorID) REFERENCES user(id)
@@ -108,7 +108,7 @@ CREATE TABLE map (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE favorite_listings (
-    userid int(11) NOT NULL DEFAULT '',
+    userid int(11) NOT NULL,
     locationid int(11) NOT NULL,
     listingid int(11) NOT NULL,
     favorite varchar(25) NOT NULL DEFAULT '',
