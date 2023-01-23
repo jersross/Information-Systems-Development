@@ -1,9 +1,9 @@
 DROP TABLE IF EXISTS 'listing_log';
 DROP TABLE IF EXISTS 'favorite_listings';
-DROP TABLE IF EXISTS 'realtor';
-DROP TABLE IF EXISTS 'message';
-DROP TABLE IF EXISTS 'listing_image';
 DROP TABLE IF EXISTS 'map';
+DROP TABLE IF EXISTS 'listing_image';
+DROP TABLE IF EXISTS 'message';
+DROP TABLE IF EXISTS 'realtor';
 DROP TABLE IF EXISTS 'user';
 DROP TABLE IF EXISTS 'listing';
 DROP TABLE IF EXISTS 'preferences';
