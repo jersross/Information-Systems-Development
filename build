@@ -74,10 +74,10 @@ CREATE TABLE messages (
     id int(11) NOT NULL AUTO_INCREMENT,
     student_fname varchar(128) NOT NULL DEFAULT '',
     student_lname varchar(128) NOT NULL DEFAULT '',
-    studentID int(11) NOT NULL AUTO_INCREMENT,
+    studentID int(11) NOT NULL,
     realtor_fname varchar(128) NOT NULL DEFAULT '',
     realtor_lname varchar(128) NOT NULL DEFAULT '',
-    realtorID int(11) NOT NULL AUTO_INCREMENT,
+    realtorID int(11) NOT NULL,
     listing varchar(128) DEFAULT '',
     body varchar DEFAULT NULL,
     PRIMARY KEY (id),
@@ -87,7 +87,7 @@ CREATE TABLE messages (
 
 CREATE TABLE listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
-    listingid int(11) NOT NULL AUTO_INCREMENT,
+    listingid int(11) NOT NULL,
     image_file longblob NOT NULL DEFAULT "",
     image_name varchar(128) DEFAULT '',
     PRIMARY KEY(id),
@@ -96,7 +96,7 @@ CREATE TABLE listing_image (
 
 CREATE TABLE map (
     id int(11) NOT NULL AUTO_INCREMENT, 
-    listing_id int(11) NOT NULL AUTO_INCREMENT,
+    listing_id int(11) NOT NULL,
     address varchar(128) NOT NULL DEFAULT '',
     city varchar(64) NOT NULL DEFAULT '',
     state char(2) NOT NULL DEFAULT '',
@@ -109,7 +109,7 @@ CREATE TABLE map (
 
 CREATE TABLE favorite_listings (
     locationid int(11) NOT NULL AUTO_INCREMENT,
-    listingid int(11) NOT NULL AUTO_INCREMENT,
+    listingid int(11) NOT NULL,
     favorite varchar(25) NOT NULL DEFAULT '',
     location int(11) NOT NULL,
     FOREIGN KEY (locationid) REFERENCES map(id),
