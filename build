@@ -80,8 +80,8 @@ CREATE TABLE messages (
     realtorID int(11) NOT NULL AUTO_INCREMENT,
     listing varchar(128) DEFAULT '',
     body varchar DEFAULT NULL,
-    FOREIGN KEY (studentID) REFERENCES user(id),
-    FOREIGN KEY (realtorID) REFERENCES user(id),
+    FOREIGN KEY (studentID) REFERENCES `user`(id),
+    FOREIGN KEY (realtorID) REFERENCES `user`(id),
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
@@ -90,7 +90,7 @@ CREATE TABLE listing_image (
     listingid int(11) NOT NULL AUTO_INCREMENT,
     image_file longblob NOT NULL DEFAULT "",
     image_name varchar(128) DEFAULT '',
-    FOREIGN KEY (listingid) REFERENCES listing(id),
+    FOREIGN KEY (listingid) REFERENCES `listing`(id),
     PRIMARY KEY(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
