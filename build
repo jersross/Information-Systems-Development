@@ -1,0 +1,107 @@
+DROP TABLE IF EXISTS 'user';
+DROP TABLE IF EXISTS 'registration';
+DROP TABLE IF EXISTS 'realtor';
+DROP TABLE IF EXISTS 'listing';
+DROP TABLE IF EXISTS 'preferences';
+DROP TABLE IF EXISTS 'message';
+DROP TABLE IF EXISTS 'listing_image';
+DROP TABLE IF EXISTS 'map';
+
+
+CREATE TABLE IF NOT EXISTS 'user' (
+    id int(11) NOT NULL AUTO_INCREMENT,
+    email varchar(128) NOT NULL DEFAULT '',
+    first_name varchar(50) NOT NULL DEFAULT '',
+    last_name varchar(50) NOT NULL DEFAULT '', 
+    verifiedEmail int(11) NOT NULL DEFAULT 0,
+    token varchar(255) NOT NULL DEFAULT '',
+    password varchar(200) NOT NULL DEFAULT '',
+    session varchar(200) NOT NULL DEFAULT '',
+    user_type varchar(200) NOT NULL DEFAULT 'STUDENT',
+    profile_picture VARBINARY(max),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'realtor' (
+    userid int(11) NOT NULL AUTO_INCREMENT,
+    address varchar(128) NOT NULL DEFAULT '',
+    city varchar(64) NOT NULL DEFAULT '',
+    state char(2) NOT NULL DEFAULT '',
+    zip char(5) NOT NULL DEFAULT '',
+    phone char(10) DEFAULT NULL,
+    company varchar(128) DEFAULT NULL,
+    profile_picture VARBINARY(max),
+    FOREIGN KEY (userid) REFERENCES user(id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'listing' (
+    id int(11) NOT NULL AUTO_INCREMENT,
+    listingname varchar(128) DEFAULT NULL,
+    bedrooms varchar(50) NOT NULL DEFAULT '',
+    bathrooms varchar(50) NOT NULL DEFAULT '',
+    squareft varchar(50) NOT NULL DEFAULT '',
+    description varchar(256) DEFAULT NULL,
+    listingtype varchar(50) NOT NULL DEFAULT '',
+    PRIMARY KEY(id) 
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'preferences' (
+    id int(11) NOT NULL AUTO_INCREMENT,
+    listingname varchar(128) DEFAULT '',
+    bedrooms varchar(50) NOT NULL DEFAULT '',
+    bathrooms varchar(50) NOT NULL DEFAULT '',
+    squareft varchar(50) NOT NULL DEFAULT '',
+    description varchar(256) DEFAULT '',
+    listingtype varchar(50) NOT NULL DEFAULT '',
+    PRIMARY KEY(id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'message' (
+    id int(11) NOT NULL AUTO_INCREMENT,
+    student_fname varchar(128) NOT NULL DEFAULT '',
+    student_lname varchar(128) NOT NULL DEFAULT '',
+    studentID int(11) NOT NULL AUTO_INCREMENT,
+    realtor_fname varchar(128) NOT NULL DEFAULT '',
+    realtor_lname varchar(128) NOT NULL DEFAULT '',
+    realtorID int(11) NOT NULL AUTO_INCREMENT,
+    listing varchar(128) DEFAULT '',
+    body varchar DEFAULT NULL,
+    FOREIGN KEY (studentID) REFERENCES user(id),
+    FOREIGN KEY (realtorID) REFERENCES user(id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'listing_image' (
+    id int(11) NOT NULL AUTO_INCREMENT,
+    image_file VARBINARY(max) NOT NULL DEFAULT "",
+    image_name varchar(128) DEFAULT ''
+    PRIMARY KEY(id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'map' (
+    id int(11) NOT NULL AUTO_INCREMENT, 
+    address varchar(128) NOT NULL DEFAULT '',
+    city varchar(64) NOT NULL DEFAULT '',
+    state char(2) NOT NULL DEFAULT '',
+    zip char(5) NOT NULL DEFAULT '',
+    pin_color varchar(20) NOT NULL DEFAULT ''
+    listing_url varchar (256) NOT NULL DEFAULT '',  
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'favorite_listings' (
+    locationid int(11) NOT NULL AUTO_INCREMENT,
+    listingid int(11) NOT NULL AUTO_INCREMENT,
+    favorite varchar(25) NOT NULL DEFAULT '',
+    location int(11) NOT NULL,
+    FOREIGN KEY (locationid) REFERENCES map(id)
+    FOREIGN KEY (listing) REFERENCES listing(id),
+    FOREIGN KEY (id) REFERENCES user(id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE IF NOT EXISTS 'listing_log' (
+    date_added DATETIME() NOT NULL, 
+    realtorid int(11) NOT NULL,
+    listingid int(11) NOT NULL,
+    FOREIGN KEY (realtorid) REFERENCES user(id),
+    FOREIGN KEY (listingid) REFERENCES listing(id),
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
