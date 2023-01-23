@@ -121,7 +121,7 @@ CREATE TABLE favorite_listings (
 CREATE TABLE listing_log ( 
     realtorid int(11) NOT NULL,
     listingid int(11) NOT NULL,
-    date_added DATETIME() NOT NULL DEFAULT '',
+    date_added DATETIME NOT NULL DEFAULT '',
     FOREIGN KEY (realtorid) REFERENCES user(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
