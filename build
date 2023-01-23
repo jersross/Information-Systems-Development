@@ -1,13 +1,16 @@
-DROP TABLE IF EXISTS 'user';
-DROP TABLE IF EXISTS 'registration';
+DROP TABLE IF EXISTS 'listing_log';
+DROP TABLE IF EXISTS 'favorite_listings';
 DROP TABLE IF EXISTS 'realtor';
-DROP TABLE IF EXISTS 'listing';
-DROP TABLE IF EXISTS 'preferences';
 DROP TABLE IF EXISTS 'message';
 DROP TABLE IF EXISTS 'listing_image';
 DROP TABLE IF EXISTS 'map';
-DROP TABLE IF EXISTS 'favorite_listings';
-DROP TABLE IF EXISTS 'listing_log';
+DROP TABLE IF EXISTS 'user';
+DROP TABLE IF EXISTS 'listing';
+DROP TABLE IF EXISTS 'preferences';
+
+
+
+
 
 
 CREATE TABLE 'user' (
@@ -74,19 +77,23 @@ CREATE TABLE IF NOT EXISTS 'message' (
 
 CREATE TABLE IF NOT EXISTS 'listing_image' (
     id int(11) NOT NULL AUTO_INCREMENT,
+    listingid int(11) NOT NULL AUTO_INCREMENT,
     image_file VARBINARY(max) NOT NULL DEFAULT "",
-    image_name varchar(128) DEFAULT ''
+    image_name varchar(128) DEFAULT '',
+    FOREIGN KEY (listingid) REFERENCES listing(id),
     PRIMARY KEY(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE IF NOT EXISTS 'map' (
     id int(11) NOT NULL AUTO_INCREMENT, 
+    listingid int(11) NOT NULL AUTO_INCREMENT,
     address varchar(128) NOT NULL DEFAULT '',
     city varchar(64) NOT NULL DEFAULT '',
     state char(2) NOT NULL DEFAULT '',
     zip char(5) NOT NULL DEFAULT '',
     pin_color varchar(20) NOT NULL DEFAULT ''
     listing_url varchar (256) NOT NULL DEFAULT '',  
+    FOREIGN KEY (listingid) REFERENCES listing(id),
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
