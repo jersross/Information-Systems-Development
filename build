@@ -72,12 +72,12 @@ CREATE TABLE preferences (
 
 CREATE TABLE messages (
     id int(11) NOT NULL AUTO_INCREMENT,
+    studentID int(11) NOT NULL,
+    realtorID int(11) NOT NULL,
     student_fname varchar(128) NOT NULL DEFAULT '',
     student_lname varchar(128) NOT NULL DEFAULT '',
-    studentID int(11) NOT NULL,
     realtor_fname varchar(128) NOT NULL DEFAULT '',
     realtor_lname varchar(128) NOT NULL DEFAULT '',
-    realtorID int(11) NOT NULL,
     listing varchar(128) DEFAULT '',
     body varchar DEFAULT NULL,
     PRIMARY KEY (id),
@@ -108,19 +108,20 @@ CREATE TABLE map (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE favorite_listings (
-    locationid int(11) NOT NULL AUTO_INCREMENT,
+    userid int(11) NOT NULL DEFAULT '',
+    locationid int(11) NOT NULL,
     listingid int(11) NOT NULL,
     favorite varchar(25) NOT NULL DEFAULT '',
     location int(11) NOT NULL,
     FOREIGN KEY (locationid) REFERENCES map(id),
-    FOREIGN KEY (listing) REFERENCES listing(id),
-    FOREIGN KEY (id) REFERENCES user(id)
+    FOREIGN KEY (listingid) REFERENCES listing(id),
+    FOREIGN KEY (userid) REFERENCES user(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE listing_log (
-    date_added DATETIME() NOT NULL, 
+CREATE TABLE listing_log ( 
     realtorid int(11) NOT NULL,
     listingid int(11) NOT NULL,
+    date_added DATETIME() NOT NULL DEFAULT '',
     FOREIGN KEY (realtorid) REFERENCES user(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
