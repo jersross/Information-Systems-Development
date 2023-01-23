@@ -23,7 +23,7 @@ DROP TABLE IF EXISTS preferences;
 
 
 
-CREATE TABLE 'user' (
+CREATE TABLE user (
     id int(11) NOT NULL AUTO_INCREMENT,
     email varchar(128) NOT NULL DEFAULT '',
     first_name varchar(50) NOT NULL DEFAULT '',
@@ -37,7 +37,7 @@ CREATE TABLE 'user' (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'realtor' (
+CREATE TABLE IF NOT EXISTS realtor (
     userid int(11) NOT NULL AUTO_INCREMENT,
     address varchar(128) NOT NULL DEFAULT '',
     city varchar(64) NOT NULL DEFAULT '',
@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS 'realtor' (
     FOREIGN KEY (userid) REFERENCES user(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'listing' (
+CREATE TABLE IF NOT EXISTS listing (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingname varchar(128) DEFAULT NULL,
     bedrooms varchar(50) NOT NULL DEFAULT '',
@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS 'listing' (
     PRIMARY KEY(id) 
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'preferences' (
+CREATE TABLE IF NOT EXISTS preferences (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingname varchar(128) DEFAULT '',
     bedrooms varchar(50) NOT NULL DEFAULT '',
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS 'preferences' (
     PRIMARY KEY(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'messages' (
+CREATE TABLE IF NOT EXISTS messages (
     id int(11) NOT NULL AUTO_INCREMENT,
     student_fname varchar(128) NOT NULL DEFAULT '',
     student_lname varchar(128) NOT NULL DEFAULT '',
@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS 'messages' (
     FOREIGN KEY (realtorID) REFERENCES user(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'listing_image' (
+CREATE TABLE IF NOT EXISTS listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL AUTO_INCREMENT,
     image_file VARBINARY(max) NOT NULL DEFAULT "",
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS 'listing_image' (
     PRIMARY KEY(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'map' (
+CREATE TABLE IF NOT EXISTS map (
     id int(11) NOT NULL AUTO_INCREMENT, 
     listingid int(11) NOT NULL AUTO_INCREMENT,
     address varchar(128) NOT NULL DEFAULT '',
@@ -107,7 +107,7 @@ CREATE TABLE IF NOT EXISTS 'map' (
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'favorite_listings' (
+CREATE TABLE IF NOT EXISTS favorite_listings (
     locationid int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL AUTO_INCREMENT,
     favorite varchar(25) NOT NULL DEFAULT '',
@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS 'favorite_listings' (
     FOREIGN KEY (id) REFERENCES user(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
-CREATE TABLE IF NOT EXISTS 'listing_log' (
+CREATE TABLE IF NOT EXISTS listing_log (
     date_added DATETIME() NOT NULL, 
     realtorid int(11) NOT NULL,
     listingid int(11) NOT NULL,
