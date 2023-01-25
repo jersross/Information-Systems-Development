@@ -1,5 +1,5 @@
 .navbar {
-    background-color: #F0EAD6;
+    background-color: lightgray;
 }
 
 .navbar a{
@@ -8,7 +8,9 @@
     font-size: 16px;
     color: #990000;
 }
-
+.body {
+    background-color: #F0EAD6;
+}
 .navbar a:hover{
     background-color: #990000;
     color: #EEEDEB;
@@ -19,7 +21,11 @@
     color: #EEEDEB;
 }
 .container .form{
-    background-color: #990000;
+    color: #990000;
     border-radius: 5px;
     box-shadow: 0 4px 8px 0 rgba(0,0,0, 0.2), 0 6px 20px 0 rgba(0,0,0, 0.19);
+}
+.container .form form .button {
+    background: white;
+    font-weight: bold;
 }
