@@ -29,6 +29,20 @@ require_once "connection.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    
+    <div class = "Container">
+        <div class = "row">
+            <div class = "col-6 form">
+                <form action = "home.php" method = "POST" autocomplete = "">
+                    <h2 class = text-center>Off-Campus Listings!</h2>
+            </div>
+            <div class = "col-6 form">
+                <form action = "home.php" method = "POST" autocomplete = "">
+                    <h2 class = text-center>On-Campus Listings!</h2>
+            </div>
+
+            
+                
+
+
 </body>
 </html>
