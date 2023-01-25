@@ -39,6 +39,8 @@ require_once "connection.php";
                 <form action = "home.php" method = "POST" autocomplete = "">
                     <h2 class = text-center>On-Campus Listings!</h2>
             </div>
+        </div>
+    </div>
 
             
                 
