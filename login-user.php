@@ -20,7 +20,7 @@
         <?php } else{ ?>
             <a class ="btn" href = "private.php">Private</a>
             <a href="public.php" class="btn">Public</a>
-            <a href = "logout-user.php" class = "btn">Logout </a>
+            <a href = "logout_user.php" class = "btn">Logout </a>
         <?php } ?>
     </div>
     <div class="container">

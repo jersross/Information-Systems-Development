@@ -33,7 +33,10 @@ require_once "connection.php";
         <div class = "row">
             <div class = "col-6 form">
                 <form action = "home.php" method = "POST" autocomplete = "">
-                    <h2 class = text-center>Off-Campus Listings!</h2>
+                    <a class = "form-control button" href="off-campus.php"><h2 class = text-center>Off-Campus Listings!</h2></a>
+                    <div class = "form-group">
+                        
+                    </div>
             </div>
             <div class = "col-6 form">
                 <form action = "home.php" method = "POST" autocomplete = "">
