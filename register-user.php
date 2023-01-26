@@ -23,8 +23,8 @@ require_once "user_data.php";
         <?php 
             if (!isset($_SESSION['userid'])){
         ?>
-            <a class = "btn active" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register-user.php">Register Here!</a>
+            <a class = "btn" href = "login-user.php">Login</a>
+            <a class = "btn active" href = "register-user.php">Register Here!</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn" href = "user_profile.php">Profile</a>
@@ -37,6 +37,7 @@ require_once "user_data.php";
                 
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
+                    <h4 class = "text-center login">Register with Google</h4>
                     <?php
                     if (count($errors) > 0){
                         ?>
@@ -50,7 +51,7 @@ require_once "user_data.php";
                         <?php
                     }
                     ?>
-                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
+                    <a class="form-control button login text-center" href="register-user.php">Already a member? Login here!</a>
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
                         data-client_id="YOUR_GOOGLE_CLIENT_ID"
