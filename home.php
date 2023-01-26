@@ -30,7 +30,7 @@ require_once "connection.php";
         <?php } ?>
     </div>
     <div class = "container">
-        <div class = "row justify-content-center">
+        <div class = "row">
             <div class = "col-5 form justify-content-start">
                 <div>
                     <div class="form-control"><a href="off-campus.php"><img class="home-images" src="images/offcampus.png" alt="off-campus.php"></a></div>
