@@ -40,20 +40,18 @@
 .container-home .row .form .button:hover{
     background: lightgray;
 }
-.row.display-flex{
+.row{
     display: flex;
     flex-wrap: wrap;
 }
-.row.display-flex > [class*='col-']{
+.row1> [class*='col-']{
     display: flex;
     flex-direction: column;
 }
 .img-center{
     text-align: center;
 }
-.form .home-images {
-    height: 500px;
-}
+
 .navbar .navbar-brand {
     color: #990000;
     font-weight:bold;
