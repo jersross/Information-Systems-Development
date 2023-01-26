@@ -11,7 +11,7 @@ require_once "connection.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href = "css/styles.css"> 
     <link rel="stylesheet" href = "https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <title>B-town Student Housing Home Page</title>
+    <title>B-Town Student Housing Home Page</title>
 </head>
 <body class="body">
     <div class="navbar">
@@ -36,7 +36,7 @@ require_once "connection.php";
             </div>
         </div>
         <div class = "row justify-content-center">
-            <div class = "col-4 form mx-2">
+            <div class = "md-col-4 sm-col-8 form mx-2">
                 <div class = "form-control d-flex justify-content-center">
                     <a href="off-campus.php"><img class="img-fluid img-center home-images rounded" src="images/offcampus.png" alt="off-campus.php"></a>
                 </div>
@@ -45,7 +45,7 @@ require_once "connection.php";
                 </div>
             </div>
             <div class="col-1"></div>
-            <div class = "col-4 form mx-2">
+            <div class = "md-col-4 sm-col-8 form mx-2">
                 <div class="form-control d-flex justify-content-center">
                     <a href="on-campus.php"><img class="img-fluid img-center home-images rounded" src="images/bloomington.jpg" alt="on-campus.php"></a>
                 </div>
