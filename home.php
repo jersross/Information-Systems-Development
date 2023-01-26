@@ -15,15 +15,14 @@ require_once "connection.php";
 </head>
 <body class="body">
     <div class="navbar">
-        <span class="navbar-brand mb-0 h1">B-town Student Housing</span>
+        <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map </a>
-        <a class = "btn btn" href = "listings.php">Listings</a>
         <a class="btn active" href="home.php"> Home </a>
         <?php 
             if (!isset($_SESSION['userid'])){
         ?>
             <a class = "btn btn" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register.php">Register Here!</a>
+            <a class = "btn btn" href = "register-user.php">Register Here!</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn btn" href = "user_profile.php">Profile</a>
@@ -33,7 +32,7 @@ require_once "connection.php";
     <div class = "container-fluid container-home">
         <div class = "row justify-content-center">
             <div class = "col-8 form mx-2">
-                <h2 class="text-center title">B-town Student Housing</h2>
+                <h2 class="text-center title">B-Town Student Housing</h2>
             </div>
         </div>
         <div class = "row justify-content-center">
