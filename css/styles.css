@@ -32,9 +32,7 @@
     font-weight: bold;
     text-align:center;
 }
-.row{
-    display: flex;
-}
+
 .row.display-flex{
     display: flex;
     flex-wrap: wrap;

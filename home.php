@@ -35,7 +35,7 @@ require_once "connection.php";
                 <div class = "form-control d-flex justify-content-center">
                     <a href="off-campus.php"><img class="img-fluid img-center rounded" src="images/offcampus.png" alt="off-campus.php"></a>
                 </div>
-                <div class="col-10 justify-content-center">
+                <div>
                     <a class = "form-control button d-flex justify-content-center" href="off-campus.php"><h2 class = text-center>Off-Campus Listings</h2></a>
                 </div>
             </div>
