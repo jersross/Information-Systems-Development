@@ -32,7 +32,7 @@ require_once "connection.php";
     <div class = "container-fluid container1">
         <div class = "row">
             <div class = "col-5 form mx-2">
-                <div class = "form-control justify-content-center">
+                <div class = "justify-content-center">
                     <a href="off-campus.php"><img class="img-fluid img-center rounded" src="images/offcampus.png" alt="off-campus.php"></a>
                 </div>
                 <div class="col-10 justify-content-center">
@@ -40,10 +40,10 @@ require_once "connection.php";
                 </div>
             </div>
             <div class = "col-5 form mx-2">
-                <div class="form-control justify-content-center">
+                <div class="justify-content-center">
                     <a href="on-campus.php"><img class="img-fluid img-center rounded " src="images/bloomington.jpg" alt="on-campus.php"></a>
                 </div>
-                <div class="col-10 justify-content-center"> 
+                <div> 
                     <a class = "form-control button d-flex justify-content-center" href="on-campus.php"><h2 class = text-center>On-Campus Listings</h2></a>
                 </div>
             </div>
