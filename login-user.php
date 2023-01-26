@@ -34,8 +34,7 @@
             <div class="col-lg-4 form login-box mx-2">
                 
                 <form action="login-user.php" method = "POST" autocomplete = "">
-                    <h2 class = "text-center login">Login Form </h2>
-                    <h4 class = "text-center login">Login with Google!</h4>
+                    <h2 class = "text-center login">Login with Google!</h2>
                     <?php
                     if (count($errors) > 0){
                         ?>
