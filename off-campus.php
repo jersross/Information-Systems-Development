@@ -17,7 +17,7 @@ require_once "connection.php";
     <div class="navbar">
         <a class="btn btn" href="home.php"> Home </a>
         <a class = "btn btn" href= "map.php">Map </a>
-        <a class = "btn active" href = "listings.php">Listings</a>
+        <a class = "btn active" href = "off-campus.php">Off-Campus Listings</a>
         <?php 
             if (!isset($_SESSION['userid'])){
         ?>
