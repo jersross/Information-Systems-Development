@@ -31,7 +31,7 @@
     </div>
     <div class="container-fluid container-home">
         <div class="row justify-content-center">
-            <div class="col-lg-4 form login-box mx-2">
+            <div class="col-lg-4 form login-box mx-5">
                 
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
@@ -48,7 +48,7 @@
                         <?php
                     }
                     ?>
-                    <div class="link login text-center">Not a member yet? Register here! <a href="register-user.php">Signup now</a></div>
+                    <a class="form-control button text-center" href="register-user.php">Not a member yet? Register here!</a>
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
                         data-client_id="YOUR_GOOGLE_CLIENT_ID"
