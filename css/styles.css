@@ -53,6 +53,7 @@
 }
 .form .home-images {
     height: 500px;
+    max-width: auto;
 }
 .navbar .navbar-brand {
     color: #990000;
