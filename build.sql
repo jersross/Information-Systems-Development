@@ -29,7 +29,7 @@ CREATE TABLE user (
     first_name varchar(50) NOT NULL DEFAULT '',
     last_name varchar(50) NOT NULL DEFAULT '', 
     verifiedEmail int(11) NOT NULL DEFAULT 0,
-    token varchar(255) NOT NULL DEFAULT '',
+    google_id varchar(255) NOT NULL DEFAULT '',
     password varchar(200) NOT NULL DEFAULT '',
     session varchar(200) NOT NULL DEFAULT '',
     user_type varchar(200) NOT NULL DEFAULT "STUDENT",

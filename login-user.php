@@ -1,4 +1,6 @@
-<?php require_once "user_data.php"; ?>
+<?php
+require_once "user-data.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +11,7 @@
     <link rel="stylesheet" href="css/styles.css">
     <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
 	<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-	<script src="https://apis.google.com/js/platform.js" async defer></script>
+	<script src="https://accounts.google.com/gsi/client" async defer></script>
 	<meta name="google-signin-client_id" content="GOOGLE_SIGNIN_CLIENT_ID" >
     <title>Login Page</title>
 </head>

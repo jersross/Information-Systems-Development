@@ -1,7 +1,5 @@
 <?php
-//include config
-require_once "connection.php";
-// require_once "user_data.php";
+require_once "user-data.php";
 ?>
 <!DOCTYPE html>
 <html lang="en">
