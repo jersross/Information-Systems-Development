@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="css/styles.css">
     <title>Login Page</title>
 </head>
-<body>
+<body class= "body">
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-town Student Housing</span>
         <a class="btn btn" href="home.php"> Home </a>
