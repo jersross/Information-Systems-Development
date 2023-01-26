@@ -40,7 +40,7 @@ require_once "connection.php";
                 </div>
             </div>
             <div class = "col-5 form mx-2">
-                <div class="form-control d-flex justify-content-center">
+                <div class="form-control justify-content-center">
                     <a href="on-campus.php"><img class="img-fluid rounded home-images " src="images/bloomington.jpg" alt="on-campus.php"></a>
                 </div>
                 <div>
