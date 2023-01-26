@@ -31,11 +31,11 @@
     </div>
     <div class="container-fluid container-home">
         <div class="row justify-content-center">
-            <div class="col-lg-8 form login-box mx-2">
+            <div class="col-lg-4 form login-box mx-2">
                 
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">Login Form </h2>
-                    <h4 class = "text-center login"> Login with your email and password! </h4>
+                    <h4 class = "text-center login">Login with Google!</h4>
                     <?php
                     if (count($errors) > 0){
                         ?>
@@ -49,15 +49,6 @@
                         <?php
                     }
                     ?>
-                    <div class = "form-group">
-                        <input class = "form-control" type = "email" name = "email" placeholder = "name@gmail.com" required value = "<?php echo $email ?>">
-                    </div>
-                    <div class = "form-group">
-                        <input class="form-control" type="password" name = "password" placeholder = "Password" required>
-                    </div>
-                    <div class="form-group">
-                        <input class = "form-control button" type = "submit" name = "login" value = "Login">
-                    </div>
                     <div class="link login text-center">Not a member yet? Register here! <a href="register-user.php">Signup now</a></div>
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
