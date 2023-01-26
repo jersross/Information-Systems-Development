@@ -30,6 +30,7 @@
 .container .form form .button {
     background: white;
     font-weight: bold;
+    text-align:center;
 }
 .form .form-control .home-images {
     height: 450px;
