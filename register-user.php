@@ -37,7 +37,7 @@ require_once "user_data.php";
                 
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
-                    <h4 class = "text-center login">Register with Google</h4>
+                    <h4 class = "text-center login">Google Registration</h4>
                     <?php
                     if (count($errors) > 0){
                         ?>
@@ -51,7 +51,6 @@ require_once "user_data.php";
                         <?php
                     }
                     ?>
-                    <a class="form-control button login text-center" href="register-user.php">Already a member? Login here!</a>
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
                         data-client_id="YOUR_GOOGLE_CLIENT_ID"
@@ -66,6 +65,7 @@ require_once "user_data.php";
                         data-shape="rectangular"
                         data-logo_alignment="left">
                     </div>
+                    <a class="form-control button login text-center" href="register-user.php">Already a member? Login here!</a>
             </div>
         </div>
     </div>
