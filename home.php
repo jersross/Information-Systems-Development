@@ -32,16 +32,21 @@ require_once "connection.php";
     <div class = "container">
         <div class = "row">
             <div class = "col-5 form text-left">
-                <form action = "home.php" method = "POST" autocomplete = "">
+                <div>
+                    <div class="form-control"><a href="off-campus.php"><img src="images/offcampus.png" class = "home-images" alt="off-campus.php"></a></div>
+                </div>    
+                <div>
                     <a class = "form-control button" href="off-campus.php"><h2 class = text-center>Off-Campus Listings!</h2></a>
-                    <div class = "form-group">
-                    </div>
+                </div>
             </div>
+
             <div class = "col-5 form text-right">
-                <form action = "home.php" method = "POST" autocomplete = "">
+                <div>
+                    <div class="form-control"><a href="on-campus.php"><img src="images/bloomington.png" class = "home-images" alt="on-campus.php"></a></div>
+                </div>
+                <div>
                     <a class = "form-control button" href="on-campus.php"><h2 class = text-center>On-Campus Listings!</h2></a>
-                    <div class = "form-group">
-                    </div>
+                </div>
             </div>
     </div>
 
