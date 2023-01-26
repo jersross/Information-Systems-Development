@@ -30,7 +30,7 @@ require_once "connection.php";
         <?php } ?>
     </div>
     <div class = "container-fluid container1">
-        <div class = "d-flex flex-row justify-content-center mt-5">
+        <div class = "row">
             <div class = "col-5 form mx-2">
                 <div class = "form-control pr-1 d-flex justify-content-center">
                     <a href="off-campus.php"><img class="img-fluid rounded home-images" src="images/offcampus.png" alt="off-campus.php"></a>
