@@ -31,7 +31,7 @@
     </div>
     <div class="container-fluid container-home">
         <div class="row justify-content-center">
-            <div class="col-lg-8 form login mx-2">
+            <div class="col-lg-8 form login-box mx-2">
                 
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">Login Form </h2>
