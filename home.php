@@ -32,7 +32,7 @@ require_once "connection.php";
     <div class = "container-fluid container-home">
         <div class = "row justify-content-center">
             <div class = "col-8 form mx-2">
-                <h2 class="text-center">B-town Student Housing</h2>
+                <h2 class="text-center title">B-town Student Housing</h2>
             </div>
         </div>
         <div class = "row justify-content-center">

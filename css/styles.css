@@ -1,7 +1,9 @@
 .navbar {
     background-color: lightgray;
 }
-
+.title{
+    color:white;
+}
 .navbar a{
     text-align: center;
     padding: 15px 15px;
