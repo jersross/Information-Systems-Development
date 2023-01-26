@@ -20,21 +20,22 @@
     background-color: #990000;
     color: #EEEDEB;
 }
-.container1 .row .form{
+.container .row .form{
     background-color: #990000;
     border-radius: 5px;
     padding: 10px;
     margin-top: 30px;
     box-shadow: 0 4px 8px 0 rgba(0,0,0, 0.2), 0 6px 20px 0 rgba(0,0,0, 0.19);
 }
-.container1 .row .form .button {
-    background: #FFFDD0;
-    color: black;
+.container .row .form .button {
+    background: #ffffff;
+    color: #990000;
+    margin-top: 3px;
     font-weight: bold;
     text-align:center;
     transition: all 0.3s ease;
 }
-.container .form form .button:hover{
+.container1 .row .form .button:hover{
     background: #6b0101;
 }
 .row.display-flex{
