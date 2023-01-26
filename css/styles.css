@@ -48,3 +48,6 @@
 .img-center{
     text-align: center;
 }
+.img-fluid {
+    height: 100%;
+}
