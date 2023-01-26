@@ -31,7 +31,7 @@ require_once "connection.php";
     </div>
     <div class = "container">
         <div class = "row justify-content-center">
-            <div class = "col-5 form text-left">
+            <div class = "col-5 form justify-content-start">
                 <div>
                     <div class="form-control"><a href="off-campus.php"><img class="home-images" src="images/offcampus.png" alt="off-campus.php"></a></div>
                 </div>    
@@ -40,7 +40,7 @@ require_once "connection.php";
                 </div>
             </div>
 
-            <div class = "col-5 form text-right">
+            <div class = "col-5 form justify-content-end">
                 <div>
                     <div class="form-control"><a href="on-campus.php"><img class="home-images" src="images/bloomington.jpg" alt="on-campus.php"></a></div>
                 </div>
