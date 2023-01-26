@@ -28,11 +28,15 @@
     box-shadow: 0 4px 8px 0 rgba(0,0,0, 0.2), 0 6px 20px 0 rgba(0,0,0, 0.19);
 }
 .container .form form .button {
-    background: white;
+    background: #FFFDD0;
+    color: black
     font-weight: bold;
     text-align:center;
+    transition: all 0.3s ease;
 }
-
+.container .form form .button:hover{
+    background: #6b0101;
+}
 .row.display-flex{
     display: flex;
     flex-wrap: wrap;

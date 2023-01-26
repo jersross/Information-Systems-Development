@@ -50,7 +50,7 @@ require_once "connection.php";
         </div>
         <div class = "row justify-content-center mt-2">
             <div class = "col-8 form mx-2">
-                <a class = "form-control button d-flex justify-content-center" href="all-listings.php"><h2 class = text-center>Click here to view all listings</h2></a>
+                <a class = "form-control button d-flex justify-content-center" href="all_listings.php"><h2 class = text-center>Click here to view all listings</h2></a>
             </div>
         </div>
     </div>
