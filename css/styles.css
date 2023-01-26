@@ -38,7 +38,7 @@
     transition: all 0.3s ease;
 }
 .container-home .row .form .button:hover{
-    background: #FFFDD0;
+    background: lightgray;
 }
 .row.display-flex{
     display: flex;
