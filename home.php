@@ -30,12 +30,12 @@ require_once "connection.php";
         <?php } ?>
     </div>
     <div class = "container-fluid container-home">
-        <div class = "row justify-content-center image-row">
-            <div class = "col-8 form mx-2">
+        <div class = "row justify-content-center">
+            <div class = "md-col-8 form mx-2">
                 <h2 class="text-center title">B-Town Student Housing</h2>
             </div>
         </div>
-        <div class = "row justify-content-center row1">
+        <div class = "row justify-content-center">
             <div class = "col-4 form mx-2">
                 <div class = "form-control d-flex justify-content-center">
                     <a href="off-campus.php"><img class="img-fluid img-center home-images rounded" src="images/offcampus.png" alt="off-campus.php"></a>
