@@ -31,7 +31,7 @@ require_once "connection.php";
     </div>
     <div class = "container-fluid container-home">
         <div class = "row justify-content-center">
-            <div class = "md-col-8 form mx-2">
+            <div class = "md-col-8 sm-col-10 form mx-2">
                 <h2 class="text-center title">B-Town Student Housing</h2>
             </div>
         </div>
@@ -44,7 +44,7 @@ require_once "connection.php";
                     <a class = "form-control button d-flex justify-content-center" href="off-campus.php"><h2 class = text-center>Off-Campus Listings</h2></a>
                 </div>
             </div>
-            <div class="col-1"></div>
+            <div class="md-col-1 sm-col-0"></div>
             <div class = "md-col-4 sm-col-8 form mx-2">
                 <div class="form-control d-flex justify-content-center">
                     <a href="on-campus.php"><img class="img-fluid img-center home-images rounded" src="images/bloomington.jpg" alt="on-campus.php"></a>
@@ -55,7 +55,7 @@ require_once "connection.php";
             </div>
         </div>
         <div class = "row justify-content-center mt-2">
-            <div class = "col-8 form mx-2">
+            <div class = "md-col-8 sm-col-10 form mx-2">
                 <a class = "form-control button d-flex justify-content-center" href="all_listings.php"><h2 class = text-center>Click here to view all listings</h2></a>
             </div>
         </div>
