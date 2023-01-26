@@ -11,6 +11,7 @@
 </head>
 <body>
     <div class="navbar" id="navbar">
+        <span class="navbar-brand mb-0 h1">B-town Student Housing</span>
         <a href="home.php" class="btn">Home</a>
         <?php
             if (!isset($_SESSION['email'])){
