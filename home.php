@@ -30,13 +30,13 @@ require_once "connection.php";
         <?php } ?>
     </div>
     <div class = "container">
-        <div class = "row justify-content-center">
+        <div class = "row justify-content-center mt-4">
             <div class = "col-5 form mx-2">
-                <div class = "form-control image1 pr-1 d-flex justify-content-center">
+                <div class = "form-control pr-1 d-flex justify-content-center">
                     <a href="off-campus.php"><img class="img-fluid rounded" src="images/offcampus.png" alt="off-campus.php"></a>
                 </div>
                 <div>
-                    <a class = "form-control button d-flex justify-content-center" href="off-campus.php"><h2 class = text-center>Off-Campus Listings!</h2></a>
+                    <a class = "form-control button d-flex justify-content-center" href="off-campus.php"><h2 class = text-center>Off-Campus Listings</h2></a>
                 </div>
             </div>
 
@@ -45,9 +45,15 @@ require_once "connection.php";
                     <a href="on-campus.php"><img class="img-fluid rounded" src="images/bloomington.jpg" alt="on-campus.php"></a>
                 </div>
                 <div>
-                    <a class = "form-control button d-flex justify-content-center" href="on-campus.php"><h2 class = text-center>On-Campus Listings!</h2></a>
+                    <a class = "form-control button d-flex justify-content-center" href="on-campus.php"><h2 class = text-center>On-Campus Listings</h2></a>
                 </div>
             </div>
+        </div>
+        <div class = "row justify-content-center mt-2">
+            <div class = "col-8 form mx-2">
+                <a class = "form-control button d-flex justify-content-center" href="all-listings.php"><h2 class = text-center>Click here to view all listings</h2></a>
+            </div>
+        </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
