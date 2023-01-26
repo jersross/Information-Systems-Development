@@ -29,7 +29,7 @@ require_once "connection.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class = "container-fluid">
+    <div class = "container-fluid form">
         <div class = "row justify-content-center mt-5">
             <div class = "col-5 form mx-2">
                 <div class = "form-control pr-1 d-flex justify-content-center">
