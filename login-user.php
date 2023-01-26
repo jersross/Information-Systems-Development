@@ -55,7 +55,7 @@
                         data-login_uri="https://your.domain/your_login_endpoint"
                         data-auto_prompt="false">
                     </div>
-                    <div class="g_id_signin"
+                    <div class="g_id_signin login"
                         data-type="standard"
                         data-size="large"
                         data-theme="outline"
