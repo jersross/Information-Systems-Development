@@ -35,7 +35,7 @@ require_once "connection.php";
                 <div>
                     <div class="form-control"><a href="off-campus.php"><img class="home-images" src="images/offcampus.png" alt="off-campus.php"></a></div>
                 </div>    
-                <div>
+                <div class = "text-center">
                     <a class = "form-control button text-center" href="off-campus.php"><h2 class = text-center>Off-Campus Listings!</h2></a>
                 </div>
             </div>
@@ -44,8 +44,8 @@ require_once "connection.php";
                 <div>
                     <div class="form-control"><a href="on-campus.php"><img class="home-images" src="images/bloomington.jpg" alt="on-campus.php"></a></div>
                 </div>
-                <div>
-                    <a class = "form-control button text-center" href="on-campus.php"><h2 class = text-center>On-Campus Listings!</h2></a>
+                <div class = "text-center">
+                    <a class = "form-control button" href="on-campus.php"><h2 class = text-center>On-Campus Listings!</h2></a>
                 </div>
             </div>
     </div>
