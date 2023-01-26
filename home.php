@@ -31,13 +31,13 @@ require_once "connection.php";
     </div>
     <div class = "container">
         <div class = "row">
-            <div class = "col-5 form">
+            <div class = "col-5 form text-left">
                 <form action = "home.php" method = "POST" autocomplete = "">
                     <a class = "form-control button" href="off-campus.php"><h2 class = text-center>Off-Campus Listings!</h2></a>
                     <div class = "form-group">
                     </div>
             </div>
-            <div class = "col-5 form">
+            <div class = "col-5 form text-right">
                 <form action = "home.php" method = "POST" autocomplete = "">
                     <a class = "form-control button" href="on-campus.php"><h2 class = text-center>On-Campus Listings!</h2></a>
                     <div class = "form-group">
