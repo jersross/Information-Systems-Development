@@ -31,7 +31,7 @@ require_once "connection.php";
     </div>
     <div class = "container-fluid container1">
         <div class = "row justify-content-center">
-            <div class = "col-8 mx-2">
+            <div class = "col-8 form mx-2">
                 <h2 class="text-center">B-town Student Housing</h2>
             </div>
         </div>
