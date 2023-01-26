@@ -32,6 +32,6 @@
     font-weight: bold;
     text-align:center;
 }
-.home-images{
-    height: 500px;
+.form-control img{
+    height: 100%;
 }
