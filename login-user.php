@@ -7,6 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+	<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+	<script src="https://apis.google.com/js/platform.js" async defer></script>
+	<meta name="google-signin-client_id" content="GOOGLE_SIGNIN_CLIENT_ID" >
     <title>Login Page</title>
 </head>
 <body class= "body">
@@ -25,9 +29,9 @@
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container">
+    <div class="container-fluid container-home">
         <div class="row justify-content-center">
-            <div class="col-lg-8 form login-form">
+            <div class="col-lg-8 form mx-2">
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center">Login Form </h2>
                     <p class = "text-center"> Login with your email and password! </p>
@@ -45,7 +49,7 @@
                     }
                     ?>
                     <div class = "form-group">
-                        <input class = "form-control" type = "email" name = "email" placeholder = "Email Address" required value = "<?php echo $email ?>">
+                        <input class = "form-control" type = "email" name = "email" placeholder = "name@gmail.com" required value = "<?php echo $email ?>">
                     </div>
                     <div class = "form-group">
                         <input class="form-control" type="password" name = "password" placeholder = "Password" required>
@@ -53,7 +57,21 @@
                     <div class="form-group">
                         <input class = "form-control button" type = "submit" name = "login" value = "Login">
                     </div>
-                    <div class="link login-link text-center">Not a member yet? Signup! <a href="home.php">Signup now</a></div>
+                    <div class="link login-link text-center">Not a member yet? Register here! <a href="home.php">Signup now</a></div>
+                    <script src="https://accounts.google.com/gsi/client" async defer></script>
+                    <div id="g_id_onload"
+                        data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                        data-login_uri="https://your.domain/your_login_endpoint"
+                        data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin"
+                        data-type="standard"
+                        data-size="large"
+                        data-theme="outline"
+                        data-text="sign_in_with"
+                        data-shape="rectangular"
+                        data-logo_alignment="left">
+                    </div>
             </div>
         </div>
     </div>
