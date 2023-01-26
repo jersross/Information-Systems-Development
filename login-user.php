@@ -18,7 +18,7 @@
             if (!isset($_SESSION['userid'])){
         ?>
             <a class = "btn active" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register.php">Register Here!</a>
+            <a class = "btn btn" href = "register-user.php">Register Here!</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn" href = "user_profile.php">Profile</a>
