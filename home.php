@@ -31,7 +31,7 @@ require_once "connection.php";
     </div>
     <div class = "container-fluid container-home">
         <div class = "row justify-content-center">
-            <div class = "col-sm-8 col-md-8 col-lg-10 form mx-2">
+            <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
                 <h2 class="text-center title">B-Town Student Housing</h2>
             </div>
         </div>
@@ -55,7 +55,7 @@ require_once "connection.php";
             </div>
         </div>
         <div class = "row justify-content-center mt-2">
-            <div class = "col-sm-8 col-md-8 col-lg-10 form mx-2">
+            <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
                 <a class = "form-control button d-flex justify-content-center" href="all_listings.php"><h2 class = text-center>Click here to view all listings</h2></a>
             </div>
         </div>
