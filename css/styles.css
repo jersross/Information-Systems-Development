@@ -40,7 +40,7 @@
 .container-home .row .form .button:hover{
     background: lightgray;
 }
-.row{
+.row1{
     display: flex;
     flex-wrap: wrap;
 }
