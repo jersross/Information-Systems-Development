@@ -35,7 +35,7 @@
     text-align:center;
     transition: all 0.3s ease;
 }
-.container1 .row .form .button:hover{
+.container .row .form .button:hover{
     background: #6b0101;
 }
 .row.display-flex{
