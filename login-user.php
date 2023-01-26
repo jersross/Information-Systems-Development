@@ -10,18 +10,19 @@
     <title>Login Page</title>
 </head>
 <body>
-    <div class="navbar" id="navbar">
+    <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-town Student Housing</span>
-        <a href="home.php" class="btn">Home</a>
-        <?php
-            if (!isset($_SESSION['email'])){
+        <a class="btn btn" href="home.php"> Home </a>
+        <a class = "btn btn" href= "map.php">Map </a>
+        <?php 
+            if (!isset($_SESSION['userid'])){
         ?>
             <a class = "btn active" href = "login-user.php">Login</a>
-            <a href="public.php" class="btn">Public</a>
-        <?php } else{ ?>
-            <a class ="btn" href = "private.php">Private</a>
-            <a href="public.php" class="btn">Public</a>
-            <a href = "logout_user.php" class = "btn">Logout </a>
+            <a class = "btn btn" href = "register.php">Register Here!</a>
+        <?php } else { ?>
+            <a class = "btn btn" href= "favorites.php">Favorites </a>
+            <a class = "btn" href = "user_profile.php">Profile</a>
+            <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
     <div class="container">

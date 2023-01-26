@@ -18,12 +18,11 @@ require_once "connection.php";
         <span class="navbar-brand mb-0 h1">B-town Student Housing</span>
         <a class="btn btn" href="home.php"> Home </a>
         <a class = "btn btn" href= "map.php">Map </a>
-        <a class = "btn active" href = "on-campus.php">On-Campus Listings</a>
         <?php 
             if (!isset($_SESSION['userid'])){
         ?>
             <a class = "btn btn" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register.php">Register Here!</a>
+            <a class = "btn active" href = "register.php">Register Here!</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn btn" href = "user_profile.php">Profile</a>
