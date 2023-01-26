@@ -32,6 +32,6 @@
     font-weight: bold;
     text-align:center;
 }
-.image1 .img{
-    height: 100%;
+.home-images{
+    max-height: fit-content;
 }
