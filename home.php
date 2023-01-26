@@ -44,6 +44,7 @@ require_once "connection.php";
                     <a class = "form-control button d-flex justify-content-center" href="off-campus.php"><h2 class = text-center>Off-Campus Listings</h2></a>
                 </div>
             </div>
+            <div class = "col-lg-1"></div>
             <div class = "col-sm-8 col-md-8 col-lg-4 form mx-2">
                 <div class="form-control d-flex justify-content-center">
                     <a href="on-campus.php"><img class="img-fluid img-center home-images rounded" src="images/bloomington.jpg" alt="on-campus.php"></a>
