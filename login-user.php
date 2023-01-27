@@ -64,7 +64,7 @@ require_once "user_data.php";
                         data-type="standard"
                         data-shape="rectangular"
                         data-theme="outline"
-                        data-text="signin_with"
+                        data-text="sign_in_with"
                         data-size="large"
                         data-locale="en-US"
                         data-logo_alignment="left">
