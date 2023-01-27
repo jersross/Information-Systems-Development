@@ -53,16 +53,20 @@ require_once "user_data.php";
                     ?>
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
-                        data-client_id="YOUR_GOOGLE_CLIENT_ID"
-                        data-login_uri="https://your.domain/your_login_endpoint"
+                        data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
+                        data-context="signin"
+                        data-ux_mode="popup"
+                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/user-data.php"
                         data-auto_prompt="false">
                     </div>
-                    <div class="g_id_signin login"
+
+                    <div class="g_id_signin"
                         data-type="standard"
-                        data-size="large"
-                        data-theme="outline"
-                        data-text="sign_in_with"
                         data-shape="rectangular"
+                        data-theme="outline"
+                        data-text="signin_with"
+                        data-size="large"
+                        data-locale="en-US"
                         data-logo_alignment="left">
                     </div>
                     <a class="form-control button login text-center" href="register-user.php">Already a member? Login here!</a>
