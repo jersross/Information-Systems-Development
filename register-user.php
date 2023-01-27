@@ -52,7 +52,7 @@ require_once "user_data.php";
                     }
                     ?>
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
-                    <div id="g_id_onload login"
+                    <div id="g_id_onload form-control button login"
                         data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
                         data-context="signin"
                         data-ux_mode="popup"
@@ -60,11 +60,11 @@ require_once "user_data.php";
                         data-auto_prompt="false">
                     </div>
 
-                    <div class="g_id_signin"
+                    <div class="g_id_signin form-control button login"
                         data-type="standard"
                         data-shape="rectangular"
                         data-theme="outline"
-                        data-text="signin_with"
+                        data-text="signup_with"
                         data-size="large"
                         data-locale="en-US"
                         data-logo_alignment="left">
