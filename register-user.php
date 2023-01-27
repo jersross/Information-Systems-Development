@@ -60,12 +60,13 @@ require_once "user_data.php";
                         data-auto_prompt="false">
                     </div>
 
-                    <div class="g_id_signin button login"
+                    <div class="g_id_signin login"
                         data-type="standard"
                         data-shape="rectangular"
                         data-theme="outline"
                         data-text="signin_with"
                         data-size="large"
+                        data-width = "300px"
                         data-locale="en-US"
                         data-logo_alignment="left">
                     </div>
