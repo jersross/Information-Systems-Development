@@ -69,7 +69,7 @@ require_once "user_data.php";
                         data-locale="en-US"
                         data-logo_alignment="left">
                     </div>
-                    <a class="form-control button login text-center" href="register-user.php">Already a member? Login here!</a>
+                    <a class="form-control button login text-center" href="login-user.php">Already a member? Login here!</a>
             </div>
         </div>
     </div>
