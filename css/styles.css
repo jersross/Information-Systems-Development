@@ -46,14 +46,7 @@
     text-align:center;
     transition: all 0.3s ease;
 }
-.container-home .row .form .g_id_signin {
-    background: #ffffff;
-    color: #990000;
-    margin-top: 3px;
-    font-weight: bold;
-    text-align:center;
-    transition: all 0.3s ease;
-}
+
 .container-home .row .form .button:hover{
     background: lightgray;
 }
