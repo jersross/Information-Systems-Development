@@ -60,7 +60,7 @@ require_once "user_data.php";
                         data-auto_prompt="false">
                     </div>
 
-                    <div class="g_id_signin button login justify-content-center"
+                    <div class="g_id_signin button"
                         data-type="standard"
                         data-shape="rectangular"
                         data-theme="outline"
