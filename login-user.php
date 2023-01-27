@@ -37,6 +37,7 @@ require_once "user_data.php";
                 
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
+                    <h5 class = "text-center login">Google Login and Registration</h5>
                     <?php
                     if (count($errors) > 0){
                         ?>
@@ -59,7 +60,7 @@ require_once "user_data.php";
                         data-auto_prompt="false">
                     </div>
 
-                    <div class="g_id_signin button"
+                    <div class="g_id_signin button login text-center"
                         data-type="standard"
                         data-shape="rectangular"
                         data-theme="outline"
