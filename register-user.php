@@ -52,7 +52,7 @@ require_once "user_data.php";
                     }
                     ?>
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
-                    <div id="g_id_onload"
+                    <div id="g_id_onload login"
                         data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
                         data-context="signin"
                         data-ux_mode="popup"
