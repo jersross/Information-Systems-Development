@@ -31,7 +31,7 @@ require_once "user_data.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container-fluid container-home">
+    <div class="container-fluid container-home" style="margin-top: 50px">
         <div class="row justify-content-center">
             <div class="col-lg-4 form login-box mx-5">
                 
