@@ -1,5 +1,4 @@
 <?php
-<?php
 session_start();
 session_regenerate_id(true);
 $conn = mysqli_connect("db.luddy.indiana.edu","i494f22_team38","my+sql=i494f22_team38","i494f22_team38");
@@ -71,5 +70,7 @@ class User {
         }
     }
     }
-
+// I need to add include user library file, get user profile data from google, intitialize user class, get user profile info, insert or update user data to the databse,
+// add storing user data in session, render user profile data
+// dont need get login url or google login button, we maay need less than i have added so far. 
 ?>
