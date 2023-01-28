@@ -22,7 +22,7 @@ require_once "user_data.php";
             <a class = "btn btn" href = "login-user.php">Login</a>
             <a class = "btn btn" href = "register-user.php">Register Here!</a>
         <?php } else { ?>
-            <a class = "btn btn" href= "favorites.php">Favorites </a>
+            <a class = "btn btn" href= "favorites.php">Favorites</a>
             <a class = "btn btn" href = "user_profile.php">Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
