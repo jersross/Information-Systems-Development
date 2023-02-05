@@ -1,0 +1,4 @@
+Client ID = 1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com
+
+Secret = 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
+redirect = https://cgi.luddy.indiana.edu/home.php 

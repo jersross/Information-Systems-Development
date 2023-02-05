@@ -1,5 +1,6 @@
 <?php
 require_once "user_data.php";
+require_once 'config.php'
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,8 +24,7 @@ require_once "user_data.php";
         <?php 
             if (!isset($_SESSION['userid'])){
         ?>
-            <a class = "btn active" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register-user.php">Register Here!</a>
+            <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn" href = "user_profile.php">Profile</a>
