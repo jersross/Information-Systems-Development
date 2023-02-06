@@ -43,7 +43,7 @@ class User {
                 }
                 $whereSql = " WHERE oauth_provider = '$provider' AND oauth_uid ='$uid'";
                 //updating user data in db
-                $query = "UPDATE user SET '$valSet'.'$whereSQL'";
+                $query = "UPDATE user SET '$valSet'.'$whereSql'";
                 $update_query = mysqli_query($conn,$query);
             }else{
                 //adding time created into the data array
