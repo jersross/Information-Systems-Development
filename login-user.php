@@ -40,34 +40,34 @@ require_once 'config.php';
                     <h2 class = "text-center login">B-Town Student Housing</h2>
                     <h5 class = "text-center login">Google Login and Registration</h5>
                     <?php
-                    if if(isset($_GET['code'])){
-                        authenticate($gClient($_GET['code']);
-                        $_SESSION['token'] = getAccessToken($gClient);
-                        header('Location: '.filter_var(GOOGLE_REDIRECT_URL, FILTER_SANITZE_URL));
-                    }
-                    if(isset($_SESSION['token'])){
-                        setAccessToken($gClient([$_SESSION['token']]));
-                    }
-                    if(getAccessToken($gClient)){
-                        //get user profile data from google
-                        $gpUserProfile = get(userinfo($google_oauthV2));
-                        //initialize user classs
-                        $user - new User();
-                        //getting user profile info
-                        $gpUserData['oauth_uid'] = !empty($gpUserProfile['id'])?$gpUserProfile['id']:'';
-                    }   $gpUserData['first_name'] = !empty($gpUserProfile['given_name'])?$gpUserProfile['given_name']:'';
-                        $gpUserData['last_name'] = !empty($gpUserProfile['family_name'])?$gpUserProfile['family_name']:'';
-                        $gpUserData['email'] = !empty($gpUserProfile['email'])?$gpUserProfile['email']:'';
-                        $gpUserData['gender'] = !empty($gpUserProfile['gender'])?$gpUserProfile['gender']:'';
-                        $gpUserData['locale'] = !empty($gpUserProfile['locale'])?$gpUserProfile['locale']:'';
-                        $gpUserData['picture'] = !empty($gpUserProfile['picture'])?$gpUserProfile['picture']:'';
+                        if(isset($_GET['code'])){
+                            authenticate($gClient($_GET['code']);
+                            $_SESSION['token'] = getAccessToken($gClient);
+                            header('Location: '.filter_var(GOOGLE_REDIRECT_URL, FILTER_SANITZE_URL));
+                        }
+                        if(isset($_SESSION['token'])){
+                            setAccessToken($gClient([$_SESSION['token']]));
+                        }
+                        if(getAccessToken($gClient)){
+                            //get user profile data from google
+                            $gpUserProfile = get(userinfo($google_oauthV2));
+                            //initialize user classs
+                            $user - new User();
+                            //getting user profile info
+                            $gpUserData['oauth_uid'] = !empty($gpUserProfile['id'])?$gpUserProfile['id']:'';
+                        }   $gpUserData['first_name'] = !empty($gpUserProfile['given_name'])?$gpUserProfile['given_name']:'';
+                            $gpUserData['last_name'] = !empty($gpUserProfile['family_name'])?$gpUserProfile['family_name']:'';
+                            $gpUserData['email'] = !empty($gpUserProfile['email'])?$gpUserProfile['email']:'';
+                            $gpUserData['gender'] = !empty($gpUserProfile['gender'])?$gpUserProfile['gender']:'';
+                            $gpUserData['locale'] = !empty($gpUserProfile['locale'])?$gpUserProfile['locale']:'';
+                            $gpUserData['picture'] = !empty($gpUserProfile['picture'])?$gpUserProfile['picture']:'';
 
-                        //insert or update user date to db
-                        $gpUserData['oauth_provider'] = 'google';
-                        $userData = checkUser($user, $gpUserData);
-                        //storing user data in the session
-                        $_SESSION['userData'] = $userData;
-                        //note: render user profile data will go on create profile
+                            //insert or update user date to db
+                            $gpUserData['oauth_provider'] = 'google';
+                            $userData = checkUser($user, $gpUserData);
+                            //storing user data in the session
+                            $_SESSION['userData'] = $userData;
+                            //note: render user profile data will go on create profile
 
                     ?> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
