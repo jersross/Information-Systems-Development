@@ -40,10 +40,10 @@ if(isset($_GET['code'])){
     }
     //save user data into session
     $_SESSION['user_token'] = $token;
-    } else {
-        if (!isset($_SESSION['user_token'])){
-            header('Location: index.php'); 
-            die();
+}   else {
+    if (!isset($_SESSION['user_token'])){
+        header('Location: index.php'); 
+        die();
     }
     //checking is user exists in db
     $sql = "SELECT * FROM user WHERE token = '$_SESSION['user_token']'"; 
