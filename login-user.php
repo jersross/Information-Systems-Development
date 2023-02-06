@@ -35,15 +35,33 @@ require_once 'config.php';
     <div class="container-fluid container-home" style="margin-top: 50px">
         <div class="row justify-content-center">
             <div class="col-lg-4 form login-box mx-5">
-                
                 <form action="login-user.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
-                    <h5 class = "text-center login">Google Login and Registration</h5>
+                    <h5 class = "text-center login">Google Login and Registration</h5> 
+                    <script src="https://accounts.google.com/gsi/client" async defer></script>
+                    <div id="g_id_onload"
+                        data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
+                        data-context="signin"
+                        data-ux_mode="popup"
+                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/login-user.php"
+                        data-auto_prompt="false">
+                    </div>
+
+                    <div class="g_id_signin button login"
+                        data-type="standard"
+                        data-shape="rectangular"
+                        data-theme="outline"
+                        data-text="sign_in_with"
+                        data-size="large"
+                        data-locale="en-US"
+                        data-logo_alignment="left">
+                    </div>
+                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
                     <?php
                         if(isset($_GET['code'])){
                             authenticate($gClient($_GET['code']);
                             $_SESSION['token'] = getAccessToken($gClient);
-                            header('Location: ' . filter_var('https://cgi.luddy.indiana.edu/~team38/home.php'));
+                            header('Location: home.php');
                         }
                         if(isset($_SESSION['token'])){
                             setAccessToken($gClient([$_SESSION['token']]));
@@ -70,26 +88,7 @@ require_once 'config.php';
                             $_SESSION['userData'] = $userData;
                             //note: render user profile data will go on create profile
                         }
-                    ?> 
-                    <script src="https://accounts.google.com/gsi/client" async defer></script>
-                    <div id="g_id_onload"
-                        data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
-                        data-context="signin"
-                        data-ux_mode="popup"
-                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/login-user.php"
-                        data-auto_prompt="false">
-                    </div>
-
-                    <div class="g_id_signin button login"
-                        data-type="standard"
-                        data-shape="rectangular"
-                        data-theme="outline"
-                        data-text="sign_in_with"
-                        data-size="large"
-                        data-locale="en-US"
-                        data-logo_alignment="left">
-                    </div>
-                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
+                    ?>
             </div>
         </div>
     </div>
