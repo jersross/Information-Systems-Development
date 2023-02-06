@@ -59,9 +59,9 @@ require_once 'config.php';
                     <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
                     <?php
                         if(isset($_GET['code'])){
-                            authenticate($gClient($_GET['code']);
+                            authenticate($gClient($_GET['code']));
                             $_SESSION['token'] = getAccessToken($gClient);
-                            header('Location: home.php');
+                            header('Location: ' . filter_var('https://cgi.luddy.indiana.edu/~team38/home.php'));
                         }
                         if(isset($_SESSION['token'])){
                             setAccessToken($gClient([$_SESSION['token']]));
