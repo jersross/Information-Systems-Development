@@ -1,6 +1,5 @@
 <?php
-
-
+require_once "connect_db.php";
 //Notes for all!
 //User Data will be used for database related operations (connect, insert and update)
 //we still have to download and integrate Google API, which will be done at the end
@@ -18,12 +17,6 @@ class User {
     private $dbPassword = my+sql=i494f22_team38;
     private $dbName = i494f22_team38;
     private $userTbl = 'user';
-    $conn = mysqli_connect("db.luddy.indiana.edu","i494f22_team38","my+sql=i494f22_team38","i494f22_team38");
-    //check connection
-    if ($conn === false){
-        die("ERROR: Could not connect. ". mysqli_connect_error());
-    }
-
     function checkUser($data = array()){
         if(!empty($data)){
             //this checks whether user exists in db
