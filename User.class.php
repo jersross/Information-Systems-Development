@@ -12,6 +12,11 @@ require_once "connect_db.php";
 // everyone should research / review these definitions to ensure the rest of the project goes smoothly. 
 
 class User {
+    $conn = mysqli_connect("db.luddy.indiana.edu","i494f22_team38","my+sql=i494f22_team38","i494f22_team38");
+    //check connection
+    if ($conn === false){
+        die("ERROR: Could not connect. ". mysqli_connect_error());
+    }
     private $dbHost = db.luddy.indiana.edu;
     private $dbUsername = i494f22_team38;
     private $dbPassword = my+sql=i494f22_team38;
