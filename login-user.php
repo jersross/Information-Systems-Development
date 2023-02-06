@@ -4,7 +4,7 @@ require_once "user_data.php";
 //require_once 'config.php';
 ?>
 <?php
-if(isset($_POST['code'])){
+if(isset($_POST['signin'])){
     $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']));
     $gClient -> setAccessToken($token['access_token']);
     //get profile info
@@ -42,7 +42,7 @@ if(isset($_POST['code'])){
     $_SESSION['user_token'] = $token;
 }   else {
     if (!isset($_SESSION['user_token'])){
-        header('Location: index.php'); 
+        header('Location: home.php'); 
         die();
     }
     //checking is user exists in db
