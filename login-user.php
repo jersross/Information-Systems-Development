@@ -43,7 +43,7 @@ require_once 'config.php';
                         if(isset($_GET['code'])){
                             authenticate($gClient($_GET['code']);
                             $_SESSION['token'] = getAccessToken($gClient);
-                            header('Location: ' . filter_var(GOOGLE_REDIRECT_URL, FILTER_SANITZE_URL));
+                            header('Location: ' . filter_var('https://cgi.luddy.indiana.edu/~team38/home.php'));
                         }
                         if(isset($_SESSION['token'])){
                             setAccessToken($gClient([$_SESSION['token']]));
@@ -51,7 +51,7 @@ require_once 'config.php';
                         if(getAccessToken($gClient)){
                             //get user profile data from google
                             $gpUserProfile = get(userinfo($google_oauthV2));
-                            //initialize user classs
+                            //initialize user class
                             $user = new User();
                             //getting user profile info
                             $gpUserData['oauth_uid'] = !empty($gpUserProfile['id'])?$gpUserProfile['id']:'';
@@ -70,7 +70,6 @@ require_once 'config.php';
                             $_SESSION['userData'] = $userData;
                             //note: render user profile data will go on create profile
                         }
-
                     ?> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
