@@ -4,7 +4,7 @@ require_once "user_data.php";
 require_once 'config.php';
 if(isset($_GET['code'])){
     $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']));
-    setAccessToken($gClient, $token['access_token']);
+    $gClient -> setAccessToken($token['access_token']);
     //get profile info
     $google_oauth = new Google_Service_Oauth2($gClient);
     $google_account_info = get(userinfo($google_oauth));
@@ -19,7 +19,7 @@ if(isset($_GET['code'])){
         'token' => $google_account_info['id'],
     ];
     //check if user exists
-    $sql = "SELECT * FROM user WHERE email = $userinfo['email']";
+    $sql = "SELECT * FROM user WHERE email = '$userinfo['email']'";
     $result = mysqli_query($conn, $sql);
     if(mysqli_num_rows($result) > 0){
         //user exists
