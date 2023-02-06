@@ -1,6 +1,7 @@
 <?php
-require_once "user_data.php";
-require_once 'config.php'
+require_once "User.class.php";
+require_once "user-data.php";
+require_once 'config.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -39,24 +40,42 @@ require_once 'config.php'
                     <h2 class = "text-center login">B-Town Student Housing</h2>
                     <h5 class = "text-center login">Google Login and Registration</h5>
                     <?php
-                    if (count($errors) > 0){
-                        ?>
-                        <div class = "alert alert-danger text-center">
-                            <?php
-                            foreach($errors as $error){
-                                echo $error;
-                            }
-                            ?>
-                        </div>
-                        <?php
+                    if if(isset($_GET['code'])){
+                        authenticate($gClient($_GET['code']);
+                        $_SESSION['token'] = getAccessToken($gClient);
+                        header('Location: '.filter_var(GOOGLE_REDIRECT_URL, FILTER_SANITZE_URL));
                     }
-                    ?>
+                    if(isset($_SESSION['token'])){
+                        setAccessToken($gClient([$_SESSION['token']]));
+                    }
+                    if(getAccessToken($gClient)){
+                        //get user profile data from google
+                        $gpUserProfile = get(userinfo($google_oauthV2));
+                        //initialize user classs
+                        $user - new User();
+                        //getting user profile info
+                        $gpUserData['oauth_uid'] = !empty($gpUserProfile['id'])?$gpUserProfile['id']:'';
+                    }   $gpUserData['first_name'] = !empty($gpUserProfile['given_name'])?$gpUserProfile['given_name']:'';
+                        $gpUserData['last_name'] = !empty($gpUserProfile['family_name'])?$gpUserProfile['family_name']:'';
+                        $gpUserData['email'] = !empty($gpUserProfile['email'])?$gpUserProfile['email']:'';
+                        $gpUserData['gender'] = !empty($gpUserProfile['gender'])?$gpUserProfile['gender']:'';
+                        $gpUserData['locale'] = !empty($gpUserProfile['locale'])?$gpUserProfile['locale']:'';
+                        $gpUserData['picture'] = !empty($gpUserProfile['picture'])?$gpUserProfile['picture']:'';
+
+                        //insert or update user date to db
+                        $gpUserData['oauth_provider'] = 'google';
+                        $userData = checkUser($user, $gpUserData);
+                        //storing user data in the session
+                        $_SESSION['userData'] = $userData;
+                        //note: render user profile data will go on create profile
+
+                    ?> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
                         data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
                         data-context="signin"
                         data-ux_mode="popup"
-                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/user-data.php"
+                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/login-user.php"
                         data-auto_prompt="false">
                     </div>
 

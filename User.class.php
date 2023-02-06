@@ -1,4 +1,6 @@
 <?php
+
+
 //Notes for all!
 //User Data will be used for database related operations (connect, insert and update)
 //we still have to download and integrate Google API, which will be done at the end
@@ -15,7 +17,7 @@ class User {
     private $dbUsername = i494f22_team38;
     private $dbPassword = my+sql=i494f22_team38;
     private $dbName = i494f22_team38;
-    private $userTbl = users;
+    private $userTbl = user;
     
     fucntion checkUser($data = array()){
         if(!empty($data)){
@@ -33,7 +35,7 @@ class User {
                 foreach($data as $key => $val){
                     $pre =($i >0)?', ':'';
                     $valSet .= $pre.$key."='".mysqli_real_escape_string($conn, $val)."'";
-                    $i++
+                    $i++;
                 }
                 $whereSql = " WHERE oauth_provider = '$provider' AND oauth_uid ='$uid'";
                 //updating user data in db
@@ -61,7 +63,7 @@ class User {
             return !empty($userData)?$userData:false; 
         }
     }
-    }
+}
 // I need to add include user library file, get user profile data from google, intitialize user class, get user profile info, insert or update user data to the databse,
 // add storing user data in session, render user profile data
 // dont need get login url or google login button, we maay need less than i have added so far. 

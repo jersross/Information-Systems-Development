@@ -1,8 +1,10 @@
 <?php
 require_once "user_data.php";
+require_once "config.php";
 session_start();
-$_SESSION = array();
-session_unset();
+session_unset('token');
+session_unset('userData');
+revokeToken($gClient);
 session_destroy();
 header('location: home.php');
 ?>

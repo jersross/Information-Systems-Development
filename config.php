@@ -11,7 +11,7 @@ define('DB_USER_TBL', 'user');
 //Google API config - wont work until we download google api
 define('GOOGLE_CLIENT_ID', '1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com');
 define('GOOGLE_CLIENT_SECRET', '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');
-define('GOOGLE_REDIRECT_URL', 'https://cgi.luddy.indiana.edu/~team38/user-data.php');
+define('GOOGLE_REDIRECT_URL', 'https://cgi.luddy.indiana.edu/~team38/home.php');
 
 //starting session
 if(!session_id()){
