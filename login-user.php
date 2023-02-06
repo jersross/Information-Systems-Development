@@ -1,7 +1,7 @@
 <?php
 require_once "User.class.php";
 require_once "user_data.php";
-//require_once 'config.php';
+require_once 'config.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,7 +43,7 @@ require_once "user_data.php";
                         if(isset($_GET['code'])){
                             authenticate($gClient($_GET['code']);
                             $_SESSION['token'] = getAccessToken($gClient);
-                            header('Location: '.filter_var(GOOGLE_REDIRECT_URL, FILTER_SANITZE_URL));
+                            header('Location: ' . filter_var(GOOGLE_REDIRECT_URL, FILTER_SANITZE_URL));
                         }
                         if(isset($_SESSION['token'])){
                             setAccessToken($gClient([$_SESSION['token']]));
@@ -52,7 +52,7 @@ require_once "user_data.php";
                             //get user profile data from google
                             $gpUserProfile = get(userinfo($google_oauthV2));
                             //initialize user classs
-                            $user - new User();
+                            $user = new User();
                             //getting user profile info
                             $gpUserData['oauth_uid'] = !empty($gpUserProfile['id'])?$gpUserProfile['id']:'';
                             $gpUserData['first_name'] = !empty($gpUserProfile['given_name'])?$gpUserProfile['given_name']:'';
