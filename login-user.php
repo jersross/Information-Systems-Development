@@ -35,7 +35,7 @@ if(isset($_POST['signin'])){
             $token = $userinfo['token'];
         }else {
             echo "User is not created";
-            die();
+            //die();
         }
     }
     //save user data into session
@@ -43,7 +43,7 @@ if(isset($_POST['signin'])){
 }   else {
     if (!isset($_SESSION['user_token'])){
         header('Location: home.php'); 
-        die();
+        //die();
     }
     //checking is user exists in db
     $sql = "SELECT * FROM user WHERE token = '$_SESSION['user_token']'"; 
