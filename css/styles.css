@@ -75,11 +75,11 @@
 }
 
 
-.image_container {
+.container .image_container {
     float: right;
 }
 
-.ProfilePicture {
+.container .ProfilePicture {
     float: right;
     width: 350px;
     margin-left: 0px;
@@ -91,7 +91,7 @@
     border: solid 5px black;
   }
 
-.profile_text {
+.contaner.profile_text {
     color: white;
     background: #990000;
     
