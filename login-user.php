@@ -59,14 +59,55 @@ require_once 'config.php';
                     <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
                     <?php
                         if(isset($_GET['code'])){
-                            authenticate($gClient($_GET['code']));
-                            $_SESSION['token'] = getAccessToken($gClient);
-                            header('Location: ' . filter_var('https://cgi.luddy.indiana.edu/~team38/home.php'));
+                            $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']);
+                            setAccessToken($gClient, $token['acces_token']);
+                        //get profile info
+                        $google_oauth = new Google_Service_Oauth2($gClient);
+                        $google_account_info = $google_oauth->userinfo->get();
+                        $userinfo = [
+                            'email' => $google_account_info['email'],
+                            'first_name' => $google_account_info['givenName'],
+                            'last_name' => $google_account_info['familyName'],
+                            'gender' => $google_account_info['gender'],
+                            'picture' => $google_account_info['picture'],
+                            'verifiedEmail' => $google_account_info['verifiedEmail'],
+                            'token' => $google_account_info['id'],
+                        ];
+                        //check if user exists
+                        $sql = "SELECT * FROM user WHERE email = $userinfo['email']";
+                        $result = mysqli_query($conn, $sql);
+                        if(mysqli_num_rows($result) > 0){
+                            //user exists
+                            $userinfo = mysqli_fetch_assoc($result);
+                            $token = $userinfo['token'];
+                        } else{
+                            //user doesn't exist
+                            $sql = "INSERT INTO users (email, first_name, last_name, gender, picture, verifiedEmail, token) VALUES ('$userinfo['email']', '$userinfo['first_name']', '$userinfo['last_name']', '$userinfo['gender']', '$userinfo['picture']', '$userinfo['verifiedEmail']', '$userinfo['token']')";
+                            $result = mysqli_query($conn, $sql);
+                            if ($result){
+                                $token = $userinfo['token'];
+                            } else {
+                                echo "User is not created";
+                                die();
+                            }
                         }
-                        if(isset($_SESSION['token'])){
-                            setAccessToken($gClient([$_SESSION['token']]));
+                        //save user data into session
+                        $_SESSION['user_token'] = $token;
+                    } else {
+                        if (!isset($_SESSION['user_token'])){
+                            header('Location: index.php'); 
+                            die();
                         }
-                        if(getAccessToken($gClient)){
+                        //checking is user exists in db
+                        $sql = "SELECT * FROM user WHERE token = '$_SESSION['user_token']'"; 
+                        $result = mysqli_query($conn, $result); 
+                        if (mysqli_num_rows($result) > 0) {
+                            //user exits
+                            $userinfo = mysqli_fetch_assoc($result); 
+                        }
+                    }
+                    ?>
+
                             //get user profile data from google
                             $gpUserProfile = get(userinfo($google_oauthV2));
                             //initialize user class
