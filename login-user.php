@@ -22,7 +22,8 @@ if(isset($_GET['signin'])){
         'token' => $google_account_info['id'],
     );
     //check if user exists
-    $sql = "SELECT * FROM user WHERE email = '$userinfo['email']'";
+    $useremail = $userinfo['email'];
+    $sql = "SELECT * FROM user WHERE email = '$useremail'";
     $result = mysqli_query($conn, $sql);
     if(mysqli_num_rows($result) > 0){
         //user exists
