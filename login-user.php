@@ -5,7 +5,7 @@ require_once "user_data.php";
 ?>
 <?php
 if(isset($_GET['signin'])){
-    $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']));
+    $token = fetchAccessTokenWithAuthCode($gClient, $_GET['signin']);
     $gClient -> setAccessToken($token['access_token']);
     //get profile info
     $google_oauth = new Google_Service_Oauth2($gClient);
@@ -35,12 +35,24 @@ if(isset($_GET['signin'])){
             $token = $userinfo['token'];
         }else {
             echo "User is not created";
-            //die();
+            die();
         }
     }
     //save user data into session
     $_SESSION['user_token'] = $token;
-}   
+}   else {
+        if (!isset($_SESSION['user_token'])){
+            header('Location: home.php'); 
+            die();
+        }
+        //checking is user exists in db
+        $sql = "SELECT * FROM user WHERE token = '$_SESSION['user_token']'"; 
+        $result = mysqli_query($conn, $sql); 
+        if (mysqli_num_rows($result) > 0) {
+            //user exits
+            $userinfo = mysqli_fetch_assoc($result); 
+        }
+}
 ?>
 
 <!DOCTYPE html>
