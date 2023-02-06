@@ -47,7 +47,7 @@ if(isset($_GET['code'])){
     }
     //checking is user exists in db
     $sql = "SELECT * FROM user WHERE token = '$_SESSION['user_token']'"; 
-    $result = mysqli_query($conn, $result); 
+    $result = mysqli_query($conn, $sql); 
     if (mysqli_num_rows($result) > 0) {
         //user exits
         $userinfo = mysqli_fetch_assoc($result); 
@@ -98,7 +98,6 @@ if(isset($_GET['code'])){
                         data-login_uri="https://cgi.luddy.indiana.edu/~team38/login-user.php"
                         data-auto_prompt="false">
                     </div>
-
                     <div class="g_id_signin button login"
                         data-type="standard"
                         data-shape="rectangular"
