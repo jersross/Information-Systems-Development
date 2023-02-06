@@ -4,7 +4,7 @@ require_once "user_data.php";
 //require_once 'config.php';
 ?>
 <?php
-if(isset($_POST['signin'])){
+if(isset($_GET['signin'])){
     $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']));
     $gClient -> setAccessToken($token['access_token']);
     //get profile info
@@ -40,19 +40,7 @@ if(isset($_POST['signin'])){
     }
     //save user data into session
     $_SESSION['user_token'] = $token;
-}   else {
-    if (!isset($_SESSION['user_token'])){
-        header('Location: home.php'); 
-        //die();
-    }
-    //checking is user exists in db
-    $sql = "SELECT * FROM user WHERE token = '$_SESSION['user_token']'"; 
-    $result = mysqli_query($conn, $sql); 
-    if (mysqli_num_rows($result) > 0) {
-        //user exits
-        $userinfo = mysqli_fetch_assoc($result); 
-    }
-}
+}   
 ?>
 
 <!DOCTYPE html>
@@ -87,7 +75,7 @@ if(isset($_POST['signin'])){
     <div class="container-fluid container-home" style="margin-top: 50px">
         <div class="row justify-content-center">
             <div class="col-lg-4 form login-box mx-5">
-                <form action="login-user.php" method = "POST" autocomplete = "">
+                <form action="login-user.php" method = "GET" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
                     <h5 class = "text-center login">Google Login and Registration</h5> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
