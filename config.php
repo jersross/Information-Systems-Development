@@ -32,7 +32,7 @@ $gClient = new Google_Client();
 setApplicationName($gClient,'B-Town Student Housing');
 setClientID($gClient, '1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com');
 setClientSecret($gClient, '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');
-setRedirectUri($gClient, 'https://cgi.luddy.indiana.edu/~team38/user-data.php');
+setRedirectUri($gClient, 'https://cgi.luddy.indiana.edu/~team38/home.php');
 
 $google_oauthV2 = new Google_Oauth2Service($gClient); 
 ?>
