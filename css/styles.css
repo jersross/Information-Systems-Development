@@ -75,11 +75,11 @@
 }
 
 
-.container1.form_container .image_container {
+.container1 .form_container .image_container {
     float: right;
 }
 
-.container1.form_container.image_container .ProfilePicture {
+.container1 .form_container .image_container .ProfilePicture {
     float: right;
     width: 350px;
     margin-left: 0px;
@@ -91,13 +91,13 @@
     border: solid 5px black;
   }
 
-.contaner1.form_container.profile_row .profile_text {
+.contaner1 .form_container .profile_row .profile_text {
     color: white;
     background: #990000;
     
 }
 
-.profile_row {
+.container1 .form_container .profile_row {
     font-size: 25px;
     text-align: center;
     color: white;
@@ -112,13 +112,13 @@
     background: #990000;
 }
 
-.form_container {
+.container1 .form_container {
     float:left;
     margin-top:150px;
     margin-left:0px;
 }
 
-.profile_button {
+.container1 .form_container .profile_row .profile_button {
     color:white;
     background:#990000;
     border:#990000;
