@@ -4,7 +4,7 @@ require_once "user_data.php";
 require_once 'config.php';
 if(isset($_GET['code'])){
     $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']));
-    setAccessToken($gClient, $token['acces_token']);
+    setAccessToken($gClient, $token['access_token']);
     //get profile info
     $google_oauth = new Google_Service_Oauth2($gClient);
     $google_account_info = get(userinfo($google_oauth));
