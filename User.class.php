@@ -19,13 +19,14 @@ class User {
     private $dbName = i494f22_team38;
     private $userTbl = 'user';
     
-    fucntion checkUser($data = array()){
+    function checkUser($data = array()){
         if(!empty($data)){
             //this checks whether user exists in db
             $provider = $data['oauth_provider'];
             $uid = $data['oauth_uid'];
             $checkQuery = "SELECT * FROM user WHERE oauth_provider = '$provider' AND oauth_uid = '$uid'";
             $sql_check = mysqli_query($conn, $checkQuery);
+
             if (!array_key_exists('modified',$data)){
                 $data['modified'] = date("Y-m-d H:i:s");
             }
