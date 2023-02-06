@@ -14,7 +14,7 @@ require_once 'config.php';
     <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
 	<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 	<script src="https://accounts.google.com/gsi/client" async defer></script>
-	<meta name="google-signin-client_id" content="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"" >
+	<meta name="google-signin-client_id" content="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com" >
     <title>Login Page</title>
 </head>
 <body class= "body">
