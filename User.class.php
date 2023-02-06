@@ -17,7 +17,7 @@ class User {
     private $dbUsername = i494f22_team38;
     private $dbPassword = my+sql=i494f22_team38;
     private $dbName = i494f22_team38;
-    private $userTbl = user;
+    private $userTbl = 'user';
     
     fucntion checkUser($data = array()){
         if(!empty($data)){
