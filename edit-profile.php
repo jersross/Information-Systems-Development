@@ -1,3 +1,6 @@
+<?php
+require_once "user_data.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
