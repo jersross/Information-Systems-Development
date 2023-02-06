@@ -1,6 +1,5 @@
 <?php
 //require_once "User.class.php";
-require_once "connect_db.php";
 require_once "user_data.php";
 require_once 'config.php';
 if(isset($_GET['code'])){
@@ -8,7 +7,8 @@ if(isset($_GET['code'])){
     setAccessToken($gClient, $token['acces_token']);
     //get profile info
     $google_oauth = new Google_Service_Oauth2($gClient);
-    $google_account_info = $google_oauth->userinfo->get();
+    $google_account_info = get(userinfo($google_oauth));
+    //$google_account_info = $google_oauth->userinfo->get();
     $userinfo = [
         'email' => $google_account_info['email'],
         'first_name' => $google_account_info['givenName'],
