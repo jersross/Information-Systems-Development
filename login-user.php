@@ -60,7 +60,7 @@ require_once "user_data.php";
                     <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
                     <?php
                         if(isset($_GET['code'])){
-                            $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']);
+                            $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']));
                             setAccessToken($gClient, $token['acces_token']);
                         //get profile info
                         $google_oauth = new Google_Service_Oauth2($gClient);
