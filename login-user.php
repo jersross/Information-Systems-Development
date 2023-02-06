@@ -2,7 +2,7 @@
 //require_once "User.class.php";
 require_once "connect_db.php";
 require_once "user_data.php";
-require_once 'config.php';
+//require_once 'config.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
