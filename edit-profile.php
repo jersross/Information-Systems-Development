@@ -24,7 +24,7 @@
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container">
+    <div class="container container1">
         <div class="form_container">
             <form action="" method="POST">
                 <div class="profile_row">
