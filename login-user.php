@@ -1,6 +1,6 @@
 <?php
 //require_once "User.class.php";
-require_once "user_data.php";
+//require_once "user_data.php";
 require_once 'config.php';
 if(isset($_GET['code'])){
     $token = fetchAccessTokenWithAuthCode($gClient, ($_GET['code']));

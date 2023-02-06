@@ -26,6 +26,7 @@ if(!session_id()){
 //including google api client libary -> may need to change this
 require_once 'google-api-php-client/Google_Client.php';
 require_once 'google-api-php-client/contrib/Google_Oauth2Service.php';
+require_once 'vendor/vendor/autoload.php';
 
 //Call google API
 $gClient = new Google_Client();
