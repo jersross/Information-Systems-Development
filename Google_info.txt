@@ -3,3 +3,27 @@ Client ID = 1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleuserconten
 Secret = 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
 redirect = https://cgi.luddy.indiana.edu/home.php 
 
+
+text from login-user that may or may not work: 
+//get user profile data from google
+                            $gpUserProfile = get(userinfo($google_oauthV2));
+                            //initialize user class
+                            $user = new User();
+                            //getting user profile info
+                            $gpUserData['oauth_uid'] = !empty($gpUserProfile['id'])?$gpUserProfile['id']:'';
+                            $gpUserData['first_name'] = !empty($gpUserProfile['given_name'])?$gpUserProfile['given_name']:'';
+                            $gpUserData['last_name'] = !empty($gpUserProfile['family_name'])?$gpUserProfile['family_name']:'';
+                            $gpUserData['email'] = !empty($gpUserProfile['email'])?$gpUserProfile['email']:'';
+                            $gpUserData['gender'] = !empty($gpUserProfile['gender'])?$gpUserProfile['gender']:'';
+                            $gpUserData['locale'] = !empty($gpUserProfile['locale'])?$gpUserProfile['locale']:'';
+                            $gpUserData['picture'] = !empty($gpUserProfile['picture'])?$gpUserProfile['picture']:'';
+                        
+
+                            //insert or update user date to db
+                            $gpUserData['oauth_provider'] = 'google';
+                            $userData = checkUser($user, $gpUserData);
+                            //storing user data in the session
+                            $_SESSION['userData'] = $userData;
+                            //note: render user profile data will go on create profile
+                        }
+                    ?>
