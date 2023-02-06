@@ -55,12 +55,13 @@ require_once 'config.php';
                             $user - new User();
                             //getting user profile info
                             $gpUserData['oauth_uid'] = !empty($gpUserProfile['id'])?$gpUserProfile['id']:'';
-                        }   $gpUserData['first_name'] = !empty($gpUserProfile['given_name'])?$gpUserProfile['given_name']:'';
+                            $gpUserData['first_name'] = !empty($gpUserProfile['given_name'])?$gpUserProfile['given_name']:'';
                             $gpUserData['last_name'] = !empty($gpUserProfile['family_name'])?$gpUserProfile['family_name']:'';
                             $gpUserData['email'] = !empty($gpUserProfile['email'])?$gpUserProfile['email']:'';
                             $gpUserData['gender'] = !empty($gpUserProfile['gender'])?$gpUserProfile['gender']:'';
                             $gpUserData['locale'] = !empty($gpUserProfile['locale'])?$gpUserProfile['locale']:'';
                             $gpUserData['picture'] = !empty($gpUserProfile['picture'])?$gpUserProfile['picture']:'';
+                        
 
                             //insert or update user date to db
                             $gpUserData['oauth_provider'] = 'google';
@@ -68,6 +69,7 @@ require_once 'config.php';
                             //storing user data in the session
                             $_SESSION['userData'] = $userData;
                             //note: render user profile data will go on create profile
+                        }
 
                     ?> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
