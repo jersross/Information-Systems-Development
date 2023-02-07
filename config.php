@@ -28,8 +28,8 @@ if(!session_id()){
     session_start();
 }
 //including google api client libary -> may need to change this
-//include_once __DIR__ . '/google-api-php-client/vendor/autoload.php';
-//require_once 'google-api-php-client/src/Client.php';
+include_once __DIR__ . '/google-api-php-client/vendor/autoload.php';
+require_once 'google-api-php-client/src/Client.php';
 
 
 
@@ -47,7 +47,7 @@ if(!session_id()){
 
 
 $//google_oauthV2 = createOAuth2Service($gClient); 
-require_once 'vendor/autoload.php';
+//require_once 'google-api-php-client/vendor/autoload.php';
 
 // Get $id_token via HTTPS POST.
 
