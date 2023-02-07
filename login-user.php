@@ -56,7 +56,9 @@ if(isset($_GET['signin'])){
             die();
         }
         //checking is user exists in db
-        $sql = "SELECT * FROM user WHERE token = '$_SESSION['user_token']'"; 
+        //setting session variable
+        $session_token = $_SESSION['user_token'];
+        $sql = "SELECT * FROM user WHERE token = '$session_token"; 
         $result = mysqli_query($conn, $sql); 
         if (mysqli_num_rows($result) > 0) {
             //user exits
