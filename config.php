@@ -36,11 +36,11 @@ require_once 'google-api-php-client/src/Client.php';
 //Call google API
 $gClient = new Google_Client();
 //setApplicationName($gClient,'B-Town Student Housing');
-setClientId($gClient, '1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com');
-setClientSecret($gClient, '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');
-setRedirectUri($gClient, 'https://cgi.luddy.indiana.edu/~team38/home.php');
-addScope($gClient, "email");
-addScope($gClient, "profile");
+$gClient -> setClientId('1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com');
+$gClient -> setClientSecret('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');
+$gClient -> setRedirectUri('https://cgi.luddy.indiana.edu/~team38/home.php');
+$gClient -> addScope("email");
+$gClient -> addScope("profile");
 
 $google_oauthV2 = new Google_Oauth2Service($gClient); 
 ?>
