@@ -5,8 +5,8 @@ ini_set('display_errors', 1);
 require_once 'config.php';
 ?>
 <?php
-if(isset($_GET['signin'])){
-    $token = fetchAccessTokenWithAuthCode($gClient, $_GET['signin']);
+if(isset($_GET['code'])){
+    $token = fetchAccessTokenWithAuthCode($gClient, $_GET['code']);
     $gClient -> setAccessToken($token['access_token']);
     //get profile info
     $google_oauth = new Google_Service_Oauth2($gClient);
@@ -104,19 +104,19 @@ if(isset($_GET['signin'])){
                     <h5 class = "text-center login">Google Login and Registration</h5> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
-                        data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
+                        data-client_id="'1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
                         data-context="signin"
                         data-ux_mode="popup"
-                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/login-user.php"
+                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/config.php"
                         data-auto_prompt="false">
                     </div>
-                    <div class="g_id_signin button login"
+
+                    <div class="g_id_signin"
                         data-type="standard"
                         data-shape="rectangular"
                         data-theme="outline"
-                        data-text="sign_in_with"
+                        data-text="continue_with"
                         data-size="large"
-                        data-locale="en-US"
                         data-logo_alignment="left">
                     </div>
                     <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
