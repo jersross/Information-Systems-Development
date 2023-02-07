@@ -47,7 +47,7 @@ if(!session_id()){
 
 
 $//google_oauthV2 = createOAuth2Service($gClient); 
-require_once 'google-api-php-client/vendor/autoload.php';
+require_once 'vendor/autoload.php';
 
 // Get $id_token via HTTPS POST.
 
