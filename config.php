@@ -5,6 +5,9 @@ if ($conn === false){
     die("ERROR: Could not connect. ". mysqli_connect_error());
 }
 
+//include autoload
+require_once 'vendor/vendor/composer/876c60f7/googleapis-google-api-php-client-services-d8ffb97/autoload.php';
+
 // database config, mostly done already
 define('DB_HOST', 'db.luddy.indiana.edu');
 define('DB_USERNAME', 'i494f22_team38');
@@ -26,8 +29,8 @@ if(!session_id()){
 //including google api client libary -> may need to change this
 //require_once 'google-api-php-client/Google_Client.php';
 //require_once 'google-api-php-client/contrib/Google_Oauth2Service.php';
-require_once 'vendor/vendor/autoload.php';
-//vendor/vendor/composer/876c60f7/googleapis-google-api-php-client-services-d8ffb97/autoload.php
+
+
 
 //Call google API
 $gClient = new Google_Client();
