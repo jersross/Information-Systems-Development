@@ -31,7 +31,15 @@ if(isset($_GET['signin'])){
         $token = $userinfo['token'];
     } else{
         //user doesn't exist
-        $sql = "INSERT INTO users (email, first_name, last_name, gender, picture, verifiedEmail, token) VALUES ('$userinfo['email']', '$userinfo['first_name']', '$userinfo['last_name']', '$userinfo['gender']', '$userinfo['picture']', '$userinfo['verifiedEmail']', '$userinfo['token']')";
+        //setting insert variables
+        $user_email = $userinfo['email'];
+        $user_fname = $userinfo['first_name'];
+        $user_lname = $userinfo['last_name'];
+        $user_gender = $userinfo['gender'];
+        $user_picture = $userinfo['picture'];
+        $user_veremail = $userinfo['verifiedEmail'];
+        $user_token = $userinfo['token'];
+        $sql = "INSERT INTO users (email, first_name, last_name, gender, picture, verifiedEmail, token) VALUES ('$user_email','$user_fname','$user_lname','$user_gender','$user_picture','$user_veremail','$user_token')";
         $result = mysqli_query($conn, $sql);
         if ($result){
             $token = $userinfo['token'];
