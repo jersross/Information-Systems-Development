@@ -42,5 +42,5 @@ $gClient -> setRedirectUri('https://cgi.luddy.indiana.edu/~team38/home.php');
 $gClient -> addScope("email");
 $gClient -> addScope("profile");
 
-$google_oauthV2 = getOAuth2Service($gClient); 
+$google_oauthV2 = createOAuth2Service($gClient); 
 ?>
