@@ -6,7 +6,8 @@ if ($conn === false){
 }
 
 //include autoload
-require_once 'vendor/vendor/composer/876c60f7/googleapis-google-api-php-client-services-d8ffb97/autoload.php';
+//require_once 'vendor/vendor/composer/876c60f7/googleapis-google-api-php-client-services-d8ffb97/autoload.php';
+
 
 // database config, mostly done already
 define('DB_HOST', 'db.luddy.indiana.edu');
@@ -27,8 +28,8 @@ if(!session_id()){
     session_start();
 }
 //including google api client libary -> may need to change this
-//require_once 'google-api-php-client/Google_Client.php';
-//require_once 'google-api-php-client/contrib/Google_Oauth2Service.php';
+require_once 'google-api-php-client/Google_Client.php';
+require_once 'google-api-php-client/contrib/Google_Oauth2Service.php';
 
 
 
