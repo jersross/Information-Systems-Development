@@ -28,8 +28,8 @@ if(!session_id()){
     session_start();
 }
 //including google api client libary -> may need to change this
-require_once 'google-api-php-client/Google_Client.php';
-require_once 'google-api-php-client/contrib/Google_Oauth2Service.php';
+require_once 'google-api-php-client/vendor/autoload.php';
+//require_once 'google-api-php-client/contrib/Google_Oauth2Service.php';
 
 
 
