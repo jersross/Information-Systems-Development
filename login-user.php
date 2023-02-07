@@ -52,7 +52,7 @@ if(isset($_GET['signin'])){
     $_SESSION['user_token'] = $token;
 }   else {
         if (!isset($_SESSION['user_token'])){
-            header('Location: home.php'); 
+            header('Location: index.php'); 
             die();
         }
         //checking is user exists in db
