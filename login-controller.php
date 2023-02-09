@@ -3,8 +3,8 @@
 require_once "user_data.php";
 require_once "config.php";
 //new stuff
-if(isset($_GET['code'])){
-    $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
+if(isset($_POST['code'])){
+    $token = $gClient ->fetchAccessTokenWithAuthCode($_POST['code']);
     $gClient->setAccessToken($token['access_token']);
 }else{
     header("Location: login-user.php");
@@ -68,7 +68,8 @@ if(isset($_GET['code'])){
     $result = mysqli_query($conn, $sql); 
     if (mysqli_num_rows($result) > 0) {
         //user exits
-        $userinfo = mysqli_fetch_assoc($result); 
+        $userinfo = mysqli_fetch_assoc($result);
+        header("Location: home.php"); 
     }
 }
 ?>

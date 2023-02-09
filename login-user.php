@@ -45,7 +45,7 @@ require_once 'config.php';
                     header("Location: login-controller.php");
                 } else{
                     echo 
-                '<form action="login-controller.php" method = "GET" autocomplete = "">
+                '<form action="login-controller.php" method = "POST" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
                     <h5 class = "text-center login">Google Login and Registration</h5> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
