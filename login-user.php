@@ -65,7 +65,7 @@ require_once 'config.php';
                         data-size="large"
                         data-logo_alignment="left">
                     </div>
-                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>';
+                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>';}
                 ?>
             </div>
         </div>
