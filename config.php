@@ -26,7 +26,7 @@ if ($conn === false){
 //starting session
 
 //including google api client libary -> may need to change this
-require_once  '/google-api-php-client/vendor/autoload.php';
+require_once  'google-api-php-client/vendor/autoload.php';
 require_once 'google-api-php-client/src/Client.php';
 
 
