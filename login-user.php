@@ -4,68 +4,7 @@ require_once "user_data.php";
 ini_set('display_errors', 1);
 require_once 'config.php';
 ?>
-<?php
-if(isset($_GET['code'])){
-    $token = fetchAccessTokenWithAuthCode($gClient, $_GET['code']);
-    $gClient -> setAccessToken($token['access_token']);
-    //get profile info
-    $google_oauth = new Google_Service_Oauth2($gClient);
-    $google_account_info = get(userinfo($google_oauth));
-    //$google_account_info = $google_oauth->userinfo->get();
-    $userinfo = array(
-        'email' => $google_account_info['email'],
-        'first_name' => $google_account_info['givenName'],
-        'last_name' => $google_account_info['familyName'],
-        'gender' => $google_account_info['gender'],
-        'picture' => $google_account_info['picture'],
-        'verifiedEmail' => $google_account_info['verifiedEmail'],
-        'token' => $google_account_info['id'],
-    );
-    //check if user exists
-    $useremail = $userinfo['email'];
-    $sql = "SELECT * FROM user WHERE email = '$useremail'";
-    $result = mysqli_query($conn, $sql);
-    if(mysqli_num_rows($result) > 0){
-        //user exists
-        $userinfo = mysqli_fetch_assoc($result);
-        $token = $userinfo['token'];
-    } else{
-        //user doesn't exist
-        //setting insert variables
-        $user_email = $userinfo['email'];
-        $user_fname = $userinfo['first_name'];
-        $user_lname = $userinfo['last_name'];
-        $user_gender = $userinfo['gender'];
-        $user_picture = $userinfo['picture'];
-        $user_veremail = $userinfo['verifiedEmail'];
-        $user_token = $userinfo['token'];
-        $sql = "INSERT INTO users (email, first_name, last_name, gender, picture, verifiedEmail, token) VALUES ('$user_email','$user_fname','$user_lname','$user_gender','$user_picture','$user_veremail','$user_token')";
-        $result = mysqli_query($conn, $sql);
-        if ($result){
-            $token = $userinfo['token'];
-        }else {
-            echo "User is not created";
-            die();
-        }
-    }
-    //save user data into session
-    $_SESSION['user_token'] = $token;
-}   else {
-        if (!isset($_SESSION['user_token'])){
-            header('Location: index.php'); 
-            die();
-        }
-        //checking is user exists in db
-        //setting session variable
-        $session_token = $_SESSION['user_token'];
-        $sql = "SELECT * FROM user WHERE token = '$session_token"; 
-        $result = mysqli_query($conn, $sql); 
-        if (mysqli_num_rows($result) > 0) {
-            //user exits
-            $userinfo = mysqli_fetch_assoc($result); 
-        }
-}
-?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -77,7 +16,9 @@ if(isset($_GET['code'])){
     <link rel="stylesheet" href="css/styles.css">
     <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
 	<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-	<script src="https://accounts.google.com/gsi/client" async defer></script>
+	<script src="https://accounts.google.com/gsi/client" async def0
+    ..
+    er></script>
 	<meta name="google-signin-client_id" content="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com" >
     <title>Login Page</title>
 </head>
@@ -87,7 +28,7 @@ if(isset($_GET['code'])){
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
         <?php 
-            if (!isset($_SESSION['userid'])){
+            if (!isset($_SESSION['id'])){
         ?>
             <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
@@ -99,15 +40,20 @@ if(isset($_GET['code'])){
     <div class="container-fluid container-home" style="margin-top: 50px">
         <div class="row justify-content-center">
             <div class="col-lg-4 form login-box mx-5">
-                <form action="login-user.php" method = "GET" autocomplete = "">
+                <?php
+                if(isset($_SESSION['user_token'])){
+                    header("Location: login-controller.php");
+                } else{
+                    echo 
+                '<form action="login-user.php" method = "GET" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
                     <h5 class = "text-center login">Google Login and Registration</h5> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
-                        data-client_id="'1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
+                        data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
                         data-context="signin"
                         data-ux_mode="popup"
-                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/config.php"
+                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/login-controller.php"
                         data-auto_prompt="false">
                     </div>
 
@@ -119,7 +65,8 @@ if(isset($_GET['code'])){
                         data-size="large"
                         data-logo_alignment="left">
                     </div>
-                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
+                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>'
+                ?>
             </div>
         </div>
     </div>
