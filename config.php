@@ -41,7 +41,7 @@ $gClient -> setRedirectUri('https://cgi.luddy.indiana.edu/~team38/login-controll
 $gClient -> addScope("https://www.googleapis.com/auth/plus.login https://www.googleapis.com/auth/userinfo.email");
 $gClient -> addScope("https://www.googleapis.com/auth/userinfo.profile");
 
-$login_url = createAuthUrl($gClient);
+//$login_url = createAuthUrl($gClient);
 if(!session_id()){
     session_start();
 }
