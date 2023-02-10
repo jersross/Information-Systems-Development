@@ -2,8 +2,8 @@
 require_once "user_data.php";
 require_once "config.php";
 //new stuff
-if(isset($_GET['sub'])){
-    $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['sub']);
+if(isset($_GET['code'])){
+    $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
     $_SESSION['user_token'] = $token;
     $gClient->setAccessToken($token['access_token']);
 
@@ -22,7 +22,7 @@ if(isset($_GET['sub'])){
         'verifiedEmail' => $google_account_info['verifiedEmail'],
         'token' => $google_account_info['id'],
     );
-    //check if user exists
+    //check if user exists in db
     $useremail = $userinfo['email'];
     $sql = "SELECT * FROM user WHERE email = '$useremail'";
     $result = mysqli_query($conn, $sql);
@@ -40,10 +40,11 @@ if(isset($_GET['sub'])){
         $user_picture = $userinfo['picture'];
         $user_veremail = $userinfo['verifiedEmail'];
         $user_token = $userinfo['token'];
-        $sql = "INSERT INTO users (email, first_name, last_name, gender, picture, verifiedEmail, token) VALUES ('$user_email','$user_fname','$user_lname','$user_gender','$user_picture','$user_veremail','$user_token')";
+        $sql = "INSERT INTO user (email, first_name, last_name, gender, picture, verifiedEmail, token) VALUES ('$user_email','$user_fname','$user_lname','$user_gender','$user_picture','$user_veremail','$user_token')";
         $result = mysqli_query($conn, $sql);
         if ($result){
             $token = $userinfo['token'];
+            $_SESSION['user_token'] = $token;
         }else {
             echo "User is not created";
             die();
