@@ -5,7 +5,7 @@ require_once "config.php";
 //new stuff
 if(isset($_POST['credential'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
-    $_SESSION['user_token'] = $token;
+    $_SESSION['user_token'] = $token['access_token'];
     $gClient->setAccessToken($token['access_token']);
 
 //if(!isset($token["error"]) && ($token["error"] != "invalid_grant")){
@@ -45,13 +45,13 @@ if(isset($_POST['credential'])){
         $result = mysqli_query($conn, $sql);
         if ($result){
             $token = $userinfo['token'];
-            $_SESSION['user_token'] = $token;
+            $_SESSION['user_token'] = $token['access_token'];
         }else {
             echo "User is not created";
             die();
         }
     }
-    $_SESSION['user_token'] = $token;
+    $_SESSION['user_token'] = $token['access_token'];
 }   else{
    
     //save user data into session
