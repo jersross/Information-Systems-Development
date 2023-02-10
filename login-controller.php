@@ -18,7 +18,7 @@ if(isset($_POST['credential'])){
     $id_token = $_POST['credential'];
     //$token = $gClient->fetchAccessTokenWithAuthCode($_POST['credential']);
     $payload = $gClient->verifyIdToken($id_token);
-    echo $payload;
+    echo $id_token;
     //$gclient-> setAccessToken($token);
     //storing token in session
     $_SESSION['user_token'] = $id_token;
