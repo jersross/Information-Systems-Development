@@ -10,9 +10,10 @@ if(isset($_POST['credential'])){
     $gClient = new Google_Client(['1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com' =>$CLIENT_ID]);
     $token = $_POST['credential'];
     $payload = $gClient->verifyIdToken($token);
+    echo $payload;
     if ($payload){
         $userid = $payload['sub'];
-        echo $userid;
+        //echo $userid;
         $_SESSION['user_token'] = $userid;
     }
 }
