@@ -50,7 +50,7 @@ if(isset($_POST['credential'])){
             die();
         }
     }
-    $session = $_SESSION['user_token'];
+    $_SESSION['user_token'] = $token;
 }   else{
    
     //save user data into session
@@ -60,7 +60,7 @@ if(isset($_POST['credential'])){
     }
     //checking is user exists in db
     //setting session variable
-    $session_token = $_SESSION['id'];
+    $session_token = $_SESSION['user_token'];
     $sql = "SELECT * FROM user WHERE token = '$session_token'"; 
     $result = mysqli_query($conn, $sql); 
     if (mysqli_num_rows($result) > 0) {
