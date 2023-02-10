@@ -5,9 +5,9 @@ require_once "config.php";
 //new stuff
 if(isset($_POST['credential'])){
     //$token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
-    //$gClient ->authenticate($_POST['credential']);
+    $CLIENT_ID = '';
     $client_id = '1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com';
-    $gClient = new Google_Client($client_id);
+    $gClient = new Google_Client(['1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com' =>$CLIENT_ID]);
     $token = $_POST['credential'];
     echo $token;
     //$token = $gClient->getAccessToken();
