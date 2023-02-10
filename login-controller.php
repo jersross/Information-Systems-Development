@@ -6,6 +6,7 @@ if(isset($_GET['code'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
     $_SESSION['user_token'] = $token;
     $gClient->setAccessToken($token);
+    header("Location: all_listings.php");
 
 //if(!isset($token["error"]) && ($token["error"] != "invalid_grant")){
 //if(isset($_GET['code'])){
