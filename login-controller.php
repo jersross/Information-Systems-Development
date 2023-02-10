@@ -53,7 +53,7 @@ if(isset($_GET['code'])){
    
     //save user data into session
     $_SESSION['user_token'] = $token;
-}   else {
+    else {
     if (!isset($_SESSION['user_token'])){
         header('Location: login-user.php'); 
         die();
