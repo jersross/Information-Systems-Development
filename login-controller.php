@@ -21,6 +21,7 @@ if(isset($_POST['credential'])){
     if($payload){
         $userid = $payload['sub'];
         $_SESSION['user_token'] = $userid;
+        header("Location: home.php");
     }
     //$gclient-> setAccessToken($token);
     //storing token in session
