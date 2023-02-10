@@ -5,7 +5,7 @@ require_once "config.php";
 if(isset($_GET['code'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
     $_SESSION['user_token'] = $token;
-    $gClient->setAccessToken($token['access_token']);
+    $gClient->setAccessToken($token);
 
 //if(!isset($token["error"]) && ($token["error"] != "invalid_grant")){
 //if(isset($_GET['code'])){
