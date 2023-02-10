@@ -21,7 +21,7 @@ if(isset($_POST['credential'])){
 
     //storing token in session
     $_SESSION['user_token'] = $token;
-    header("Location: home.php");
+    //header("Location: home.php");
 
 
 
