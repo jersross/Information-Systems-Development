@@ -15,7 +15,7 @@ $gClient -> setRedirectUri($redirect_uri);
 $service = new Google\Service($gClient);
 //if(isset($_POST['credential'])){
 if(isset($_GET['code'])){
-    $token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
+    $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
     echo $token;
     $client-> setAccessToken($token);
 
