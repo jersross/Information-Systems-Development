@@ -5,18 +5,14 @@ require_once "config.php";
 //new stuff
 if(isset($_GET['code'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
-    $gClient->setAccessToken($token['user_token']);
-}else{
-    header("Location: login-user.php");
-    exit();
-}
+    $gClient->setAccessToken($token['access_token']);
+
 //if(!isset($token["error"]) && ($token["error"] != "invalid_grant")){
-if(isset($_GET['code'])){
+//if(isset($_GET['code'])){
     //get data from google
     $google_oauth = new Google_Service_Oauth2($gClient);
     //$google_account_info = get(userinfo_v2_me($google_oauth));
-    $google_account_info = $google_oauth->userinfo_v2_me->get();
-    //insert data into db
+    $google_account_info = $google_oauth->userinfo->get();
     $userinfo = array(
         'email' => $google_account_info['email'],
         'first_name' => $google_account_info['givenName'],
@@ -53,6 +49,7 @@ if(isset($_GET['code'])){
             die();
         }
     }
+}
    
     //save user data into session
     $_SESSION['user_token'] = $token;

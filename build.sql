@@ -32,10 +32,11 @@ CREATE TABLE user (
     email varchar(128) CHARACTER SET utf8 NOT NULL DEFAULT '',
     gender varchar(50) CHARACTER SET utf8 NULL DEFAULT NULL,
     locale varchar(10) CHARACTER SET utf8 NULL DEFAULT NULL,
-    profile_picture varchar(255) CHARACTER SET utf8 NULL DEFAULT NULL,
-    link varchar(255) CHARACTER SET utf8 NOT NULL DEFAULT "",
+    picture varchar(255) CHARACTER SET utf8 NULL DEFAULT NULL,
     token varchar(255) NOT NULL DEFAULT '',
     verifiedEmail int(11) NOT NULL DEFAULT 0,
+    created datetime NOT NULL,
+    modified datetime NOT NULL,
     user_type varchar(200) NOT NULL DEFAULT "STUDENT",
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
