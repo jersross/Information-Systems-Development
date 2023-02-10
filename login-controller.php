@@ -64,7 +64,7 @@ if(isset($_GET['code'])){
     //checking is user exists in db
     //setting session variable
     $session_token = $_SESSION['user_token'];
-    $sql = "SELECT * FROM user WHERE token = '$session_token"; 
+    $sql = "SELECT * FROM user WHERE token = '$session_token'"; 
     $result = mysqli_query($conn, $sql); 
     if (mysqli_num_rows($result) > 0) {
         //user exits
