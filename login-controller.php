@@ -60,7 +60,7 @@ if(isset($_POST['credential'])){
     }
     //checking is user exists in db
     //setting session variable
-    $session_token = $_SESSION['user_token'];
+    $session_token = $_SESSION['sess'];
     $sql = "SELECT * FROM user WHERE token = '$session_token'"; 
     $result = mysqli_query($conn, $sql); 
     if (mysqli_num_rows($result) > 0) {
