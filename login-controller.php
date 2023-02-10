@@ -49,7 +49,7 @@ if(isset($_GET['code'])){
             die();
         }
     }
-    $_SESSION['user_token'] = $token;
+    $_SESSION['user_token'] = $token['access_token'];;
 }   else{
    
     //save user data into session
