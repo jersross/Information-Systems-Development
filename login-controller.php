@@ -53,7 +53,7 @@ if(isset($_GET['code'])){
    
     //save user data into session
     if (!isset($_SESSION['user_token'])){
-        header('Location: login-user.php'); 
+        header('Location: home.php'); 
         die();
     }
     //checking is user exists in db
