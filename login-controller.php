@@ -9,13 +9,13 @@ if (!$oauth_credentials = getOAuthCredentialsFile()){
     return;
 }
 $redirect_uri = "https://cgi.luddy.indiana.edu/~team38/login-controller.php";
-$gClient = new Google_Client();
+$gClient = new Google\Client();
 $gClient ->setAuthConfig($oauth_credentials);
 $gClient -> setRedirectUri($redirect_uri);
-$service = new Google\Service($gClient);
+//$service = new Google\Service($gClient);
 //if(isset($_POST['credential'])){
-if(isset($_GET['code'])){
-    $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
+if(isset($_GET['creds'])){
+    $token = $gClient->fetchAccessTokenWithAuthCode($_GET['creds']);
     echo $token;
     $client-> setAccessToken($token);
 
