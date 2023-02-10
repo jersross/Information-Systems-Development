@@ -2,11 +2,10 @@
 require_once "user_data.php";
 require_once "config.php";
 //new stuff
-if(isset($_GET['code'])){
+if(isset($_GET['credential'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
     $_SESSION['user_token'] = $token;
     $gClient->setAccessToken($token);
-    header("Location: all_listings.php");
 
 //if(!isset($token["error"]) && ($token["error"] != "invalid_grant")){
 //if(isset($_GET['code'])){
