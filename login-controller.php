@@ -4,7 +4,9 @@ ini_set('display_errors', 1);
 require_once "config.php";
 //new stuff
 if(isset($_POST['credential'])){
-    $token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
+    //$token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
+    $gClient ->authenticate($_POST['credential']);
+    $_SESSION['user_token'] = getAccessToken($gClient);
     $gClient->setAccessToken($token['access_token']);
     //$_SESSION['user_token'] = $token;
 
