@@ -20,11 +20,11 @@ if(isset($_POST['credential'])){
     $payload = $gClient->verifyIdToken($id_token);
     if($payload){
         $userid = $payload['sub'];
-        echo $userid;
+        $_SESSION['user_token'] = $userid;
     }
     //$gclient-> setAccessToken($token);
     //storing token in session
-    $_SESSION['user_token'] = $id_token;
+    //$_SESSION['user_token'] = $id_token;
     //header("Location: home.php");
 
 
