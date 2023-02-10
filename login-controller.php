@@ -8,7 +8,7 @@ if(isset($_POST['credential'])){
     $gClient ->authenticate($_POST['credential']);
     $_SESSION['user_token'] = $gClient->getAccessToken();
     echo $_SESSION['user_token'];
-    $gClient->setAccessToken($_SESSION['user_token']);
+    //$gClient->setAccessToken($_SESSION['user_token']);
     //$_SESSION['user_token'] = $token;
 
 //if(!isset($token["error"]) && ($token["error"] != "invalid_grant")){
