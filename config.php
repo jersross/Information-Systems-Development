@@ -32,15 +32,15 @@ require_once 'google-api-php-client/src/Client.php';
 
 
 //Call google API
-$gClient = new Google_Client();
-$gClient-> setApplicationName('B-Town Student Housing');
-$gClient -> setAuthConfig('client_secret.json');
-$gClient -> setClientId('1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com');
-$gClient -> setClientSecret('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');
-$gClient -> setRedirectUri('https://cgi.luddy.indiana.edu/~team38/login-controller.php');
-$gClient -> addScope("https://www.googleapis.com/auth/plus.login https://www.googleapis.com/auth/userinfo.email");
-$gClient -> addScope("https://www.googleapis.com/auth/userinfo.profile");
+//$gClient = new Google_Client();
+//$gClient-> setApplicationName('B-Town Student Housing');
+//$gClient -> setAuthConfig('client_secret.json');
+//$gClient -> setClientId('1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com');
+//$gClient -> setClientSecret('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');
+//$gClient -> setRedirectUri('https://cgi.luddy.indiana.edu/~team38/login-controller.php');
+//$gClient -> addScope("https://www.googleapis.com/auth/plus.login https://www.googleapis.com/auth/userinfo.email");
+//$gClient -> addScope("https://www.googleapis.com/auth/userinfo.profile");
 
 //$login_url = createAuthUrl($gClient);
-session_start()
+//session_start()
 ?>

@@ -65,6 +65,11 @@
     height: 500px;
     max-width: auto;
 }
+.myFlexedImage{
+    display:flex;
+    flex-flow: row nowrap;
+    align-items: center;
+}
 .navbar .navbar-brand {
     color: #990000;
     font-weight:bold;

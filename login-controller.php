@@ -1,21 +1,41 @@
 <?php
-require_once "user_data.php";
+//require_once "user_data.php";
 ini_set('display_errors', 1);
 require_once "config.php";
+require_once "login-controller-base.php";
 //new stuff
-if(isset($_POST['credential'])){
-    //$token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
-    $CLIENT_ID = '';
-    $client_id = '1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com';
-    $gClient = new Google_Client(['1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com' =>$CLIENT_ID]);
-    $token = $_POST['credential'];
-    $payload = $gClient->verifyIdToken($token);
-    echo $payload;
-    if ($payload){
-        $userid = $payload['sub'];
-        //echo $userid;
-        $_SESSION['user_token'] = $userid;
-    }
+if (!$oauth_credentials = getOAuthCredentialsFile()){
+    echo "missing Oauth2 credentials file";
+    return;
+}
+$redirect_uri = "https://cgi.luddy.indiana.edu/~team38/login-controller.php";
+$gClient = new Google_Client();
+$gClient ->setAuthConfig($oauth_credentials);
+$gClient -> setRedirectUri($redirect_uri);
+$service = new Google\Service($gClient);
+//if(isset($_POST['credential'])){
+if(isset($_GET['code'])){
+    $token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
+    $client-> setAccessToken($token);
+
+    //storing token in session
+    $_SESSION['user_token'] = $token;
+    header("Location: home.php");
+
+
+
+
+
+    //$CLIENT_ID = '';
+    //$client_id = '1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com';
+    //$token = $_POST['credential'];
+    // $payload = $gClient->verifyIdToken($token);
+    // echo $payload;
+    // if ($payload){
+    //     $userid = $payload['sub'];
+    //     //echo $userid;
+    //     $_SESSION['user_token'] = $userid;
+    // }
 }
 //     $gClient->setAccessToken($_SESSION['user_token']);
 //     //$_SESSION['user_token'] = $token;
@@ -43,6 +63,7 @@ if(isset($_POST['credential'])){
 //     } else{
 //         //user doesn't exist
 //         //setting insert variables
+//         // make flow chart for db - brainstorm
 //         $user_email = $userinfo['email'];
 //         $user_fname = $userinfo['first_name'];
 //         $user_lname = $userinfo['last_name'];
