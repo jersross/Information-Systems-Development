@@ -45,13 +45,12 @@ if(isset($_POST['credential'])){
         $result = mysqli_query($conn, $sql);
         if ($result){
             $token = $userinfo['token'];
-            $_SESSION['user_token'] = $token['access_token'];
         }else {
             echo "User is not created";
             die();
         }
     }
-    $_SESSION['user_token'] = $token['access_token'];
+    $session = $_SESSION['sess'];
 }   else{
    
     //save user data into session
@@ -62,7 +61,7 @@ if(isset($_POST['credential'])){
     //checking is user exists in db
     //setting session variable
     $session_token = $_SESSION['user_token'];
-    $sql = "SELECT * FROM user WHERE token = '{$_SESSION['user_token']}'"; 
+    $sql = "SELECT * FROM user WHERE token = '$session'"; 
     $result = mysqli_query($conn, $sql); 
     if (mysqli_num_rows($result) > 0) {
         //user exits
