@@ -6,8 +6,11 @@ require_once "config.php";
 if(isset($_POST['credential'])){
     //$token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
     $gClient ->authenticate($_POST['credential']);
-    $_SESSION['user_token'] = $gClient->getAccessToken();
-    echo $_SESSION['user_token'];
+    $token = $gClient->getAccessToken();
+    $_SESSION['id'] = $info['id'];
+    $_SESSION['sess'] = $info['session'];
+    $_SESSION['email'] = $info['email'];
+    echo $_SESSION['id'];
 }
 //     $gClient->setAccessToken($_SESSION['user_token']);
 //     //$_SESSION['user_token'] = $token;
