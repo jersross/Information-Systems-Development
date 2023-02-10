@@ -1,4 +1,3 @@
-
 <?php
 require_once "user_data.php";
 require_once "config.php";
@@ -49,11 +48,10 @@ if(isset($_GET['code'])){
             die();
         }
     }
-}
+    $_SESSION['user_token'] = $token;
+}   else{
    
     //save user data into session
-    $_SESSION['user_token'] = $token;
-    else {
     if (!isset($_SESSION['user_token'])){
         header('Location: login-user.php'); 
         die();
