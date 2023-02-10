@@ -22,7 +22,7 @@ if(isset($_POST['credential'])){
     //$gclient-> setAccessToken($token);
     i
     //storing token in session
-    $_SESSION['user_token'] = $id_token;
+    $_SESSION['user_token'] = $payload;
     //header("Location: home.php");
 
 
