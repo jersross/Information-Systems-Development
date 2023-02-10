@@ -16,6 +16,7 @@ $service = new Google\Service($gClient);
 //if(isset($_POST['credential'])){
 if(isset($_GET['code'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_POST['credential']);
+    echo $token;
     $client-> setAccessToken($token);
 
     //storing token in session
