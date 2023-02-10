@@ -16,7 +16,7 @@ $gClient -> setRedirectUri($redirect_uri);
 //if(isset($_POST['credential'])){
 if(isset($_POST['credential'])){
     $token = $gClient->fetchAccessTokenWithAuthCode($_POST['credential']);
-    echo $token['access_token'];
+    echo $token['sub'];
     //$gclient-> setAccessToken($token);
 
     //storing token in session
