@@ -8,9 +8,9 @@ if(isset($_POST['credential'])){
     $gClient ->authenticate($_POST['credential']);
     $token = $gClient->getAccessToken();
     echo $token;
-    $_SESSION['id'] = $token['id'];
-    $_SESSION['sess'] = $token['session'];
-    $_SESSION['email'] = $token['email'];
+    //$_SESSION['id'] = $token['id'];
+    //$_SESSION['sess'] = $token['session'];
+    //$_SESSION['email'] = $token['email'];
 }
 //     $gClient->setAccessToken($_SESSION['user_token']);
 //     //$_SESSION['user_token'] = $token;
