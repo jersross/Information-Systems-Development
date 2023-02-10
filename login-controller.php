@@ -2,7 +2,7 @@
 require_once "user_data.php";
 require_once "config.php";
 //new stuff
-if(isset($_POST['code'])){
+if(isset($_GET['sub'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
     $_SESSION['user_token'] = $token;
     $gClient->setAccessToken($token['access_token']);
