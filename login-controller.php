@@ -5,7 +5,7 @@ require_once "config.php";
 //new stuff
 if(isset($_GET['code'])){
     $token = $gClient ->fetchAccessTokenWithAuthCode($_GET['code']);
-    $gClient->setAccessToken($token['access_token']);
+    $gClient->setAccessToken($token['user_token']);
 }else{
     header("Location: login-user.php");
     exit();
