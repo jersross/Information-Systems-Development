@@ -42,7 +42,5 @@ $gClient -> addScope("https://www.googleapis.com/auth/plus.login https://www.goo
 $gClient -> addScope("https://www.googleapis.com/auth/userinfo.profile");
 
 //$login_url = createAuthUrl($gClient);
-if(!session_id()){
-    session_start();
-}
+session_start()
 ?>
