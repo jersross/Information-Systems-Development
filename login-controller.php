@@ -12,9 +12,9 @@ $redirect_uri = "https://cgi.luddy.indiana.edu/~team38/login-controller.php";
 $gClient = new Google\Client();
 $gClient ->setAuthConfig($oauth_credentials);
 $gClient -> setRedirectUri($redirect_uri);
+$service = new getOAuth2Service($gClient);
 //if(isset($_POST['credential'])){
 if(isset($_POST['credential'])){
-    $service = getOAuth2Service($gClient);
     $id_token = $_POST['credential'];
     //$token = $gClient->fetchAccessTokenWithAuthCode($_POST['credential']);
     $payload = $gClient->verifyIdToken($id_token);
