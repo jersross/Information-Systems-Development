@@ -13,14 +13,8 @@ if(isset($_POST['credential'])){
     if ($payload){
         $userid = $payload['sub'];
         $_SESSION['user_token'] = $userid;
+        echo $_SESSION;
     }
-    echo $token;
-    //$token = $gClient->getAccessToken();
-    //echo $token;
-    //$_SESSION['id'] = $token['id'];
-    //$_SESSION['sess'] = $token['session'];
-    //$_SESSION['email'] = $token['email'];
-    //echo $_SESSION['id'];
 }
 //     $gClient->setAccessToken($_SESSION['user_token']);
 //     //$_SESSION['user_token'] = $token;
