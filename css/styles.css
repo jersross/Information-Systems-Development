@@ -62,7 +62,6 @@
     text-align: center;
 }
 .form .home-images {
-<<<<<<< HEAD
     height: 500px;
     max-width: auto;
 }
@@ -71,13 +70,6 @@
     flex-flow: row nowrap;
     align-items: center;
 }
-=======
-    /* height: 500px; */
-    height: auto;
-    /* max-width: auto; */
-    max-width:100%;
-} 
->>>>>>> f272549bfd234f8d9995de8ab8f2a7f5cf55c100
 .navbar .navbar-brand {
     color: #990000;
     font-weight:bold;
