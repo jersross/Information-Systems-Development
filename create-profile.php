@@ -94,8 +94,8 @@ $user_oauth = $_SESSION['user_token'];
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class = "col-8 form-control"> 
-                        <input class="button" type = "submit" name ="submit" value="Register now">
+                    <div class = "col-8"> 
+                        <input class="form-control button" type = "submit" name ="submit" value="Register now">
                     </div>
                 </div>
             </form>
