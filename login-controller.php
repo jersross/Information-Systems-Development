@@ -29,6 +29,7 @@ if(isset($_POST['credential'])){
         $user_picture = $payload['picture'];
         $_SESSION['user_token'] = $user_uid;
         //checking if user exists in db using user_email
+        echo $user_email;
         $sql = "SELECT * FROM user WHERE email = '$user_email'";
         $result = mysqli_query($conn, $sql);
         if(mysqli_num_rows($result)> 0){
@@ -38,7 +39,7 @@ if(isset($_POST['credential'])){
             //flow for redirecting user to create profile
             header("Location: create-profile.php");
         }
-        header("Location: home.php"); 
+        //header("Location: home.php"); 
     }
 }
 //     //get data from google
