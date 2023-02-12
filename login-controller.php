@@ -35,6 +35,7 @@ if(isset($_POST['credential'])){
         if(mysqli_num_rows($result)> 0){
             $user = mysqli_fetch_assoc($result);
             $_SESSION['user_token'] = $user['oauth_uid'];
+            header("Location: home.php");
         } else{
             //flow for redirecting user to create profile
             header("Location: create-profile.php");
