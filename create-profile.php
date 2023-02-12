@@ -66,14 +66,10 @@ $user_oauth = $_SESSION['user_token'];
                     <label for ="other">Other</label><br>
                     <input class = "col-8 form-control" type = "radio" id="NA" name = "gender" value = "NA">
                     <label for ="NA">Prefer not to answer</label><br>
-                </div> 
-                <div class="form">
                     <input class = "col-8 form-control" type = "radio" id="student" name = "user_type" value = "STUDENT" required>
                     <label for ="student">Student</label><br>
                     <input class = "col-8 form-control" type = "radio" id="realtor" name = "user_type" value = "REALTOR">
                     <label for ="realtor">Realtor</label><br>
-                </div>
-                <div class="form">
                     <input class="col-8 form-control button" type = "submit" name ="submit" value="Register now">
                 </div>
             </form>
