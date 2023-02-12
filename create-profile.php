@@ -56,43 +56,44 @@ $user_oauth = $_SESSION['user_token'];
             <div class = "row justify-content-center">
                 <div class="col-8 form-control mb-1"><h6>Email: <?php echo $user_email;?></h6></div>
             </div>
-            <form class="justify-content-center"  action= "" method = "POST" autocomplete = "">
-                <div class="row">
+            <form action= "" method = "POST" autocomplete = "">
+                <div class="row justify-content-center">
+                    <div class = "col-8 form-control">
                         <input class = "col-8 form-control mb-1" type = "radio" id="man" name = "gender" value = "MAN">
                         <label for ="man">Man</label><br>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <div class = "col-8 form-control">
                         <input type = "radio" id="woman" name = "gender" value = "WOMAN" required>
                         <label for ="woman">Woman</label><br>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <div class = "col-8 form-control">
                         <input type = "radio" id="other" name = "gender" value = "OTHER">
                         <label for ="other">Other</label><br>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <div class = "col-8 form-control">
                         <input type = "radio" id="NA" name = "gender" value = "NA">
                         <label for ="NA">Prefer not to answer</label><br>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <div class = "col-8 form-control">
                         <input type = "radio" id="student" name = "user_type" value = "STUDENT" required>
                         <label for ="student">Student</label><br>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <div class = "col-8 form-control">
                         <input type = "radio" id="realtor" name = "user_type" value = "REALTOR">
                         <label for ="realtor">Realtor</label><br>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <input class="col-8 form-control button" type = "submit" name ="submit" value="Register now">
                 </div>
             </form>
