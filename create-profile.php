@@ -1,5 +1,10 @@
 <?php
 require_once "user_data.php";
+require_once "config.php";
+require_once "login-controller.php";
+//if(!isset($_SESSION['user_token'])){
+//    header("login-user.php");
+//}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,8 +19,7 @@ require_once "user_data.php";
 <body class= "body">
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
-        <a class = "btn btn" href= "map.php">Map </a>
-        <a class="btn active" href="home.php"> Home </a>
+        <a class = "btn btn" href= "map.php">Profile Creation</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
@@ -26,7 +30,67 @@ require_once "user_data.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
+    <div class = "container-fluid form">
+        <div class = "row justify-content-center">
+            <div class><?php echo "<h1> Welcome".$user_full_name."</h3>";?></div>
+        </div>
+        <div class = "row">
+            <div class="form-control"><h4>Finish Creating Your Profile</h4></div>
+        </div>
+        <div class = "row">
+            <div class="form-control"><h6>First name: <?php echo $user_fname;?></h6></div>
+        </div>
+        <div class = "row">
+            <div class="form-control"><h6>Last name: <?php echo $user_lname;?></h6></div>
+        </div>
+        <div class = "row">
+            <div class="form-control"><h6>Email: <?php echo $user_email;?></h6></div>
+        </div>
+        <div class = "container">
+            <form action= "create-profle.php" method = "POST" autocomplete = "">
+                <div class="form-group">
+                    <input class = "form-control" type = "radio" id="man" name = "gender" value = "MAN">
+                    <label for ="man">Man</label><br>
+                    <input class = "form-control" type = "radio" id="woman" name = "gender" value = "WOMAN" required>
+                    <label for ="woman">Woman</label><br>
+                    <input class = "form-control" type = "radio" id="other" name = "gender" value = "OTHER">
+                    <label for ="other">Other</label><br>
+                    <input class = "form-control" type = "radio" id="NA" name = "gender" value = "NA">
+                    <label for ="NA">Prefer not to answer</label><br>
+                </div> 
+                <div class="form-group">
+                    <input class = "form-control" type = "radio" id="student" name = "user_type" value = "STUDENT" required>
+                    <label for ="student">Student</label><br>
+                    <input class = "form-control" type = "radio" id="realtor" name = "user_type" value = "REALTOR">
+                    <label for ="realtor">Realtor</label><br>
+                </div>
+                <div class="form-group">
+                    <input class="form-control button" type = "submit" name ="submit" value="Register now">
+                </div>
+            </form>
+        </div>
+        <?php
+            if(isset($_POST['submit'])){
+                $user_gender = $_POST['gender'];
+                $user_type = $_POST['user_type'];
+                $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, gender, verfiedEmail, picture, user_type) VALUES ('$user_uid','$user_full_name','$user_fname','$user_lname','$user_email','$_user_gender','$user_verify','$user_picture','$user_type')";
+                $result = mysqli_query($conn, $sql);
+                if ($result){
+                    header("Location: home.php");
+                    } else{
+                    echo "User is not created";
+                    die();
+                    }
+            }
+        ?>
+        
+    
 
+
+
+
+
+    </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>

@@ -36,8 +36,8 @@ if(isset($_POST['credential'])){
             $_SESSION['user_token'] = $user['oauth_uid'];
             header("Location: home.php");
         } else{
-            //flow for new usser -> redirect to create - profile
-            header ("create-profile.php"); 
+            //flow for redirecting user to create profile
+            header("Location: create-profile.php");
         }
         header("Location: home.php"); 
     }
@@ -102,6 +102,16 @@ if(isset($_POST['credential'])){
 //         header("Location: home.php"); 
 //     }
 // }
+
+//USE THIS CODE
+// $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verfiedEmail, picture) VALUES ('$user_uid','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture')";
+//             $result = mysqli_query($conn,$sql);
+//             if ($result){
+//                 header("Location: create-profile.php");
+//             } else{
+//                 echo "User is not created";
+//                 die();
+//             }
 ?>
 
 
