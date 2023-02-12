@@ -30,7 +30,6 @@ require_once  'google-api-php-client/vendor/autoload.php';
 require_once 'google-api-php-client/src/Client.php';
 session_start();
 
-
 //Call google API
 //$gClient = new Google_Client();
 //$gClient-> setApplicationName('B-Town Student Housing');
