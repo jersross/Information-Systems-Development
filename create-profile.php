@@ -55,7 +55,7 @@ $user_oauth = $_SESSION['user_token'];
         <div class = "row form justify-content-center">
             <div class="col-8 form-control"><h6>Email: <?php echo $user_email;?></h6></div>
         </div>
-        <div class = "container-home form">
+        <div class = "form">
             <form action= "" method = "POST" autocomplete = "">
                 <div class="form-group">
                     <input class = "form-control" type = "radio" id="man" name = "gender" value = "MAN">
