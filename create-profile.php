@@ -2,6 +2,7 @@
 require_once "user_data.php";
 require_once "config.php";
 require_once "login-controller.php";
+ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");
 //}
@@ -87,7 +88,6 @@ $user_oauth = $_SESSION['user_token'];
                     header("Location: home.php");
                     } else{
                     echo "User is not created";
-                    die();
                     }
             }
         ?>
