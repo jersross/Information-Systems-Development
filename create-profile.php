@@ -64,38 +64,38 @@ $user_oauth = $_SESSION['user_token'];
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class = "col-8 form-control">
+                    <div class = "col-8 form-control mb-1">
                         <input type = "radio" id="woman" name = "gender" value = "WOMAN" required>
                         <label for ="woman">Woman</label><br>
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class = "col-8 form-control">
+                    <div class = "col-8 form-control mb-1">
                         <input type = "radio" id="other" name = "gender" value = "OTHER">
                         <label for ="other">Other</label><br>
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class = "col-8 form-control">
+                    <div class = "col-8 form-control mb-1">
                         <input type = "radio" id="NA" name = "gender" value = "NA">
                         <label for ="NA">Prefer not to answer</label><br>
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class = "col-8 form-control">
+                    <div class = "col-8 form-control mb-1">
                         <input type = "radio" id="student" name = "user_type" value = "STUDENT" required>
                         <label for ="student">Student</label><br>
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class = "col-8 form-control">
+                    <div class = "col-8 form-control mb-1">
                         <input type = "radio" id="realtor" name = "user_type" value = "REALTOR">
                         <label for ="realtor">Realtor</label><br>
                     </div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class = "col-8"> 
-                        <input class="form-control button" type = "submit" name ="submit" value="Register now">
+                    <div class = "col-6 form-control mb-1"> 
+                        <input class="btn" type = "submit" name ="submit" value="Register now">
                     </div>
                 </div>
             </form>
