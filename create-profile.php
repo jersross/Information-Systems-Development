@@ -56,7 +56,7 @@ $user_oauth = $_SESSION['user_token'];
             <div class="form-control"><h6>Email: <?php echo $user_email;?></h6></div>
         </div>
         <div class = "container">
-            <form action= "create-profle.php" method = "POST" autocomplete = "">
+            <form action= "" method = "POST" autocomplete = "">
                 <div class="form-group">
                     <input class = "form-control" type = "radio" id="man" name = "gender" value = "MAN">
                     <label for ="man">Man</label><br>
@@ -85,6 +85,7 @@ $user_oauth = $_SESSION['user_token'];
                 $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, gender, verfiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$_user_gender','$user_verify','$user_picture','$user_type')";
                 $result = mysqli_query($conn, $sql);
                 if ($result){
+                    echo "Success"; 
                     header("Location: home.php");
                     } else{
                     echo "User is not created";
