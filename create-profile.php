@@ -41,21 +41,21 @@ $user_oauth = $_SESSION['user_token'];
     </div>
     <div class = "conter-home container-fluid form">
         <div class = "row form justify-content-center">
-            <div class><?php echo "<h1> Welcome".$user_full_name."</h3>";?></div>
+            <div class><?php echo "<h1> Welcome ".$user_full_name."</h3>";?></div>
         </div>
-        <div class = "row form">
+        <div class = "row form justify-content-center">
             <div class="col-8 form-control"><h4>Finish Creating Your Profile</h4></div>
         </div>
-        <div class = "row form">
+        <div class = "row form justify-content-center">
             <div class="col-8 form-control"><h6>First name: <?php echo $user_fname;?></h6></div>
         </div>
-        <div class = "row form">
-            <div class="col -8 form-control"><h6>Last name: <?php echo $user_lname;?></h6></div>
+        <div class = "row form justify-content-center">
+            <div class="col-8 form-control"><h6>Last name: <?php echo $user_lname;?></h6></div>
         </div>
-        <div class = "row form">
+        <div class = "row form justify-content-center">
             <div class="col-8 form-control"><h6>Email: <?php echo $user_email;?></h6></div>
         </div>
-        <div class = "container form">
+        <div class = "container-home form">
             <form action= "" method = "POST" autocomplete = "">
                 <div class="form-group">
                     <input class = "form-control" type = "radio" id="man" name = "gender" value = "MAN">
