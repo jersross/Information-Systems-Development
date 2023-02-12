@@ -82,7 +82,8 @@ $user_oauth = $_SESSION['user_token'];
             if(isset($_POST['submit'])){
                 $user_gender = $_POST['gender'];
                 $user_type = $_POST['user_type'];
-                $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, gender, verfiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_gender','$user_verify','$user_picture','$user_type')";
+                $id = 100;
+                $sql = "INSERT INTO user (id, oauth_uid, full_name, first_name, last_name, email, gender, verfiedEmail, picture, user_type) VALUES ('$id','$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_gender','$user_verify','$user_picture','$user_type')";
                 $result = mysqli_query($conn, $sql);
                 if ($result){
                     echo "Success"; 
