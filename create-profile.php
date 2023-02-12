@@ -57,7 +57,7 @@ $user_oauth = $_SESSION['user_token'];
                 <div class="col-8 form-control"><h6>Email: <?php echo $user_email;?></h6></div>
             </div>
             <form class="justify-content-center"  action= "" method = "POST" autocomplete = "">
-                <div class="form-group">
+                <div class="form">
                     <input class = "col-8 form-control" type = "radio" id="man" name = "gender" value = "MAN">
                     <label for ="man">Man</label><br>
                     <input class = "col-8 form-control" type = "radio" id="woman" name = "gender" value = "WOMAN" required>
@@ -67,13 +67,13 @@ $user_oauth = $_SESSION['user_token'];
                     <input class = "col-8 form-control" type = "radio" id="NA" name = "gender" value = "NA">
                     <label for ="NA">Prefer not to answer</label><br>
                 </div> 
-                <div class="form-group">
+                <div class="form">
                     <input class = "col-8 form-control" type = "radio" id="student" name = "user_type" value = "STUDENT" required>
                     <label for ="student">Student</label><br>
                     <input class = "col-8 form-control" type = "radio" id="realtor" name = "user_type" value = "REALTOR">
                     <label for ="realtor">Realtor</label><br>
                 </div>
-                <div class="form-group">
+                <div class="form">
                     <input class="col-8 form-control button" type = "submit" name ="submit" value="Register now">
                 </div>
             </form>
