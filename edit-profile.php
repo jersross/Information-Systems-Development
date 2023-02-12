@@ -14,7 +14,7 @@
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn active" href="home.php"> Home </a>
         <?php 
-            if (!isset($_SESSION['userid'])){
+            if (!isset($_SESSION['user_token'])){
         ?>
             <a class = "btn btn" href = "login-user.php">Login</a>
             <a class = "btn btn" href = "register-user.php">Register Here!</a>

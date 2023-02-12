@@ -19,32 +19,29 @@ if(isset($_POST['credential'])){
     //$token = $gClient->fetchAccessTokenWithAuthCode($_POST['credential']);
     $payload = $gClient->verifyIdToken($id_token);
     if($payload){
-        $userid = $payload['sub'];
-        $_SESSION['user_token'] = $userid;
-        header("Location: home.php");
+        //setting variables from google taken & getting ready for sql insert
+        $user_uid = $payload['sub'];
+        $user_full_name = $payload['name'];
+        $user_fname = $payload['given_name'];
+        $user_lname = $payload['family_name'];
+        $user_email = $payload['email'];
+        $user_verify = $payload['email_verified'];
+        $user_picture = $payload['picture'];
+        $_SESSION['user_token'] = $user_uid;
+        //checking if user exists in db using user_email
+        $sql = "SELECT * FROM user WHERE email = '$user_email'";
+        $result = mysqli_query($conn, $sql);
+        if(mysqli_num_rows($result)> 0){
+            $user = mysqli_fetch_assoc($result);
+            $_SESSION['user_token'] = $user['oauth_uid'];
+            header("Location: home.php");
+        } else{
+            //flow for new usser -> redirect to create - profile
+            header ("create-profile.php"); 
+        }
+        header("Location: home.php"); 
     }
-    //$gclient-> setAccessToken($token);
-    //storing token in session
-    //$_SESSION['user_token'] = $id_token;
-    //header("Location: home.php");
-
-
-
-
-
-    //$CLIENT_ID = '';
-    //$client_id = '1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com';
-    //$token = $_POST['credential'];
-    // $payload = $gClient->verifyIdToken($token);
-    // echo $payload;
-    // if ($payload){
-    //     $userid = $payload['sub'];
-    //     //echo $userid;
-    //     $_SESSION['user_token'] = $userid;
-    // }
 }
-//     $gClient->setAccessToken($_SESSION['user_token']);
-//     //$_SESSION['user_token'] = $token;
 //     //get data from google
 //     $google_oauth = new Google_Service_Oauth2($gClient);
 //     //$google_account_info = get(userinfo_v2_me($google_oauth));
