@@ -39,7 +39,7 @@ $user_oauth = $_SESSION['user_token'];
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class = "container-fluid form">
+    <div class = "conter-home container-fluid form">
         <div class = "row justify-content-center">
             <div class><?php echo "<h1> Welcome".$user_full_name."</h3>";?></div>
         </div>
