@@ -45,44 +45,55 @@ $user_oauth = $_SESSION['user_token'];
                 <div class><?php echo "<h1> Welcome ".$user_full_name."</h3>";?></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-8 form-control my-1"><h4 class="text-center">Finish Creating Your Profile</h4></div>
+                <div class="col-8 form-control mb-1"><h4 class="text-center">Finish Creating Your Profile</h4></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-8 form-control my-1"><h6>First name: <?php echo $user_fname;?></h6></div>
+                <div class="col-8 form-control mb-1"><h6>First name: <?php echo $user_fname;?></h6></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-8 form-control my-1"><h6>Last name: <?php echo $user_lname;?></h6></div>
+                <div class="col-8 form-control mb-1"><h6>Last name: <?php echo $user_lname;?></h6></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-8 form-control my-1"><h6>Email: <?php echo $user_email;?></h6></div>
+                <div class="col-8 form-control mb-1"><h6>Email: <?php echo $user_email;?></h6></div>
             </div>
             <form class="justify-content-center"  action= "" method = "POST" autocomplete = "">
-                <div class="row form-control">
-                    <input class = "col-8 my-1" type = "radio" id="man" name = "gender" value = "MAN">
-                    <label for ="man">Man</label><br>
+                <div class="row">
+                        <input class = "col-8 form-control mb-1" type = "radio" id="man" name = "gender" value = "MAN">
+                        <label for ="man">Man</label><br>
+                    </div>
                 </div>
-                <div class="row form-control">
-                    <input class = "col-8" type = "radio" id="woman" name = "gender" value = "WOMAN" required>
-                    <label for ="woman">Woman</label><br>
+                <div class="row">
+                    <div class = "col-8 form-control">
+                        <input type = "radio" id="woman" name = "gender" value = "WOMAN" required>
+                        <label for ="woman">Woman</label><br>
+                    </div>
                 </div>
-                <div class="row form-control">
-                    <input class = "col-8" type = "radio" id="other" name = "gender" value = "OTHER">
-                    <label for ="other">Other</label><br>
+                <div class="row">
+                    <div class = "col-8 form-control">
+                        <input type = "radio" id="other" name = "gender" value = "OTHER">
+                        <label for ="other">Other</label><br>
+                    </div>
                 </div>
-                <div class="row form-control">
-                    <input class = "col-8" type = "radio" id="NA" name = "gender" value = "NA">
-                    <label for ="NA">Prefer not to answer</label><br>
+                <div class="row">
+                    <div class = "col-8 form-control">
+                        <input type = "radio" id="NA" name = "gender" value = "NA">
+                        <label for ="NA">Prefer not to answer</label><br>
+                    </div>
                 </div>
-                <div class="row form-control">
-                    <input class = "col-8" type = "radio" id="student" name = "user_type" value = "STUDENT" required>
-                    <label for ="student">Student</label><br>
+                <div class="row">
+                    <div class = "col-8 form-control">
+                        <input type = "radio" id="student" name = "user_type" value = "STUDENT" required>
+                        <label for ="student">Student</label><br>
+                    </div>
                 </div>
-                <div class="row form-control">
-                    <input class = "col-8" type = "radio" id="realtor" name = "user_type" value = "REALTOR">
-                    <label for ="realtor">Realtor</label><br>
+                <div class="row">
+                    <div class = "col-8 form-control">
+                        <input type = "radio" id="realtor" name = "user_type" value = "REALTOR">
+                        <label for ="realtor">Realtor</label><br>
+                    </div>
                 </div>
-                <div class="row form-control">
-                    <input class="col-8 button" type = "submit" name ="submit" value="Register now">
+                <div class="row">
+                    <input class="col-8 form-control button" type = "submit" name ="submit" value="Register now">
                 </div>
             </form>
         </div>
