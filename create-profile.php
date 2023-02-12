@@ -78,6 +78,7 @@ $user_oauth = $_SESSION['user_token'];
                 </div>
             </form>
         </div>
+    </div>
         <?php
             if(isset($_POST['submit'])){
                 $user_gender = $_POST['gender'];
