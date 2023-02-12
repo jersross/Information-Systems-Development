@@ -2,7 +2,7 @@
 require_once "user_data.php";
 require_once "config.php";
 require_once "login-controller.php";
-ini_set('display_errors', 1);
+//ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");
 //}
@@ -45,7 +45,7 @@ $user_oauth = $_SESSION['user_token'];
                 <div class><?php echo "<h1> Welcome ".$user_full_name."</h3>";?></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-8 form-control"><h4>Finish Creating Your Profile</h4></div>
+                <div class="col-8 form-control"><h4 class="text-center">Finish Creating Your Profile</h4></div>
             </div>
             <div class = "row justify-content-center">
                 <div class="col-8 form-control"><h6>First name: <?php echo $user_fname;?></h6></div>
