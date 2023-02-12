@@ -21,15 +21,15 @@ if(isset($_POST['credential'])){
     if($payload){
         //setting variables from google taken & getting ready for sql insert
         $user_uid = $payload['sub'];
-        $user_full_name = $payload['name'];
-        $user_fname = $payload['given_name'];
-        $user_lname = $payload['family_name'];
-        $user_email = $payload['email'];
-        $user_verify = $payload['email_verified'];
-        $user_picture = $payload['picture'];
+        $_SESSION['user_full_name'] = $payload['name'];
+        $_SESSION['user_fname'] = $payload['given_name'];
+        $_SESSION['user_lname'] = $payload['family_name'];
+        $_SESSION['user_email'] = $payload['email'];
+        $_SESSION['user_verify'] = $payload['email_verified'];
+        $_SESSION['user_picture'] = $payload['picture'];
         $_SESSION['user_token'] = $user_uid;
         //checking if user exists in db using user_email
-        echo $user_email;
+        $user_email = $_SESSION['user_email']
         $sql = "SELECT * FROM user WHERE email = '$user_email'";
         $result = mysqli_query($conn, $sql);
         if(mysqli_num_rows($result)> 0){
