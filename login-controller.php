@@ -30,7 +30,7 @@ if(isset($_POST['credential'])){
         $_SESSION['user_token'] = $user_uid;
         $user_email = $_SESSION['user_email']
         //checking if user exists in db using user_email
-        $user_email = $_SESSION['user_email']
+        $user_email = $_SESSION['user_email'];
         $sql = "SELECT * FROM user WHERE email = '$user_email'";
         $result = mysqli_query($conn, $sql);
         if(mysqli_num_rows($result)> 0){
