@@ -130,7 +130,9 @@
     font-size: 25px;
 }
 
-
+.container-profile{
+    justify-content:center;
+}
 
 .container-profile .form{
     background-color: #990000;
