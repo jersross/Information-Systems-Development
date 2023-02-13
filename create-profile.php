@@ -38,7 +38,6 @@ $user_oauth = $_SESSION['user_token'];
         <?php } ?>
     </div>
     <div class = "container-fluid container-profile d-flex justify-content-center">
-        <div class="col-3"></div>
         <div class = "form col-6">
             <div class = "row justify-content-center">
                 <div class><?php echo "<h1> Welcome ".$user_full_name."</h3>";?></div>
