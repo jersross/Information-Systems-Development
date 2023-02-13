@@ -75,11 +75,11 @@
 }
 
 
-.image_container {
+.container1 .form_container .image_container {
     float: right;
 }
 
-.ProfilePicture {
+.container1 .form_container .image_container .ProfilePicture {
     float: right;
     width: 350px;
     margin-left: 0px;
@@ -91,13 +91,13 @@
     border: solid 5px black;
   }
 
-.profile_text {
+.contaner1 .form_container .profile_row .profile_text {
     color: white;
     background: #990000;
     
 }
 
-.profile_row {
+.container1 .form_container .profile_row {
     font-size: 25px;
     text-align: center;
     color: white;
@@ -112,18 +112,106 @@
     background: #990000;
 }
 
-.form_container {
+.container1 .form_container {
     float:left;
     margin-top:150px;
     margin-left:0px;
 }
 
-.profile_button {
+.container1 .form_container .profile_row .profile_button {
     color:white;
     background:#990000;
     border:#990000;
     font-size: 25px;
 }
 
+.container2 .realtor_title {
+    color:#990000;
+    font-size: 30px;
+}
 
+.container2 .realtor_title2 {
+    color:#990000;
+    font-size: 20px;
+}
+
+.container2 .realtor_name {
+    color:#990000;
+    font-size: 20px;
+}
+
+.container2 .listing_container {
+    float: left;
+    padding-left: 100px;
+    padding-top: 100px;
+    padding-right: 100px;
+    padding-bottom: 100px;
+}
+
+.container2 .listing_image{
+    float:left;
+    width: 200px;
+    height: 200px;
+    border: black solid 2px;
+    margin-right: 5px;
+}
+
+.container2 .listing_price{
+    color: green;
+    font-size: 16px;
+}
+
+.container2 .listing_address{
+    color: black;
+    font-size: 13px;
+}
+
+.container2 .listing_row{
+    padding-bottom: 10px;
+    margin:auto;
+}
+
+.container2 .realtor_container{
+    float: right;
+    padding-left:auto;
+    padding-right:auto;
+    padding-top:auto;
+    padding-bottom:auto;
+}
+
+.container2 .realtor_image{
+    border: black solid 2px;
+    width:300px;
+    height:300px;
+    justify-content: center;
+}
+
+.container2 .realtor_info{
+    color:black;
+    font-size: 11px;
+}
+
+.container2 .realtor_text{
+    text-align: center;
+}
+
+.container2 .button_container{
+    padding-left:10px;
+    padding-right:10px;
+    padding-top:10px;
+    padding-bottom:10px;
+    justify-content: bottom;
+
+}
+
+.container2 .realtor_button{
+    color:white;
+    background:#990000;
+    border:#990000;
+    font-size: 25px;
+    padding-right: 5px;
+    padding-left: 5px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
 
