@@ -6,7 +6,7 @@ require_once "login-controller-base.php";
 //new stuff
 if (!$oauth_credentials = getOAuthCredentialsFile()){
     echo "missing Oauth2 credentials file";
-    return;
+    //return;
 }
 $redirect_uri = "https://cgi.luddy.indiana.edu/~team38/login-controller.php";
 $gClient = new Google\Client();
