@@ -1,3 +1,6 @@
+<?php
+require_once "user_data.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +15,7 @@
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map </a>
-        <a class="btn active" href="home.php"> Home </a>
+        <a class="btn btn" href="home.php"> Home </a>
         <?php 
             if (!isset($_SESSION['userid'])){
         ?>
@@ -24,7 +27,7 @@
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container">
+    <div class="container container1">
         <div class="form_container">
             <form action="" method="POST">
                 <div class="profile_row">
