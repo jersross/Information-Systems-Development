@@ -17,10 +17,9 @@ require_once "user_data.php";
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
         <?php 
-            if (!isset($_SESSION['userid'])){
+            if (!isset($_SESSION['user_token'])){
         ?>
-            <a class = "btn btn" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register-user.php">Register Here!</a>
+            <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
             <a class = "btn active" href= "favorites.php">Favorites </a>
             <a class = "btn btn" href = "user_profile.php">Profile</a>

@@ -1,6 +1,10 @@
 <?php
+//require_once "User.class.php";
 require_once "user_data.php";
+require_once 'config.php';
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,8 +15,10 @@ require_once "user_data.php";
     <link rel="stylesheet" href="css/styles.css">
     <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
 	<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
-	<script src="https://accounts.google.com/gsi/client" async defer></script>
-	<meta name="google-signin-client_id" content="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"" >
+	<script src="https://accounts.google.com/gsi/client" async def0
+    ..
+    er></script>
+	<meta name="google-signin-client_id" content="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com" >
     <title>Login Page</title>
 </head>
 <body class= "body">
@@ -21,10 +27,9 @@ require_once "user_data.php";
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
         <?php 
-            if (!isset($_SESSION['userid'])){
+            if (!isset($_SESSION['user_token'])){
         ?>
-            <a class = "btn active" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register-user.php">Register Here!</a>
+            <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn" href = "user_profile.php">Profile</a>
@@ -34,42 +39,32 @@ require_once "user_data.php";
     <div class="container-fluid container-home" style="margin-top: 50px">
         <div class="row justify-content-center">
             <div class="col-lg-4 form login-box mx-5">
-                
-                <form action="login-user.php" method = "POST" autocomplete = "">
+                <?php
+                if(isset($_SESSION['user_token'])){
+                    header("Location: login-controller.php");
+                } else{
+                    echo 
+                '<form action="" method = "GET" autocomplete = "">
                     <h2 class = "text-center login">B-Town Student Housing</h2>
-                    <h5 class = "text-center login">Google Login and Registration</h5>
-                    <?php
-                    if (count($errors) > 0){
-                        ?>
-                        <div class = "alert alert-danger text-center">
-                            <?php
-                            foreach($errors as $error){
-                                echo $error;
-                            }
-                            ?>
-                        </div>
-                        <?php
-                    }
-                    ?>
+                    <h5 class = "text-center login">Google Login and Registration</h5> 
                     <script src="https://accounts.google.com/gsi/client" async defer></script>
                     <div id="g_id_onload"
                         data-client_id="1049588999197-7ogdact8t9k91da1q3s5k27mqn9jrip9.apps.googleusercontent.com"
                         data-context="signin"
                         data-ux_mode="popup"
-                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/user-data.php"
+                        data-login_uri="https://cgi.luddy.indiana.edu/~team38/login-controller.php"
                         data-auto_prompt="false">
                     </div>
 
-                    <div class="g_id_signin button login"
+                    <div class="g_id_signin"
                         data-type="standard"
                         data-shape="rectangular"
                         data-theme="outline"
-                        data-text="sign_in_with"
+                        data-text="continue_with"
                         data-size="large"
-                        data-locale="en-US"
                         data-logo_alignment="left">
-                    </div>
-                    <a class="form-control button login text-center" href="register-user.php">Not a member yet? Register here!</a>
+                    </div>' ;}
+                ?>
             </div>
         </div>
     </div>

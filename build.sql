@@ -25,15 +25,15 @@ DROP TABLE IF EXISTS preferences;
 
 CREATE TABLE user (
     id int(11) NOT NULL AUTO_INCREMENT,
-    email varchar(128) NOT NULL DEFAULT '',
-    first_name varchar(50) NOT NULL DEFAULT '',
-    last_name varchar(50) NOT NULL DEFAULT '', 
+    oauth_uid varchar(25) CHARACTER SET utf8 NOT NULL DEFAULT '',
+    full_name varchar(50) CHARACTER SET utf8 NOT NULL DEFAULT '',
+    first_name varchar(50) CHARACTER SET utf8 NOT NULL DEFAULT '',
+    last_name varchar(50) CHARACTER SET utf8 NOT NULL DEFAULT '',  
+    email varchar(128) CHARACTER SET utf8 NOT NULL DEFAULT '',
+    gender varchar(50) CHARACTER SET utf8 NULL DEFAULT NULL,
     verifiedEmail int(11) NOT NULL DEFAULT 0,
-    google_id varchar(255) NOT NULL DEFAULT '',
-    password varchar(200) NOT NULL DEFAULT '',
-    session varchar(200) NOT NULL DEFAULT '',
-    user_type varchar(200) NOT NULL DEFAULT "STUDENT",
-    profile_picture longblob NULL,
+    picture varchar(255) CHARACTER SET utf8 NULL DEFAULT NULL,
+    user_type varchar(200) NULL DEFAULT '',
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 

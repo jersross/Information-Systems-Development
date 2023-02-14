@@ -18,10 +18,9 @@ require_once "user_data.php";
         <a class="btn btn" href="home.php"> Home </a>
         <a class = "btn active" href = "off-campus.php">Off-Campus Listings</a>
         <?php 
-            if (!isset($_SESSION['userid'])){
+            if (!isset($_SESSION['user_token'])){
         ?>
-            <a class = "btn btn" href = "login-user.php">Login</a>
-            <a class = "btn btn" href = "register-user.php">Register Here!</a>
+            <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn btn" href = "user_profile.php">Profile</a>
@@ -34,3 +33,7 @@ require_once "user_data.php";
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 </body>
 </html>
+<?php
+// if userid == IUhousing -> allow post
+// else: echo: error: realtors can only post off campus listing -> header: (Location: off-campus.php)
+?>
