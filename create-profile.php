@@ -43,42 +43,21 @@ $user_oauth = $_SESSION['user_token'];
                 <div class><?php echo "<h1> Welcome ".$user_full_name."</h3>";?></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h4 class="text-center">Finish Creating Your Profile</h4></div>
+                <div class="col-11 form-control mb-1"><h4 class="text-center create-profile">Finish Creating Your Profile</h4></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h6>First name: <?php echo $user_fname;?></h6></div>
+                <div class="col-11 form-control mb-1"><h6 class= "create-profile">First name: <?php echo $user_fname;?></h6></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h6>Last name: <?php echo $user_lname;?></h6></div>
+                <div class="col-11 form-control mb-1"><h6 class= "create-profile">Last name: <?php echo $user_lname;?></h6></div>
             </div>
             <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h6>Email: <?php echo $user_email;?></h6></div>
+                <div class="col-11 form-control mb-1"><h6 class= "create-profile">Email: <?php echo $user_email;?></h6></div>
+            </div> 
+            <div class="row justify-content-center">
+                <div class="col-11 form-control mb-1"><h4 class="create-profile">Please Select Your User Type </h4></div>
             </div>
             <form action= "" method = "POST" autocomplete = "">
-                <div class="row justify-content-center">
-                    <div class = "col-11 form-control mb-1">
-                        <input type = "radio" id="man" name = "gender" value = "MAN">
-                        <label for ="man">Man</label><br>
-                    </div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class = "col-11 form-control mb-1">
-                        <input type = "radio" id="woman" name = "gender" value = "WOMAN" required>
-                        <label for ="woman">Woman</label><br>
-                    </div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class = "col-11 form-control mb-1">
-                        <input type = "radio" id="other" name = "gender" value = "OTHER">
-                        <label for ="other">Other</label><br>
-                    </div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class = "col-11 form-control mb-1">
-                        <input type = "radio" id="NA" name = "gender" value = "NA">
-                        <label for ="NA">Prefer not to answer</label><br>
-                    </div>
-                </div>
                 <div class="row justify-content-center">
                     <div class = "col-11 form-control mb-1">
                         <input type = "radio" id="student" name = "user_type" value = "STUDENT" required>
@@ -107,7 +86,7 @@ $user_oauth = $_SESSION['user_token'];
                 $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, gender, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_gender','$user_verify','$user_picture','$user_type')";
                 $result = mysqli_query($conn, $sql);
                 if ($result){
-                    echo "Success"; 
+                    echo "Your profile has been created!"; 
                     header("Location: home.php");
                 } else{
                     echo "User is not created";
