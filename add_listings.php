@@ -35,6 +35,26 @@ require_once "config.php";
             </div>
         </div>
         <div class = "row justify-content-center flex-wrap">
+            <div class = "col-1 form">
+                <div class="form-control">
+                    <h4 class="listing_desc">Listing Name</h4>
+                </div>
+                <div class="form-control">
+                    <h4 class="listing_desc">Bedrooms</h4>
+                </div>
+                <div class="form-control">
+                    <h4 class="listing_desc">Bathrooms</h4>
+                </div>
+                <div class="form-control">
+                    <h4 class="listing_desc">Squarefeet</h4>
+                </div>
+                <div class="form-control">
+                    <h4 class="listing_desc">Description</h4>
+                </div>
+                <div class="form-control">
+                    <h4 class="listing_desc">Listing Type</h4>
+                </div>
+            </div>
             <div class = "col-5 form">
                 <div class="form-group">
                     <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
@@ -53,26 +73,6 @@ require_once "config.php";
                 </div>
                 <div class="form-group">
                     <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
-                </div>
-            </div>
-            <div class = "col-3 form">
-                <div class="form-control">
-                    <h4 class="listing_desc">Listing Name</h4>
-                </div>
-                <div class="form-control">
-                    <h4 class="listing_desc">Bedrooms</h4>
-                </div>
-                <div class="form-control">
-                    <h4 class="listing_desc">Bathrooms</h4>
-                </div>
-                <div class="form-control">
-                    <h4 class="listing_desc">Squarefeet</h4>
-                </div>
-                <div class="form-control">
-                    <h4 class="listing_desc">Description</h4>
-                </div>
-                <div class="form-control">
-                    <h4 class="listing_desc">Listing Type</h4>
                 </div>
             </div>
         </div>
