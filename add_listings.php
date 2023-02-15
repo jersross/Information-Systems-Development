@@ -35,7 +35,7 @@ require_once "config.php";
             </div>
         </div>
         <div class = "row justify-content-center flex-wrap">
-            <div class = "col-1 form">
+            <div class = "col-2 form">
                 <div class="form-control">
                     <h4 class="listing_desc">Listing Name</h4>
                 </div>
