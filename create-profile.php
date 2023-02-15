@@ -55,7 +55,7 @@ $user_oauth = $_SESSION['user_token'];
                 <div class="col-11 form-control mb-1"><h6 class= "create-profile">Email: <?php echo $user_email;?></h6></div>
             </div> 
             <div class="row justify-content-center">
-                <div class="col-11 form-control mb-1"><h4 class="create-profile">Please Select Your User Type </h4></div>
+                <div class="col-11 form-control mb-1"><h4 class="create-profile text-center">Please Select Your User Type </h4></div>
             </div>
             <form action= "" method = "POST" autocomplete = "">
                 <div class="row justify-content-center">
