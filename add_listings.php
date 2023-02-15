@@ -74,7 +74,7 @@ require_once "config.php";
             <div class="col-3 label">
                 <h4 class="listing_desc form-control text-center">Listing Type</h4>
             </div>
-            <div class="col-9 form-group">
+            <div class="col-9 form-group radio_buttons">
                 <div class="col-2">
                     <input type = "radio" name = "listing_type" id="apartment" value="apartment" required>
                     <label for="apartment">Apartment</label>
