@@ -256,5 +256,7 @@
 }
 .listing_desc{
     color: #990000;
-    margin-top: 5px;
+}
+.form-control{
+    margin-top:5px;
 }
