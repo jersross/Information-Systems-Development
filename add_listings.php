@@ -37,14 +37,14 @@ require_once "config.php";
         <div class="container form justify-content-center">
         <div class = "row justify-content-center">
             <div class="col-3 form-control label">
-                <h4 class="listing_desc">Listing Name</h4>
+                <h4 class="listing_desc text-center">Listing Name</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 form-control label">
-                <h4 class="listing_desc">Bedrooms</h4>
+                <h4 class="listing_desc text-center">Bedrooms</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
