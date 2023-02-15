@@ -76,12 +76,12 @@ require_once "config.php";
             </div>
             <div class="col-9 form-group">
                 <div>
-                    <input class="form-control" type = "radio" name = "listing_type" id="apartment" value="apartment" required>
+                    <input type = "radio" name = "listing_type" id="apartment" value="apartment" required>
                     <label for="apartment">Apartment</input>
                 </div>
                 <div>
                     <input  type = "radio" name = "listing_type" id="apartment" value="house" required>
-                    <label class="form-control" for="apartment">House</input>
+                    <label for="apartment">House</input>
                 </div>
             </div></div>
         <!-- <div class = "row justify-content-center">
