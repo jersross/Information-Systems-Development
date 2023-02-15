@@ -43,15 +43,15 @@ require_once "config.php";
                 <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
             </div></div>
         <div class = "row  justify-content-center">
-            <div class="col-3 form-control label">
-                <h4 class="listing_desc text-center">Bedrooms</h4>
+            <div class="col-3  label">
+                <h4 class="listing_desc form-control text-center">Bedrooms</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
             </div></div>
         <div class = "row  justify-content-center">
-            <div class="col-3 form-control label">
-                <h4 class="listing_desc">Bathrooms</h4>
+            <div class="col-3 label">
+                <h4 class="form-control listing_desc">Bathrooms</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
