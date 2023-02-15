@@ -47,28 +47,28 @@ require_once "config.php";
                 <h4 class="listing_desc form-control text-center">Bedrooms</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="1" required>
+                <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="Enter the number of bedrooms here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
                 <h4 class="listing_desc form-control text-center">Bathrooms</h4>
             </div>
             <div class="col-9 form-group">
-            <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="1" required>
+                <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="Enter the number of bathrooms here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
                 <h4 class="listing_desc form-control text-center">Squarefeet</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
+            <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10" placeholder="Enter the total square feet here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
                 <h4 class="listing_desc form-control text-center">Description</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
+                <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
@@ -77,6 +77,8 @@ require_once "config.php";
             <div class="col-9 form-group">
                 <input class="form-control" type = "radio" name = "listing_type" id="apartment" value="apartment" required>
                 <label for="apartment">Apartment</input>
+                <input class="form-control" type = "radio" name = "listing_type" id="apartment" value="house" required>
+                <label for="apartment">House</input>
             </div></div>
         <!-- <div class = "row justify-content-center">
         </div>
