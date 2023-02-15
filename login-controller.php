@@ -115,9 +115,3 @@ if(isset($_POST['credential'])){
 //                 die();
 //             }
 ?>
-
-
-//for setcookie change to:
-$_SESSION['id'] = $info['id']; 
-$_SESSION['sess'] = $info['session'];
-$_SESSION['email'] = $info['email'];
