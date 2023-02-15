@@ -34,6 +34,7 @@ require_once "config.php";
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
+        <div class="row justify-content-center">
         <div class = "row justify-content-center">
             <div class="col-3 form-control">
                 <h4 class="listing_desc">Listing Name</h4>
@@ -50,28 +51,28 @@ require_once "config.php";
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 form-control">
-            <div><h4 class="listing_desc">Bathrooms</h4></div>
+                <div><h4 class="listing_desc">Bathrooms</h4></div>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 form-control">
-            <div><h4 class="listing_desc">Squarefeet</h4></div>
+                <div><h4 class="listing_desc">Squarefeet</h4></div>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 form-control">
-            <div><h4 class="listing_desc">Description</h4></div>
+                <div><h4 class="listing_desc">Description</h4></div>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 form-control">
-            <div><h4 class="listing_desc">Listing Type</h4></div>
+                <div><h4 class="listing_desc">Listing Type</h4></div>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
@@ -100,6 +101,7 @@ require_once "config.php";
             </div>
             </div>
         </div> -->
+    </div>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
