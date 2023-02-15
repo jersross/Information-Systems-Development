@@ -35,7 +35,7 @@ require_once "config.php";
             </div>
         </div>
         <div class = "row justify-content-center">
-            <div class = "col-8 form">
+            <div class = "col-5 form">
                 <div class="form-group">
                     <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
                 </div>
@@ -53,6 +53,26 @@ require_once "config.php";
                 </div>
                 <div class="form-group">
                     <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
+                </div>
+            </div>
+            <div class = "col-3 form">
+                <div class="form">
+                    <h4 class="heading">Listing Name</h4>
+                </div>
+                <div class="form">
+                    <h4 class="heading">Bedrooms</h4>
+                </div>
+                <div class="form">
+                    <h4 class="heading">Bathrooms</h4>
+                </div>
+                <div class="form">
+                    <h4 class="heading">Squarefeet</h4>
+                </div>
+                <div class="form">
+                    <h4 class="heading">Description</h4>
+                </div>
+                <div class="form">
+                    <h4 class="heading">Listing Type</h4>
                 </div>
             </div>
         </div>
