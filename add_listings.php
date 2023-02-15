@@ -56,23 +56,23 @@ require_once "config.php";
                 </div>
             </div>
             <div class = "col-3 form">
-                <div class="form">
-                    <h4 class="heading">Listing Name</h4>
+                <div class="form-control">
+                    <h6 class="heading">Listing Name</h6>
                 </div>
-                <div class="form">
-                    <h4 class="heading">Bedrooms</h4>
+                <div class="form-control">
+                    <h6 class="heading">Bedrooms</h6>
                 </div>
-                <div class="form">
-                    <h4 class="heading">Bathrooms</h4>
+                <div class="form-control">
+                    <h6 class="heading">Bathrooms</h6>
                 </div>
-                <div class="form">
-                    <h4 class="heading">Squarefeet</h4>
+                <div class="form-control">
+                    <h6 class="heading">Squarefeet</h6>
                 </div>
-                <div class="form">
-                    <h4 class="heading">Description</h4>
+                <div class="form-control">
+                    <h6 class="heading">Description</h6>
                 </div>
-                <div class="form">
-                    <h4 class="heading">Listing Type</h4>
+                <div class="form-control">
+                    <h6 class="heading">Listing Type</h6>
                 </div>
             </div>
         </div>
