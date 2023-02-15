@@ -57,22 +57,22 @@ require_once "config.php";
             </div>
             <div class = "col-5 form">
                 <div class="form-group">
-                    <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
+                    <input class="form-control desc" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
                 </div>
                 <div class="form-group">
-                    <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
+                    <input class="form-control desc" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
                 </div>
                 <div class="form-group">
-                    <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
+                    <input class="form-control desc" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
                 </div>
                 <div class="form-group">
-                    <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
+                    <input class="form-control desc" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
                 </div>
                 <div class="form-group">
-                    <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
+                    <input class="form-control desc" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
                 </div>
                 <div class="form-group">
-                    <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
+                    <input class="form-control desc" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
                 </div>
             </div>
         </div>
