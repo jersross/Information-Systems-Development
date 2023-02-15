@@ -37,7 +37,7 @@ require_once "user_data.php";
         <div class="listing_container">
             <div class="listing_row">
                 <div class="row">
-                    <img class="listing_image" src="img/DefaultPicture.jpeg" alt="listing image">
+                    <img class="listing_image" src="images/DefaultPicture.jpeg" alt="listing image">
                     <div clas="column">
                         <p class="listing_price"> $1200/mo </p>
                         <p class="listing_address"> 111 E 3rd Street </a>
@@ -47,7 +47,7 @@ require_once "user_data.php";
             </div>
             <div class="listing_row">
                 <div class="row">
-                    <img class="listing_image" src="img/DefaultPicture.jpeg" alt="listing image">
+                    <img class="listing_image" src="images/DefaultPicture.jpeg" alt="listing image">
                     <div class="column">
                         <p class="listing_price"> $930/mo </p>
                         <p class="listing_address"> 111 N Jordan Ave </p>
@@ -60,7 +60,7 @@ require_once "user_data.php";
             <div class="realtor_text">
                 <div class="row">
                     <div class="column">
-                        <img class="realtor_image" src="img/DefaultPicture.jpeg" alt="realtor image">
+                        <img class="realtor_image" src="images/DefaultPicture.jpeg" alt="realtor image">
                         <p class="realtor_name"> Informatics Realtors, LLC </p>
                         <p class="realtor_info"> (555)-550-5555 </p>
                         <p class="realtor_info"> realty123@email.com </p>
