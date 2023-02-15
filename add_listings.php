@@ -12,7 +12,7 @@ require_once "config.php";
     <link rel="stylesheet" href = "https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <title>B-Town Student Housing Home Page</title>
 </head>
-<body class= "body">
+<body>
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class="btn btn" href="home.php"> Home </a>
@@ -28,78 +28,78 @@ require_once "config.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class = "container-fluid justify-content-center">
+    <div class = "container-fluid">
         <div class ="row justify-content-center">
             <div class = "col-10 form">
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
-            <div class = "row justify-content-center">
-                <div class="col-3 form-control">
-                    <h4 class="listing_desc">Listing Name</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
-                </div></div>
-            <div class = "row  justify-content-center">
-                <div class="col-3 form-control">
-                    <h4 class="listing_desc">Bedrooms</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
-                </div></div>
-            <div class = "row  justify-content-center">
-                <div class="col-3 form-control">
-                    <h4 class="listing_desc">Bathrooms</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
-                </div></div>
-            <div class = "row  justify-content-center">
-                <div class="col-3 form-control">
-                    <h4 class="listing_desc">Squarefeet</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
-                </div></div>
-            <div class = "row  justify-content-center">
-                <div class="col-3 form-control">
-                    <h4 class="listing_desc">Description</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
-                </div></div>
-            <div class = "row  justify-content-center">
-                <div class="col-3 form-control">
-                    <h4 class="listing_desc">Listing Type</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
-                </div></div>
-            <!-- <div class = "row justify-content-center">
+        <div class = "row justify-content-center">
+            <div class="col-3 form-control">
+                <h4 class="listing_desc">Listing Name</h4>
             </div>
-                <div class = "col-5 form">
-                    <div class="form-group">
-                        <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
-                    </div>
-                    <div class="form-group">
-                        <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
-                    </div>
-                    <div class="form-group">
-                        <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
-                    </div>
-                    <div class="form-group">
-                        <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
-                    </div>
-                    <div class="form-group">
-                        <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
-                    </div>
-                    <div class="form-group">
-                        <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
-                    </div>
+            <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
+            </div></div>
+        <div class = "row  justify-content-center">
+            <div class="col-3 form-control">
+                <h4 class="listing_desc">Bedrooms</h4>
+            </div>
+            <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
+            </div></div>
+        <div class = "row  justify-content-center">
+            <div class="col-3 form-control">
+                <h4 class="listing_desc">Bathrooms</h4>
+            </div>
+            <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
+            </div></div>
+        <div class = "row  justify-content-center">
+            <div class="col-3 form-control">
+                <h4 class="listing_desc">Squarefeet</h4>
+            </div>
+            <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
+            </div></div>
+        <div class = "row  justify-content-center">
+            <div class="col-3 form-control">
+                <h4 class="listing_desc">Description</h4>
+            </div>
+            <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
+            </div></div>
+        <div class = "row  justify-content-center">
+            <div class="col-3 form-control">
+                <h4 class="listing_desc">Listing Type</h4>
+            </div>
+            <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
+            </div></div>
+        <!-- <div class = "row justify-content-center">
+        </div>
+            <div class = "col-5 form">
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
                 </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
                 </div>
-            </div> -->
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
+                </div>
+            </div>
+            </div>
+        </div> -->
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
