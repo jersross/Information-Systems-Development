@@ -37,7 +37,7 @@ $user_oauth = $_SESSION['user_token'];
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class = "container-fluid container-profile d-flex justify-content-center">
+    <div class = "container-fluid container-profile d-flex">
         <div class = "col-6 form">
             <div class = "row justify-content-center">
                 <div class><?php echo "<h1> Welcome ".$user_full_name."</h3>";?></div>
@@ -57,7 +57,7 @@ $user_oauth = $_SESSION['user_token'];
             <div class="row justify-content-center">
                 <div class="col-11 form-control mb-1"><h4 class="create-profile text-center">Please Select Your User Type </h4></div>
             </div>
-            <form action= "" method = "POST" autocomplete = "">
+            <form class = "form-css" action= "" method = "POST" autocomplete = "">
                 <div class="row justify-content-center">
                     <div class = "col-11 form-control mb-1">
                         <input type = "radio" id="student" name = "user_type" value = "STUDENT" required>
