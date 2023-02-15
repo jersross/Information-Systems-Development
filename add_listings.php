@@ -77,15 +77,15 @@ require_once "config.php";
             <div class="col-9 form-group">
                 <div class="col-2">
                     <input type = "radio" name = "listing_type" id="apartment" value="apartment" required>
-                    <label for="apartment">Apartment</input>
+                    <label for="apartment">Apartment</label>
                 </div>
                 <div class="col-2">
                     <input  type = "radio" name = "listing_type" id="house" value="house" required>
-                    <label for="house">House</input>
+                    <label for="house">House</label>
                 </div>
                 <div class="col-2">
                     <input  type = "radio" name = "listing_type" id="townhouse" value="townhouse" required>
-                    <label for="townhouse">Townhouse</input>
+                    <label for="townhouse">Townhouse</label>
                 </div>
             </div></div>
         <!-- <div class = "row justify-content-center">
