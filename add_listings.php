@@ -34,6 +34,28 @@ require_once "config.php";
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
+        <div class = "row justify-content-center">
+            <div class = "col-8 form">
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
+                </div>
+                <div class="form-group">
+                    <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
+                </div>
+            </div>
+        </div>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
