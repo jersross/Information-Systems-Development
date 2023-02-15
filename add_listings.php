@@ -36,8 +36,8 @@ require_once "config.php";
         </div>
         <div class="container form justify-content-center">
         <div class = "row justify-content-center">
-            <div class="col-3 form-control label">
-                <h4 class="listing_desc text-center">Listing Name</h4>
+            <div class="col-3 label">
+                <h4 class="listing_desc form-control text-center">Listing Name</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
@@ -51,28 +51,28 @@ require_once "config.php";
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
-                <h4 class="form-control listing_desc">Bathrooms</h4>
+                <h4 class="listing_desc form-control text-center">Bathrooms</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
             </div></div>
         <div class = "row  justify-content-center">
-            <div class="col-3 form-control label">
-                <h4 class="listing_desc">Squarefeet</h4>
+            <div class="col-3 label">
+                <h4 class="listing_desc form-control text-center">Squarefeet</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
             </div></div>
         <div class = "row  justify-content-center">
-            <div class="col-3 form-control label">
-                <h4 class="listing_desc">Description</h4>
+            <div class="col-3 label">
+                <h4 class="listing_desc form-control text-center">Description</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
             </div></div>
         <div class = "row  justify-content-center">
-            <div class="col-3 form-control label">
-                <h4 class="listing_desc">Listing Type</h4>
+            <div class="col-3 label">
+                <h4 class="listing_desc form-control text-center">Listing Type</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
