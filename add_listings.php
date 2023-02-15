@@ -56,7 +56,7 @@ require_once "config.php";
                 </div>
             </div>
             <div class = "col-3 form">
-                <div class="listing_desc">
+                <div class="form-control">
                     <h4 class="listing_desc">Listing Name</h4>
                 </div>
                 <div class="form-control">
