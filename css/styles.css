@@ -258,7 +258,7 @@
 .listing_desc{
     color: #990000;
 }
-.form-control{
+.col-3.form-control{
     margin-top:5px;
     margin-left: 10px;
     justify-content:center
