@@ -57,7 +57,7 @@ $user_oauth = $_SESSION['user_token'];
             <div class="row justify-content-center">
                 <div class="col-11 form-control mb-1"><h4 class="create-profile text-center">Please Select Your User Type </h4></div>
             </div>
-            <form action= "" method = "POST" autocomplete = "">
+            <form class="form1" action= "" method = "POST" autocomplete = "">
                 <div class="row justify-content-center">
                     <div class = "col-11 form-control mb-1">
                         <input type = "radio" id="student" name = "user_type" value = "STUDENT" required>
