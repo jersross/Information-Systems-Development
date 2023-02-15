@@ -35,7 +35,7 @@ require_once "config.php";
             </div>
         </div>
         <div class = "row justify-content-center flex-wrap">
-            <div class = "col-3 form">
+            <div class = "col-4 form">
                 <div class="form-control">
                     <h4 class="listing_desc">Listing Name</h4>
                 </div>
@@ -55,7 +55,7 @@ require_once "config.php";
                     <h4 class="listing_desc">Listing Type</h4>
                 </div>
             </div>
-            <div class = "col-3 form">
+            <div class = "col-5 form">
                 <div class="form-group">
                     <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
                 </div>
