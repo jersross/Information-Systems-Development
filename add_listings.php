@@ -36,45 +36,45 @@ require_once "config.php";
         </div>
         <div class="col-8 form align-content-center">
             <div class = "row justify-content-center">
-                <div class="col-2 form-control">
+                <div class="col-3 form-control">
                     <h4 class="listing_desc">Listing Name</h4>
                 </div>
-                <div class="col-5 form-group">
+                <div class="col-8 form-group">
                     <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
                 </div></div>
             <div class = "row justify-content-center">
-                <div class="col-2 form-control">
+                <div class="col-3 form-control">
                     <h4 class="listing_desc">Bedrooms</h4>
                 </div>
-                <div class="col-5 form-group">
+                <div class="col-8 form-group">
                     <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
                 </div></div>
             <div class = "row justify-content-center">
-                <div class="col-2 form-control">
+                <div class="col-3 form-control">
                     <h4 class="listing_desc">Bathrooms</h4>
                 </div>
-                <div class="col-5 form-group"">
+                <div class="col-8 form-group"">
                     <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
                 </div></div>
             <div class = "row justify-content-center">
-                <div class="col-2 form-control">
+                <div class="col-3 form-control">
                     <h4 class="listing_desc">Squarefeet</h4>
                 </div>
-                <div class="col-5 form-group">
+                <div class="col-8 form-group">
                     <input class="form-control" type = "text" name = "listing_sqft" placeholder = "Enter the total square feet here" required>
                 </div></div>
             <div class = "row justify-content-center">
-                <div class="col-2 form-control">
+                <div class="col-3 form-control">
                     <h4 class="listing_desc">Description</h4>
                 </div>
-                <div class="col-5 form-group">
+                <div class="col-8 form-group">
                     <input class="form-control" type = "text" name = "listing_description" placeholder = "Please describe the listing here" required>
                 </div></div>
             <div class = "row justify-content-center">
-                <div class="col-2 form-control">
+                <div class="col-3 form-control">
                     <h4 class="listing_desc">Listing Type</h4>
                 </div>
-                <div class="col-5 form-group">
+                <div class="col-8 form-group">
                     <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
                 </div></div>
             <!-- <div class = "row justify-content-center">
