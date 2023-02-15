@@ -30,7 +30,7 @@ require_once "config.php";
     </div>
     <div class = "container-fluid">
         <div class ="row justify-content-center">
-            <div class = "col-10 form">
+            <div class = "col-8 form">
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
@@ -47,14 +47,14 @@ require_once "config.php";
                 <h4 class="listing_desc form-control text-center">Bedrooms</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "listing_beds" placeholder = "Enter the number of bedrooms here" required>
+                <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="1" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
                 <h4 class="listing_desc form-control text-center">Bathrooms</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "listing_bath" placeholder = "Enter the number of bathrooms here" required>
+            <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="1" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
@@ -75,7 +75,8 @@ require_once "config.php";
                 <h4 class="listing_desc form-control text-center">Listing Type</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "listing_type" placeholder = "Apartment / House / Townhouse etc.." required>
+                <input class="form-control" type = "radio" name = "listing_type" id="apartment" value="apartment" required>
+                <label for="apartment">Apartment</input>
             </div></div>
         <!-- <div class = "row justify-content-center">
         </div>
