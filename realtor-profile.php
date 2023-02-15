@@ -67,7 +67,7 @@ require_once "user_data.php";
                     </div>
                 </div>
                 <div class="button_container">
-                    <p><a type="button" class="realtor_button" href="add-listing.php"> Add A Lisiting </a></p>
+                    <p><a type="button" class="realtor_button" href="add_listing.php"> Add A Lisiting </a></p>
                 </div>
             </div>
         </div>

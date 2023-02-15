@@ -16,7 +16,7 @@ require_once "user_data.php";
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class="btn btn" href="home.php"> Home </a>
         <a class = "btn btn" href= "map.php">Map </a>
-        <a class = "btn active" href = "add_listings.php">Add_Listing!</a>
+        <a class = "btn active" href = "add_listing.php">Add_Listing!</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
