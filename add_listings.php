@@ -34,7 +34,7 @@ require_once "config.php";
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
-        <div class="col-8 form">
+        <div class="form justify-content-center">
             <div class = "row  justify-content-center">
                 <div class="col-3 form-control">
                     <h4 class="listing_desc">Listing Name</h4>
