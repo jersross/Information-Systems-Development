@@ -75,10 +75,10 @@ require_once "config.php";
                 <h4 class="listing_desc form-control text-center">Listing Type</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control" type = "radio" name = "listing_type" id="apartment" value="apartment" required>
-                <label for="apartment">Apartment</input>
-                <input class="form-control" type = "radio" name = "listing_type" id="apartment" value="house" required>
-                <label for="apartment">House</input>
+                <input  type = "radio" name = "listing_type" id="apartment" value="apartment" required>
+                <label class = "form-control" for="apartment">Apartment</input>
+                <input  type = "radio" name = "listing_type" id="apartment" value="house" required>
+                <label class="form-control" for="apartment">House</input>
             </div></div>
         <!-- <div class = "row justify-content-center">
         </div>
