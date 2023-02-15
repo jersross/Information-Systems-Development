@@ -28,8 +28,8 @@ require_once "config.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class = "container-fluid">
-        <div class ="row justify-content center">
+    <div class = "container-fluid justify-content-center">
+        <div class ="row">
             <div class = "col-10 form">
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
