@@ -260,7 +260,8 @@
     margin-left:10px;
 }
 .form-control{
-    margin-top:5px;
+    /* margin-top:5px; */
+    color: #990000;
     justify-content:center;
 }
 .label{
