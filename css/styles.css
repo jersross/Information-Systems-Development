@@ -262,9 +262,7 @@
 .form-control{
     margin-top:5px;
     color: #990000;
-    justify-content:center;
 }
-.label{
-    /* margin-left: 10px; */
-    
+h4.listing_desc.form-control.text-center{
+    color:#990000;
 }
