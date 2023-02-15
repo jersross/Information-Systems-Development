@@ -268,4 +268,5 @@ h4.listing_desc.form-control.text-center{
 }
 .col-2.radio{
    background-color: #ffffff; 
+   border-radius:5px; 
 }
