@@ -101,7 +101,13 @@ require_once "config.php";
             </div>
             <div class="col-9 form-group">
                 <input class="form-control button" type = "file" multiple name="listing_images" required>
-            </div></div>
+            </div>
+        </div>
+        <div class = "row  justify-content-center">
+            <div class="col-9 form-group">
+                <input class="form-control button" type = "submit" name="submit" Value="Add the listing!">
+            </div>
+        </div>
         <!-- <div class = "row justify-content-center">
         </div>
             <div class = "col-5 form">
