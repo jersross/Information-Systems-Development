@@ -11,7 +11,7 @@ if(isset($_POST['submit_listing'])){
     $sql_query = mysqli_query($conn, $sql_grab);
     if($sql_query){
         $assoc = mysqli_fetch_assoc($sql_query);
-        echo $assoc;
+        echo $assoc['id'];
         //$userid= $assoc['id'];
         echo $user_email;
         //echo $userid['id'];
