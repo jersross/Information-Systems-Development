@@ -280,3 +280,7 @@ h4.listing_desc.form-control.text-center{
     text-align:center;
     transition: all 0.3s ease;
 }
+.col-9.form-group input.form-control.button:hover{
+    background: lightgray;
+}
+
