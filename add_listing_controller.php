@@ -14,7 +14,7 @@ if(isset($_POST['submit_listing'])){
         echo $sql_query;
         //$userid= $assoc['id'];
         echo $user_email;
-        echo $userid['id'];
+        //echo $userid['id'];
     }
     $listing_name = $_POST['listing_name'];
     $listing_beds = $_POST['listing_beds'];
