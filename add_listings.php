@@ -41,7 +41,7 @@ $user_fname = $_SESSION['user_fname'];
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
-        <form action = "add_listing_controller.php" method = "POST" autocomplete = "">
+        <form action = "add_listing_controller.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
             <div class="container form justify-content-center">
             <div class = "row justify-content-center">
                 <div class="col-3 label">
