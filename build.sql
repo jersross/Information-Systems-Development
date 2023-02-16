@@ -56,6 +56,7 @@ CREATE TABLE listing (
     squareft varchar(50) NOT NULL DEFAULT '',
     description varchar(256) NOT NULL DEFAULT '',
     listingtype varchar(50) NOT NULL DEFAULT '',
+    FOREIGN KEY (realtorid) REFERENCES user(id),
     PRIMARY KEY(id) 
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 

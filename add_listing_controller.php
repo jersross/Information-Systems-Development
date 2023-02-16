@@ -5,7 +5,15 @@ require_once "config.php";
 if(isset($_POST['submit_listing'])){
     //first pull user from db
     //header("Location: home.php");
-    $userid = $_SESSION['user_token']; 
+    //grabbing id from user table:
+    $user_oauth = $_SESSION['user_token'];
+    $sql_grab = "SELECT * FROM user WHERE oauth_uid = '$user_oauth'";
+    $sql_query = mysqli_query($conn,$sql_grab);
+    if($sql_query){
+        $assoc = mysqli_fetch_assoc($sql_query);
+        $userid = $assoc['id'];
+        echo "user id grabbed";
+    }
     $listing_name = $_POST['listing_name'];
     $listing_beds = $_POST['listing_beds'];
     $listing_baths = $_POST['listing_baths'];
