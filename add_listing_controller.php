@@ -43,7 +43,7 @@ if(isset($_POST['submit_listing'])){
         foreach($_FILES['images']['temp_name'] as $key =>$image){
             $imageTmpName = $_FILES['images']['temp_name'][$key];
             $imageName = $_FILES['images']['name'][$key];
-            $result = move_uploade_file($imageTmpName, $uploadFolder.$imageName);
+            $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
         }
         //save to db
         $sql = "INSERT INTO listing_image (listingid, image_file) VALUES ('$listing_id','$imageName')";
