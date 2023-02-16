@@ -49,12 +49,14 @@ CREATE TABLE realtor (
 
 CREATE TABLE listing (
     id int(11) NOT NULL AUTO_INCREMENT,
+    realtorid int(11) NOT NULL,
     listingname varchar(128) DEFAULT NULL,
     bedrooms varchar(50) NOT NULL DEFAULT '',
     bathrooms varchar(50) NOT NULL DEFAULT '',
     squareft varchar(50) NOT NULL DEFAULT '',
     description varchar(256) NOT NULL DEFAULT '',
     listingtype varchar(50) NOT NULL DEFAULT '',
+    FOREIGN KEY (realtorid) REFERENCES realtor(id),
     PRIMARY KEY(id) 
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
