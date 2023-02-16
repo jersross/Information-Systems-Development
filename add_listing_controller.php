@@ -53,7 +53,7 @@ if(isset($_POST['submit_listing'])){
                         //echo '<scipt> alert ("listing images uploaded successfully!")</script>';
                         //echo '<script>window.location.href="realtor-profile.php";</script>';
                     }else{
-                        echo "error in saving images"
+                        echo "error in saving images";
                     }
 
                 }
