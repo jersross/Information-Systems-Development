@@ -272,6 +272,12 @@ h4.listing_desc.form-control.text-center{
    margin-top: 5px;
    margin-left: 15px;
 }
+.col-3.radio{
+    background-color: #ffffff; 
+    border-radius:5px; 
+    margin-top: 5px;
+    margin-left: 15px;
+ }
 .col-9.form-group input.form-control.button{
     background: #ffffff;
     color: #990000;
