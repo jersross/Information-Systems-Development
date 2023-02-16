@@ -6,9 +6,9 @@ if(isset($_POST['submit_listing'])){
     //first pull user from db
     //header("Location: home.php");
     //grabbing id from user table:
-    $user_oauth = $_SESSION['user_token'];
-    $sql_grab = "SELECT * FROM user WHERE oauth_uid = '$user_oauth'";
-    $sql_query = mysqli_query($conn,$sql_grab);
+    $user_email = $_SESSION['user_email'];
+    $sql_grab = "SELECT * FROM user WHERE oauth_uid = '$user_email'";
+    $sql_query = mysqli_query($conn, $sql_grab);
     if($sql_query){
         $assoc = mysqli_fetch_assoc($sql_query);
         $userid = $assoc['id'];
