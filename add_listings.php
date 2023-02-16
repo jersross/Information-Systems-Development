@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
 require_once "config.php"; 
+ini_set('display_errors', 1);
 $user_fname = $_SESSION['user_fname'];
 ?>
 <!DOCTYPE html>
