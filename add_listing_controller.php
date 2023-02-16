@@ -12,12 +12,13 @@ if(isset($_POST['submit_listing'])){
     $listing_sqft = $_POST['listing_sqft'];
     $listing_description = "<pre>".$_POST['listing_description']."</pre>";
     $listing_type = $_POST['listing_type'];
-    $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
+    $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')
+    ";
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
+        echo $result1; 
         $select_listing = "SELECT * FROM listing WHERE realtorid='$userid'";
         $result2 = mysqli_query($conn, $select_listing); 
-        echo "result 2 has an error";
         if(mysqli_num_rows($result2)){
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
