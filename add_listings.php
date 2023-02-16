@@ -76,15 +76,15 @@ require_once "config.php";
             </div>
             <div class="col-9 form-group radio_buttons">
                 <div class="row">
-                    <div class="col-2 radio">
+                    <div class="col-3 radio">
                         <input type = "radio" name = "listing_type" id="apartment" value="apartment" required>
                         <label for="apartment">Apartment</label>
                     </div>
-                    <div class="col-2 radio">
+                    <div class="col-3 radio">
                         <input  type = "radio" name = "listing_type" id="house" value="house" required>
                         <label for="house">House</label>
                     </div>
-                    <div class="col-2 radio">
+                    <div class="col-3 radio">
                         <input  type = "radio" name = "listing_type" id="townhouse" value="townhouse" required>
                         <label for="townhouse">Townhouse</label>
                     </div>
