@@ -13,7 +13,7 @@ if(isset($_POST['submit_listing'])){
         $assoc = mysqli_fetch_assoc($sql_query);
         $userid = $assoc['id'];
         echo $user_email;
-        echo $userid;
+        echo $userid['id'];
     }
     $listing_name = $_POST['listing_name'];
     $listing_beds = $_POST['listing_beds'];
