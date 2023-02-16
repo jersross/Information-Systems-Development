@@ -30,7 +30,7 @@ require_once "config.php";
     </div>
     <div class = "container-fluid">
         <div class ="row justify-content-center">
-            <div class = "col-8 form">
+            <div class = "col-10 form">
                 <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
