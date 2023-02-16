@@ -283,6 +283,6 @@ h4.listing_desc.form-control.text-center{
 .col-9.form-group input.form-control.button:hover{
     background: lightgray;
 }
-.welcome{
+.col-8.form .welcome{
     color:#ffffff;
 }
