@@ -84,14 +84,15 @@ $user_oauth = $_SESSION['user_token'];
                         <h4 class="listing_desc form-control text-center">User Type: </h4>
                     </div>
                     <div class="col-9 form-group radio_buttons">
-                    <div class="row">
-                        <div class="col-3 radio">
-                            <input type = "radio" name = "user_type" id="student" value="STUDENT" required>
-                            <label for="student">Student</label>
-                        </div>
-                        <div class="col-3 radio">
-                            <input  type = "radio" name = "user_type" id="realtor" value="REALTOR" required>
-                            <label for="realtor">Realtor</label>
+                        <div class="row">
+                            <div class="col-3 radio">
+                                <input type = "radio" name = "user_type" id="student" value="STUDENT" required>
+                                <label for="student">Student</label>
+                            </div>
+                            <div class="col-3 radio">
+                                <input  type = "radio" name = "user_type" id="realtor" value="REALTOR" required>
+                                <label for="realtor">Realtor</label>
+                            </div>
                         </div>
                     </div>
                 </div>
