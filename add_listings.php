@@ -29,85 +29,87 @@ require_once "config.php";
         <?php } ?>
     </div>
     <div class = "container-fluid">
-        <div class ="row justify-content-center">
-            <div class = "col-8 form">
-                <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
+        <form action="" method="POST" autocomplete = "">
+            <div class ="row justify-content-center">
+                <div class = "col-8 form">
+                    <div class="heading"><h1 class="text-center">Add a Listing to Your Page!</h3></div>
+                </div>
             </div>
-        </div>
-        <div class="container form justify-content-center">
-        <div class = "row justify-content-center">
-            <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Listing Name</h4>
-            </div>
-            <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
-            </div></div>
-        <div class = "row  justify-content-center">
-            <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Number of Bedrooms</h4>
-            </div>
-            <div class="col-9 form-group">
-                <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="Enter the number of bedrooms here" required>
-            </div></div>
-        <div class = "row  justify-content-center">
-            <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Number of Bathrooms</h4>
-            </div>
-            <div class="col-9 form-group">
-                <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="Enter the number of bathrooms here" required>
-            </div></div>
-        <div class = "row  justify-content-center">
-            <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Total Square-feet</h4>
-            </div>
-            <div class="col-9 form-group">
-            <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10" placeholder="Enter the total square feet here" required>
-            </div></div>
-        <div class = "row  justify-content-center">
-            <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Description</h4>
-            </div>
-            <div class="col-9 form-group">
-                <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" required>
-            </div></div>
-        <div class = "row  justify-content-center">
-            <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Listing Type</h4>
-            </div>
-            <div class="col-9 form-group radio_buttons">
-                <div class="row">
-                    <div class="col-2 radio">
-                        <input type = "radio" name = "listing_type" id="apartment" value="apartment" required>
-                        <label for="apartment">Apartment</label>
-                    </div>
-                    <div class="col-2 radio">
-                        <input  type = "radio" name = "listing_type" id="house" value="house" required>
-                        <label for="house">House</label>
-                    </div>
-                    <div class="col-2 radio">
-                        <input  type = "radio" name = "listing_type" id="townhouse" value="townhouse" required>
-                        <label for="townhouse">Townhouse</label>
-                    </div>
-                    <div class="col-2 radio">
-                        <input  type = "radio" name = "listing_type" id="studio" value="studio" required>
-                        <label for="townhouse">Studio</label>
+            <div class="container form justify-content-center">
+            <div class = "row justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Listing Name</h4>
+                </div>
+                <div class="col-9 form-group">
+                    <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
+                </div></div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Number of Bedrooms</h4>
+                </div>
+                <div class="col-9 form-group">
+                    <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="Enter the number of bedrooms here" required>
+                </div></div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Number of Bathrooms</h4>
+                </div>
+                <div class="col-9 form-group">
+                    <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="Enter the number of bathrooms here" required>
+                </div></div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Total Square-feet</h4>
+                </div>
+                <div class="col-9 form-group">
+                <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10" placeholder="Enter the total square feet here" required>
+                </div></div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Description</h4>
+                </div>
+                <div class="col-9 form-group">
+                    <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" required>
+                </div></div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Listing Type</h4>
+                </div>
+                <div class="col-9 form-group radio_buttons">
+                    <div class="row">
+                        <div class="col-2 radio">
+                            <input type = "radio" name = "listing_type" id="apartment" value="apartment" required>
+                            <label for="apartment">Apartment</label>
+                        </div>
+                        <div class="col-2 radio">
+                            <input  type = "radio" name = "listing_type" id="house" value="house" required>
+                            <label for="house">House</label>
+                        </div>
+                        <div class="col-2 radio">
+                            <input  type = "radio" name = "listing_type" id="townhouse" value="townhouse" required>
+                            <label for="townhouse">Townhouse</label>
+                        </div>
+                        <div class="col-2 radio">
+                            <input  type = "radio" name = "listing_type" id="studio" value="studio" required>
+                            <label for="townhouse">Studio</label>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class = "row  justify-content-center">
-            <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Add Images</h4>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Add Images</h4>
+                </div>
+                <div class="col-9 form-group">
+                    <input class="form-control button" type = "file" multiple name="listing_images" required>
+                </div>
             </div>
-            <div class="col-9 form-group">
-                <input class="form-control button" type = "file" multiple name="listing_images" required>
+            <div class = "row  justify-content-center">
+                <div class="col-9 form-group">
+                    <input class="form-control button" type = "submit" name="submit" Value="Add the listing!">
+                </div>
             </div>
-        </div>
-        <div class = "row  justify-content-center">
-            <div class="col-9 form-group">
-                <input class="form-control button" type = "submit" name="submit" Value="Add the listing!">
-            </div>
-        </div>
+        </form>
         <!-- <div class = "row justify-content-center">
         </div>
             <div class = "col-5 form">
