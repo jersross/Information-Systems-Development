@@ -37,7 +37,7 @@ CREATE TABLE user (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 CREATE TABLE realtor (
-    userid int(11) NOT NULL AUTO_INCREMENT,
+    userid int(11) NOT NULL,
     address varchar(128) NOT NULL DEFAULT '',
     city varchar(64) NOT NULL DEFAULT '',
     state char(2) NOT NULL DEFAULT '',
@@ -56,7 +56,7 @@ CREATE TABLE listing (
     squareft varchar(50) NOT NULL DEFAULT '',
     description varchar(256) NOT NULL DEFAULT '',
     listingtype varchar(50) NOT NULL DEFAULT '',
-    FOREIGN KEY (realtorid) REFERENCES realtor(id),
+    FOREIGN KEY (realtorid) REFERENCES user(id),
     PRIMARY KEY(id) 
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
