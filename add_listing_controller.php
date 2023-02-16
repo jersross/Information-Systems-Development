@@ -45,7 +45,7 @@ if(isset($_POST['submit_listing'])){
                 $imageTmpName = $_FILES['image']['tmp_name'][$key];
                 $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
                 if ($result){
-                    echo "move_uploaded_file success"
+                    echo "move_uploaded_file success";
                 }
             }
         }
