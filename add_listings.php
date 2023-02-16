@@ -32,9 +32,7 @@ $user_fname = $_SESSION['user_fname'];
     <div class = "container-fluid">
         <div class ="row justify-content-center">
         <?php if(isset($_SESSION['user_fname'])){
-                    echo '<div class = "col-8 form">
-                    <div class="welcome"><h1 class="text-center">'.$user_fname.'</h3></div>
-                </div>';
+                    echo '<div class = "col-8 form"><div class="welcome"><h1 class="text-center">'.$user_fname.'</h1></div></div>';
                 }?> 
         </div>
         <form action="" method="POST" autocomplete = "">
