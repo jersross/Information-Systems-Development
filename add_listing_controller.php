@@ -37,13 +37,16 @@ if(isset($_POST['submit_listing'])){
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
             //echo $listing_id;
+            $uploadFolder = 'uploads/';
+            $extension = array('jpeg','jpg','jpg');
+            foreach($_FILES['image']['tmp_name'] as $key => $value){
+                $imageName = $_FILES['image']['name'][$key];
+                echo $imageName;
+                //$imageTmpName = $_FILES['image']['tmp_name'][$key];
+                //$result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
+            }
         }
-        $uploadFolder = 'uploads/';
-        foreach($_FILES['image']['tmp_name'] as $key => $image){
-            echo $imageName = $_FILES['image']['name'][$key];
-            $imageTmpName = $_FILES['image']['tmp_name'][$key];
-            //$result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
-        }
+        
         //save to db
         // $sql = "INSERT INTO listing_image (listingid, image_file) VALUES ('$listing_id','$imageName')";
         // $query = mysqli_query($conn, $sql); 
