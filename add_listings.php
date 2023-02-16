@@ -120,15 +120,18 @@ require_once "config.php";
     </div>
     <?php
         if(isset($_POST['submit_listing'])){
+            //first pull user from db
+            $userid = $_SESSION['user_token']; 
             $listing_name = $_POST['listing_name'];
             $listing_beds = $_POST['listing_beds'];
             $listing_baths = $_POST['listing_baths'];
             $listing_sqft = $_POST['listing_sqft'];
             $listing_description = "<pre>".$_POST['listing_description']."</pre>";
             $listing_type = $_POST['listing_type'];
-            $sql1 = "INSERT INTO listing (listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
+            $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
             $result1 = mysqli_query($conn, $sql1);
             if ($result1){
+                $select_listing = "SELECT id FROM listing WHERE realtorid='$userid'";
                 $uploadFolder = 'uploads/';
                 foreach($_FILES['images']['temp_name'] as $key =>$image){
                     $imageTmpName = $_FILES['images']['temp_name'][$key];
