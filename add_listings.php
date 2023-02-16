@@ -33,7 +33,7 @@ require_once "config.php";
         <?php if(isset($_SESSION['user_fname'])){
                     echo '<div class = "col-8 form">
                     <div class="welcome"><h1 class="text-center">'.$_SESSION['user_fname'].'</h3></div>
-                </div>'
+                </div>';
                 }?> 
             <div class = "col-8 form">
                 <div class="welcome"><h1 class="text-center"></h3></div>
