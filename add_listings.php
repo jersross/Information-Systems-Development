@@ -100,7 +100,7 @@ require_once "config.php";
                 <h4 class="listing_desc form-control text-center">Add Images</h4>
             </div>
             <div class="col-9 form-group">
-                <input class="form-control button" type = "images" multiple name = "listing_images" required>
+                <input class="form-control button" type = "file" multiple name="listing_images" required>
             </div></div>
         <!-- <div class = "row justify-content-center">
         </div>
