@@ -4,7 +4,7 @@ require_once 'user_data.php';
 require_once "config.php";
 if(isset($_POST['submit_listing'])){
     //first pull user from db
-    header("Location: home.php");
+    //header("Location: home.php");
     $userid = $_SESSION['user_token']; 
     $listing_name = $_POST['listing_name'];
     $listing_beds = $_POST['listing_beds'];
