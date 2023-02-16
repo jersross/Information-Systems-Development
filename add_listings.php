@@ -108,7 +108,7 @@ $user_fname = $_SESSION['user_fname'];
                     <h4 class="listing_desc form-control text-center">Add Images</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control button" type = "file" multiple name="images[]" required>
+                    <input class="form-control button" type = "file" multiple name="image[]" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">

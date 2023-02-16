@@ -39,9 +39,9 @@ if(isset($_POST['submit_listing'])){
             //echo $listing_id;
         }
         $uploadFolder = 'uploads/';
-        foreach($_FILES['images']['temp_name'] as $key =>$image){
-            echo $imageTmpName = $_FILES['images']['temp_name'][$key];
-            echo $imageName = $_FILES['images']['name'][$key];
+        foreach($_FILES['image']['tmp_name'] as $key =>$image){
+            echo $imageName = $_FILES['image']['name'][$key];
+            $imageTmpName = $_FILES['image']['tmp_name'][$key];
             //$result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
         }
         //save to db
