@@ -145,7 +145,7 @@ require_once "config.php";
                     echo "image saved successfully";
                 }else{
                     echo "error in saving images";
-                    die();
+                    //die();
                 }
                 if ($result){
                     echo '<scipt> alert ("listing images uploaded successfully!")</script>';
