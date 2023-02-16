@@ -54,7 +54,7 @@ CREATE TABLE listing (
     bedrooms varchar(50) NOT NULL DEFAULT '',
     bathrooms varchar(50) NOT NULL DEFAULT '',
     squareft varchar(50) NOT NULL DEFAULT '',
-    description varchar(256) NOT NULL DEFAULT '',
+    description TEXT NOT NULL DEFAULT '',
     listingtype varchar(50) NOT NULL DEFAULT '',
     FOREIGN KEY (realtorid) REFERENCES user(id),
     PRIMARY KEY(id) 
