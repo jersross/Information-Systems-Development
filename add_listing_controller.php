@@ -30,14 +30,13 @@ if(isset($_POST['submit_listing'])){
     //echo $listing_type ;
     $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) VALUES ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
-    echo "result1 attempted";
     if ($result1){
-        echo "success";
         $select_listing = "SELECT * FROM listing WHERE realtorid='$userid'";
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
+            echo $listing_id;
         }
         $uploadFolder = 'uploads/';
         foreach($_FILES['images']['temp_name'] as $key =>$image){
