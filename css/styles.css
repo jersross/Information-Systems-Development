@@ -272,3 +272,11 @@ h4.listing_desc.form-control.text-center{
    margin-top: 5px;
    margin-left: 15px;
 }
+input.form-control.button{
+    background: #ffffff;
+    color: #990000;
+    margin-top: 3px;
+    font-weight: bold;
+    text-align:center;
+    transition: all 0.3s ease;
+}
