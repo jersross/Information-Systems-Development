@@ -28,7 +28,7 @@ if(isset($_POST['submit_listing'])){
     //echo $listing_description;
     $listing_type = $_POST['listing_type'];
     //echo $listing_type ;
-    $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
+    $sql1 = "INSERT INTO listing (listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type') WHERE realtorid = '$userid'";
     $result1 = mysqli_query($conn, $sql1);
     echo "result1 attempted";
     if ($result1){
