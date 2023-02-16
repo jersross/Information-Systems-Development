@@ -17,21 +17,21 @@ if(isset($_POST['submit_listing'])){
         //echo $userid['id'];
     }
     $listing_name = $_POST['listing_name'];
-    echo $listing_name; 
+    //echo $listing_name; 
     $listing_beds = $_POST['listing_beds'];
-    echo $listing_beds;
+    //echo $listing_beds;
     $listing_baths = $_POST['listing_baths'];
-    echo $listing_baths ;
+    //echo $listing_baths ;
     $listing_sqft = $_POST['listing_sqft'];
-    echo $listing_sqft;
+    //echo $listing_sqft;
     $listing_description = "<pre>".$_POST['listing_description']."</pre>";
-    echo $listing_description;
+    //echo $listing_description;
     $listing_type = $_POST['listing_type'];
-    echo $listing_type ;
+    //echo $listing_type ;
     $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
-        echo $result1; 
+        echo "success";
         $select_listing = "SELECT * FROM listing WHERE realtorid='$userid'";
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
