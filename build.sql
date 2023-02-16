@@ -66,7 +66,7 @@ CREATE TABLE preferences (
     bedrooms varchar(50) NOT NULL DEFAULT '',
     bathrooms varchar(50) NOT NULL DEFAULT '',
     squareft varchar(50) NOT NULL DEFAULT '',
-    description varchar(256) DEFAULT '',
+    description text DEFAULT '',
     listingtype varchar(50) NOT NULL DEFAULT '',
     PRIMARY KEY(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
