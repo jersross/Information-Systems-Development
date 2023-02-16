@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
 require_once "config.php"; 
+$user_fname = $_SESSION['user_fname'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,7 +33,7 @@ require_once "config.php";
         <div class ="row justify-content-center">
         <?php if(isset($_SESSION['user_fname'])){
                     echo '<div class = "col-8 form">
-                    <div class="welcome"><h1 class="text-center">'.$_SESSION['user_fname'].'</h3></div>
+                    <div class="welcome"><h1 class="text-center">'.$user_fname.'</h3></div>
                 </div>';
                 }?> 
         </div>
