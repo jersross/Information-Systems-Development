@@ -44,21 +44,21 @@ require_once "config.php";
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Bedrooms</h4>
+                <h4 class="listing_desc form-control text-center">Number of Bedrooms</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="Enter the number of bedrooms here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Bathrooms</h4>
+                <h4 class="listing_desc form-control text-center">Number of Bathrooms</h4>
             </div>
             <div class="col-9 form-group">
                 <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="Enter the number of bathrooms here" required>
             </div></div>
         <div class = "row  justify-content-center">
             <div class="col-3 label">
-                <h4 class="listing_desc form-control text-center">Squarefeet</h4>
+                <h4 class="listing_desc form-control text-center">Total Square-feet</h4>
             </div>
             <div class="col-9 form-group">
             <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10" placeholder="Enter the total square feet here" required>
@@ -95,6 +95,13 @@ require_once "config.php";
                 </div>
             </div>
         </div>
+        <div class = "row  justify-content-center">
+            <div class="col-3 label">
+                <h4 class="listing_desc form-control text-center">Add Images</h4>
+            </div>
+            <div class="col-9 form-group">
+                <input class="form-control button" type = "images" multiple name = "listing_images" required>
+            </div></div>
         <!-- <div class = "row justify-content-center">
         </div>
             <div class = "col-5 form">
