@@ -28,7 +28,7 @@ if(isset($_POST['submit_listing'])){
     //echo $listing_description;
     $listing_type = $_POST['listing_type'];
     //echo $listing_type ;
-    $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
+    $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) VALUES ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
     echo "result1 attempted";
     if ($result1){
@@ -46,7 +46,7 @@ if(isset($_POST['submit_listing'])){
             $result = move_uploade_file($imageTmpName, $uploadFolder.$imageName);
         }
         //save to db
-        $sql = "INSERT INTO listing_image (listingid, image_file) AS ('$listing_id','$imageName')";
+        $sql = "INSERT INTO listing_image (listingid, image_file) VALUES ('$listing_id','$imageName')";
         $query = mysqli_query($conn, $sql); 
         if ($query){
             echo "image saved successfully";
