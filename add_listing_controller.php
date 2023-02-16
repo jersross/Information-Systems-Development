@@ -10,8 +10,8 @@ if(isset($_POST['submit_listing'])){
     $sql_grab = "SELECT * FROM user WHERE email = '$user_email'";
     $sql_query = mysqli_query($conn, $sql_grab);
     if($sql_query){
-        //$assoc = mysqli_fetch_assoc($sql_query);
-        echo $sql_query;
+        $assoc = mysqli_fetch_assoc($sql_query);
+        echo $assoc;
         //$userid= $assoc['id'];
         echo $user_email;
         //echo $userid['id'];
