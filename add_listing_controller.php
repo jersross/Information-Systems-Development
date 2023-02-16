@@ -50,8 +50,8 @@ if(isset($_POST['submit_listing'])){
                     $query = mysqli_query($conn, $sql);
                     if ($query){
                         echo "image saved successfully";
-                        //echo '<scipt> alert ("listing images uploaded successfully!")</script>';
-                        //echo '<script>window.location.href="realtor-profile.php";</script>';
+                        echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+                        echo '<script>window.location.href="realtor-profile.php";</script>';
                     }else{
                         echo "error in saving images";
                     }
