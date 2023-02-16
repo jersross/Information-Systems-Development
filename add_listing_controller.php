@@ -45,7 +45,17 @@ if(isset($_POST['submit_listing'])){
                 $imageTmpName = $_FILES['image']['tmp_name'][$key];
                 $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
                 if ($result){
-                    echo "move_uploaded_file success";
+                    //echo "move_uploaded_file success";
+                    $sql = "INSERT INTO listing_image (listingid, image_file) VALUES ('$listing_id','$imageName')";
+                    $query = mysqli_query($conn, $sql);
+                    if ($query){
+                        echo "image saved successfully";
+                        //echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+                        //echo '<script>window.location.href="realtor-profile.php";</script>';
+                    }else{
+                        echo "error in saving images"
+                    }
+
                 }
             }
         }
