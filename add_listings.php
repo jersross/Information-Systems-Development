@@ -30,13 +30,13 @@ require_once "config.php";
     </div>
     <div class = "container-fluid">
         <div class ="row justify-content-center">
+        <?php if(isset($_SESSION['user_fname'])){
+                    echo '<div class = "col-8 form">
+                    <div class="welcome"><h1 class="text-center">'.$_SESSION['user_fname'].'</h3></div>
+                </div>'
+                }?> 
             <div class = "col-8 form">
-                <div class="welcome"><h1 class="text-center"><?php
-                if(isset($_SESSION['user_fname'])){
-                    echo "Hello ".$_SESSION['user_fname'];
-                } 
-                ?>
-                </h3></div>
+                <div class="welcome"><h1 class="text-center"></h3></div>
             </div>
         </div>
         <form action="" method="POST" autocomplete = "">
