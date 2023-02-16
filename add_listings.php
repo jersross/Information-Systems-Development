@@ -108,17 +108,69 @@ require_once "config.php";
                     <h4 class="listing_desc form-control text-center">Add Images</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control button" type = "file" multiple name="listing_images" required>
+                    <input class="form-control button" type = "file" multiple name="images[]" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
                 <div class="col-9 form-group">
-                    <input class="form-control button" type = "submit" name="submit" Value="Add the listing!">
+                    <input class="form-control button" type = "submit" name="submit_listing" Value="Add the listing!">
                 </div>
             </div>
         </form>
     </div>
-    </div>
+    <?php
+        if(isset($_POST['submit_listing'])){
+            $listing_name = $_POST['listing_name'];
+            $listing_beds = $_POST['listing_beds'];
+            $listing_baths = $_POST['listing_baths'];
+            $listing_sqft = $_POST['listing_sqft'];
+            $listing_description = "<pre>".$_POST['listing_description']."</pre>";
+            $listing_type = $_POST['listing_type'];
+            $sql1 = "INSERT INTO listing (listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
+            $result1 = mysqli_query($conn, $sql1);
+            if ($result1){
+                $uploadFolder = 'uploads/';
+                foreach($_FILES['images']['temp_name'] as $key =>$image){
+                    $imageTmpName = $_FILES['images']['temp_name'][$key];
+                    $imageName = $_FILES['images']['name'][$key];
+                    $result = move_uploade_file($imageTmpName, $uploadFolder.$imageName);
+                }
+                //save to db
+                $sql = "INSERT INTO listing_image (image_file) AS ('$imageName')";
+                $query = mysqli_query($conn, $sql); 
+                if ($query){
+                    echo "image saved successfully";
+                }else{
+                    echo "error in saving images";
+                    die();
+                }
+                if ($result){
+                    echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+                    echo '<script>window.location.href="realtor-profile.php";</script>';
+                }
+            }
+            // $uploadFolder = 'uploads/';
+            // foreach($_FILES['images']['temp_name'] as $key =>$image){
+            //     $imageTmpName = $_FILES['images']['temp_name'][$key];
+            //     $imageName = $_FILES['images']['name'][$key];
+            //     $result = move_uploade_file($imageTmpName, $uploadFolder.$imageName);
+            // }
+            // //save to db
+            // $sql = "INSERT INTO listing_image (image_file) AS ('$imageName')";
+            // $query = mysqli_query($conn, $sql); 
+            // if ($query){
+            //     echo "image saved successfully";
+            // }else{
+            //     echo "error in saving images";
+            //     die();
+            // }
+            // if ($result){
+            //     echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+            //     echo '<script>window.location.href="realtor-profile.php";</script>';
+            // }
+
+        }
+    ?>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>

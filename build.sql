@@ -30,7 +30,6 @@ CREATE TABLE user (
     first_name varchar(50) CHARACTER SET utf8 NOT NULL DEFAULT '',
     last_name varchar(50) CHARACTER SET utf8 NOT NULL DEFAULT '',  
     email varchar(128) CHARACTER SET utf8 NOT NULL DEFAULT '',
-    gender varchar(50) CHARACTER SET utf8 NULL DEFAULT NULL,
     verifiedEmail int(11) NOT NULL DEFAULT 0,
     picture varchar(255) CHARACTER SET utf8 NULL DEFAULT NULL,
     user_type varchar(200) NULL DEFAULT '',
@@ -88,8 +87,7 @@ CREATE TABLE messages (
 CREATE TABLE listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL,
-    image_file longblob NOT NULL DEFAULT "",
-    image_name varchar(128) DEFAULT '',
+    image_file varchar(255) NOT NULL DEFAULT "",
     PRIMARY KEY(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
