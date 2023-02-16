@@ -88,6 +88,10 @@ require_once "config.php";
                         <input  type = "radio" name = "listing_type" id="townhouse" value="townhouse" required>
                         <label for="townhouse">Townhouse</label>
                     </div>
+                    <div class="col-3 radio">
+                        <input  type = "radio" name = "listing_type" id="studio" value="studio" required>
+                        <label for="townhouse">Studio</label>
+                    </div>
                 </div>
             </div>
         </div>
