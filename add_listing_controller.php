@@ -30,7 +30,7 @@ if(isset($_POST['submit_listing'])){
     //echo $listing_type ;
     $sql1 = "INSERT INTO listing (realtorid, listingname, bedrooms, bathrooms, squareft, description, listingtype) AS ('$userid','$listing_name','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
-    echo "result1 attempted"
+    echo "result1 attempted";
     if ($result1){
         echo "success";
         $select_listing = "SELECT * FROM listing WHERE realtorid='$userid'";
