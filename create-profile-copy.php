@@ -7,6 +7,23 @@ require_once "login-controller.php";
 //    header("login-user.php");
 //}
 // turning session into variables
+if (isset($_SESSION['user_token'])){
+    $user_full_name = $_SESSION['user_full_name'];
+    $user_fname = $_SESSION['user_fname'];
+    $user_lname = $_SESSION['user_lname'];
+    $user_email = $_SESSION['user_email'];
+    $user_verify = $_SESSION['user_verify'];
+    $user_picture = $_SESSION['user_picture'];
+    $user_oauth = $_SESSION['user_token'];
+}else{
+    $user_full_name = '';
+    $user_fname = '';
+    $user_lname = '';
+    $user_email = '';
+    $user_verify = '';
+    $user_picture = '';
+    $user_oauth = '';
+}
 $user_full_name = $_SESSION['user_full_name'];
 $user_fname = $_SESSION['user_fname'];
 $user_lname = $_SESSION['user_lname'];
@@ -67,8 +84,8 @@ $user_oauth = $_SESSION['user_token'];
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">Last Name: </h4>
                     </div>
-                    <div class="col-9 form-control">
-                        <?php echo $user_lname; ?>
+                    <div class="col-9">
+                        <div class="form-control"><?php echo $user_lname; ?></div>
                      </div>
                 </div>
                 <div class="row justify-content-center">
