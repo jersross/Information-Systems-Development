@@ -52,7 +52,7 @@ if (isset($_SESSION['user_token'])){
             <div class="col-2 form">
                 <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
             </div>
-            <div class="col-4 offset-sm-3 form">
+            <div class="col-4 offset-sm-2 form">
                 <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
             </div>
         </div>
