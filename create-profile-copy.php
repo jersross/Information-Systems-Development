@@ -52,9 +52,12 @@ if (isset($_SESSION['user_token'])){
             <div class="col-2 form">
                 <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
             </div>
+            <div class="col-4 form">
+                <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
+            </div>
         </div>
         <div class ="row justify-content-center">
-            <?php if(isset($_SESSION['user_token'])){
+            <?php if(isset($_SESSION['user_full_name'])){
                         echo '<div class = "col-8 form"><div class="welcome"><h1 class="text-center">'.$user_full_name.'</h1></div></div>';
             } ?> 
         </div>
