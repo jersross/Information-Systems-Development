@@ -298,3 +298,6 @@ h4.listing_desc.form-control.text-center{
 .welcome{
     color:#ffffff;
 }
+.col-9 .form-control{
+    color: #990000;
+}
