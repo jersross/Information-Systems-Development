@@ -59,7 +59,7 @@ $user_oauth = $_SESSION['user_token'];
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">First Name: </h4>
                     </div>
-                    <div class="col-9 form-group">
+                    <div class="col-9">
                         <div class="form-control"><?php echo $user_fname; ?></div>
                      </div>
                 </div>
@@ -67,7 +67,7 @@ $user_oauth = $_SESSION['user_token'];
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">Last Name: </h4>
                     </div>
-                    <div class="col-9 form-group">
+                    <div class="col-9">
                         <div class="form-control"><?php echo $user_lname; ?></div>
                      </div>
                 </div>
@@ -75,7 +75,7 @@ $user_oauth = $_SESSION['user_token'];
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">Email: </h4>
                     </div>
-                    <div class="col-9 form-group">
+                    <div class="col-9">
                         <div class="form-control"><?php echo $user_email; ?></div>
                      </div>
                 </div>
