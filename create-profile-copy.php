@@ -48,12 +48,16 @@ if (isset($_SESSION['user_token'])){
         <?php } ?>
     </div>
     <div class = "container-fluid">
-        <div class = "row justify-content-right">
-            <div class="col-2 form">
-                <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
-            </div>
-            <div class="col-4 form">
-                <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
+        <div class= "row">
+            <div class = "row justify-content-right">
+                <div class="col-2 form">
+                    <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-4 form">
+                        <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class ="row justify-content-center">
