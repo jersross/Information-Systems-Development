@@ -16,10 +16,10 @@ if (isset($_SESSION['user_token'])){
     $user_picture = $_SESSION['user_picture'];
     $user_oauth = $_SESSION['user_token'];
 }else{
-    $user_full_name = '';
-    $user_fname = '';
-    $user_lname = '';
-    $user_email = '';
+    $user_full_name = 'full name';
+    $user_fname = 'first name';
+    $user_lname = 'last name';
+    $user_email = 'email ';
     $user_verify = '';
     $user_picture = '';
     $user_oauth = '';
