@@ -7,13 +7,23 @@ require_once "login-controller.php";
 //    header("login-user.php");
 //}
 // turning session into variables
-$user_full_name = $_SESSION['user_full_name'];
-$user_fname = $_SESSION['user_fname'];
-$user_lname = $_SESSION['user_lname'];
-$user_email = $_SESSION['user_email'];
-$user_verify = $_SESSION['user_verify'];
-$user_picture = $_SESSION['user_picture'];
-$user_oauth = $_SESSION['user_token'];
+if (isset($_SESSION['user_token'])){
+    $user_full_name = $_SESSION['user_full_name'];
+    $user_fname = $_SESSION['user_fname'];
+    $user_lname = $_SESSION['user_lname'];
+    $user_email = $_SESSION['user_email'];
+    $user_verify = $_SESSION['user_verify'];
+    $user_picture = $_SESSION['user_picture'];
+    $user_oauth = $_SESSION['user_token'];
+}else{
+    $user_full_name = 'full name';
+    $user_fname = 'first name';
+    $user_lname = 'last name';
+    $user_email = 'email ';
+    $user_verify = '';
+    $user_picture = '';
+    $user_oauth = '';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,47 +47,75 @@ $user_oauth = $_SESSION['user_token'];
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class = "container-fluid container-profile d-flex">
-        <div class = "col-6 form">
-            <div class = "row justify-content-center">
-                <div class><?php echo "<h1> Welcome ".$user_full_name."</h3>";?></div>
+    <div class = "container-fluid">
+        <div class = "row justify-content-right">
+            <div class="col-2 form">
+                <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
             </div>
-            <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h4 class="text-center create-profile">Finish Creating Your Profile</h4></div>
+            <div class="col-4 offset-sm-2 form">
+                <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
             </div>
-            <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h6 class= "create-profile">First name: <?php echo $user_fname;?></h6></div>
-            </div>
-            <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h6 class= "create-profile">Last name: <?php echo $user_lname;?></h6></div>
-            </div>
-            <div class = "row justify-content-center">
-                <div class="col-11 form-control mb-1"><h6 class= "create-profile">Email: <?php echo $user_email;?></h6></div>
-            </div> 
-            <div class="row justify-content-center">
-                <div class="col-11 form-control mb-1"><h4 class="create-profile text-center">Please Select Your User Type </h4></div>
-            </div>
-            <form class = "form-css" action= "" method = "POST" autocomplete = "">
-                <div class="row justify-content-center">
-                    <div class = "col-11 form-control mb-1">
-                        <input type = "radio" id="student" name = "user_type" value = "STUDENT" required>
-                        <label for ="student">Student</label><br>
-                    </div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class = "col-11 form-control mb-1">
-                        <input type = "radio" id="realtor" name = "user_type" value = "REALTOR">
-                        <label for ="realtor">Realtor</label><br>
-                    </div>
-                </div>
-                <div class="row justify-content-center">
-                    <div class = "col-11 mb-1"> 
-                        <input class="form-control button" type = "submit" name ="submit" value="Register now">
-                    </div>
-                </div>
-            </form>
         </div>
-    </div>
+        <div class ="row justify-content-center">
+            <?php if(isset($_SESSION['user_full_name'])){
+                        echo '<div class = "col-8 form"><div class="welcome"><h1 class="text-center">'.$user_full_name.'</h1></div></div>';
+            } ?> 
+        </div>
+        <div class = "row justify-content-center">
+            <div class = "col-8 form">
+                <div class= "heading"><h3 class="text-center">Finish Creating Your Profile!</h3></div>
+            </div>
+        </div>
+        <form action = "" method = "POST" autocomplete="">
+            <div class="container form justify-content-center">
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">First Name: </h4>
+                    </div>
+                    <div class="col-9">
+                        <div class="form-control"><?php echo $user_fname; ?></div>
+                     </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Last Name: </h4>
+                    </div>
+                    <div class="col-9">
+                        <div class="form-control"><?php echo $user_lname; ?></div>
+                     </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Email: </h4>
+                    </div>
+                    <div class="col-9">
+                        <div class="form-control"><?php echo $user_email; ?></div>
+                     </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">User Type: </h4>
+                    </div>
+                    <div class="col-9 form-group radio_buttons">
+                        <div class="row">
+                            <div class="col-3 radio">
+                                <input type = "radio" name = "user_type" id="student" value="STUDENT" required>
+                                <label for="student">Student</label>
+                            </div>
+                            <div class="col-3 radio">
+                                <input  type = "radio" name = "user_type" id="realtor" value="REALTOR" required>
+                                <label for="realtor">Realtor</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class = "row justify-content-center">
+                    <div class="col-9 form-group">
+                        <input class="form-control button" type = "submit" name="submit" Value="Finish Registration!">
+                    </div>
+                </div>
+            </div>
+        </form>
         <?php
             if(isset($_POST['submit'])){
                 $user_type = $_POST['user_type'];
