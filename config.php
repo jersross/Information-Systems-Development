@@ -29,6 +29,9 @@ if ($conn === false){
 require_once  'google-api-php-client/vendor/autoload.php';
 require_once 'google-api-php-client/src/Client.php';
 session_start();
+$profile_url = $_SESSION['user_type'];
+
+
 
 //Call google API
 //$gClient = new Google_Client();

@@ -115,11 +115,16 @@ if (isset($_SESSION['user_token'])){
             if(isset($_POST['submit'])){
                 $user_type = $_POST['user_type'];
                 $id = '';
+                if ($user_type == "REALTOR"){
+                    $_SESSION['profile_url'] = "realtor-profile.php";
+                }else{
+                    $_SESSION['profile_url'] = "student-profile.php";
+                }
                 $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
                 $result = mysqli_query($conn, $sql);
                 if ($result){
                     echo "Your profile has been created!"; 
-                    header("Location: home.php");
+                    header("refresh:3; url=home.php");
                 } else{
                     echo "User is not created";
                 }
