@@ -3,6 +3,7 @@ require_once "user_data.php";
 require_once "config.php"; 
 ini_set('display_errors', 1);
 $user_fname = $_SESSION['user_fname'];
+$user_profile = $_SESSION['user_profile'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -26,7 +27,7 @@ $user_fname = $_SESSION['user_fname'];
             <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
-            <a class = "btn btn" href = "user_profile.php">Profile</a>
+            <a class = "btn btn" href = "<?php echo $user_profile; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
