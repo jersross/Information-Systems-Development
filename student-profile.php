@@ -22,7 +22,7 @@ require_once "user_data.php";
             <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
-            <a class = "btn active" href = "user_profile.php">Profile</a>6
+            <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
