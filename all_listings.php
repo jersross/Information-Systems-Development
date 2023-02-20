@@ -35,9 +35,29 @@ require_once "config.php";
             </div>
         </div>
         <div class="container form justify-content-center">
+            <div class="row">Apartment Name</div>
             <div class="row justify-content-center">
-                <div class="col-3">
-                    <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
+                <div class="row">
+                    <div class="col-5">
+                        <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
+                    </div>
+                    <div class="col-6">
+                        <div class = "row">
+                            <div class="form-control d-flex">
+                                <h1 class="text-center">$1800-3400</h1>
+                            </div>
+                        </div>
+                        <div class = "row">
+                            <div class="form-control d-flex">
+                                <h4 class="text-center">2 Beds</h4>
+                            </div>
+                        </div>
+                        <div class = "row">
+                            <div class="form-control d-flex">
+                                <9 class="text-center">Description of apartment goes here/ maybe description of company</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
