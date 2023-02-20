@@ -35,7 +35,7 @@ require_once "config.php";
             </div>
         </div>
         <div class="container form justify-content-center">
-            <div class="row"><div class="col-5 form-control ml-1"><h1 class="text-left">Apartment Name</h1></div></div>
+            <div class="row"><div class="col-10 form-control ml-1"><h1 class="text-left">Apartment Name</h1></div></div>
             <div class="row justify-content-center">
                 <div class="row">
                     <div class="col-5 ml-1">
