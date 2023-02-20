@@ -148,7 +148,7 @@ $user_profile = $_SESSION['profile_url'];
                         </div>
                         <div class="col-2 radio">
                             <input  type = "radio" name = "listing_type" id="condo" value="condo" required>
-                            <label for="condo">Studio</label>
+                            <label for="condo">Condo</label>
                         </div>
                     </div>
                 </div>
