@@ -55,6 +55,11 @@ CREATE TABLE listing (
     bathrooms varchar(50) NOT NULL DEFAULT '',
     squareft varchar(50) NOT NULL DEFAULT '',
     description TEXT NOT NULL DEFAULT '',
+    address1 varchar(255) NOT NULL DEFAULT '',
+    address2 varchar(255) NOT NULL DEFAULT '',
+    state varchar(255) NOT NULL DEFAULT 'Indiana',
+    city varchar(255) NOT NULL DEFAULT 'Bloomington',
+    zip varchar(255) NOT NULL DEFAULT '',
     listingtype varchar(50) NOT NULL DEFAULT '',
     FOREIGN KEY (realtorid) REFERENCES user(id),
     PRIMARY KEY(id) 

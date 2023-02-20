@@ -50,35 +50,80 @@ $user_profile = $_SESSION['profile_url'];
                 </div>
                 <div class="col-9 form-group">
                     <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
-                </div></div>
+                </div>
+            </div>
             <div class = "row  justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Number of Bedrooms</h4>
                 </div>
                 <div class="col-9 form-group">
                     <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="Enter the number of bedrooms here" required>
-                </div></div>
+                </div>
+            </div>
             <div class = "row  justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Number of Bathrooms</h4>
                 </div>
                 <div class="col-9 form-group">
                     <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="Enter the number of bathrooms here" required>
-                </div></div>
+                </div>
+            </div>
             <div class = "row  justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Total Square-feet</h4>
                 </div>
                 <div class="col-9 form-group">
-                <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10" placeholder="Enter the total square feet here" required>
-                </div></div>
+                <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10000" placeholder="Enter the total square feet here" required>
+                </div>
+            </div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Primary Street Address</h4>
+                </div>
+                <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "address1" placeholder="Enter primary street address here. Ex) 12345 College Ave" required>
+                </div>
+            </div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Secondary Street Address</h4>
+                </div>
+                <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "address2" placeholder="Enter secondary street address here. Ex) apt 1" required>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">State</h4>
+                </div>
+                <div class="col-9">
+                    <div class="form-control">Indiana</div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">City</h4>
+                </div>
+                <div class="col-9">
+                    <div class="form-control">Bloomington</div>
+                </div>
+            </div>
+            <div class = "row  justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Zip</h4>
+                </div>
+                <div class="col-9 form-group">
+                <input class="form-control" type = "text" name = "zip" placeholder="Enter Zipcode here. Ex) 12345" required>
+                </div>
+            </div>
             <div class = "row  justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Description</h4>
                 </div>
                 <div class="col-9 form-group">
                     <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" required>
-                </div></div>
+                </div>
+            </div>
             <div class = "row  justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Listing Type</h4>
@@ -99,7 +144,11 @@ $user_profile = $_SESSION['profile_url'];
                         </div>
                         <div class="col-2 radio">
                             <input  type = "radio" name = "listing_type" id="studio" value="studio" required>
-                            <label for="townhouse">Studio</label>
+                            <label for="studio">Studio</label>
+                        </div>
+                        <div class="col-2 radio">
+                            <input  type = "radio" name = "listing_type" id="condo" value="condo" required>
+                            <label for="condo">Studio</label>
                         </div>
                     </div>
                 </div>
