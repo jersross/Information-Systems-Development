@@ -57,7 +57,7 @@ require_once "config.php";
                         </div>
                         <div class = "row">
                             <div class="form-control d-flex">
-                                <p class="text-center">Description of apartment goes here/ maybe description of company</p>
+                                <p class="text-center">Description of apartment goes here/ maybe description of company testing to see if this adds a new line or not</p>
                             </div>
                         </div>
                     </div>
