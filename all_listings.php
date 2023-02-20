@@ -41,7 +41,7 @@ require_once "config.php";
             </div>
             <div class="row justify-content-center">
                 <div class="row">
-                    <div class="col-5 ml-1">
+                    <div class="col-5 ml-2">
                         <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
                     </div>
                     <div class="col-6 ml-4">
