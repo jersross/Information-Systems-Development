@@ -3,7 +3,7 @@ require_once "user_data.php";
 require_once "config.php"; 
 ini_set('display_errors', 1);
 $user_fname = $_SESSION['user_fname'];
-$user_profile = $_SESSION['use//r_profile'];
+$user_profile = $_SESSION['user_profile'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
