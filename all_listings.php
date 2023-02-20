@@ -35,13 +35,16 @@ require_once "config.php";
             </div>
         </div>
         <div class="container form justify-content-center">
-            <div class="row"><div class="col-10 form-control my-1"><h1 class="text-left">Apartment Name</h1></div></div>
+            <div class="row">
+                <div class="col-10 form-control ml-1"><h1 class="text-left">Apartment Name</h1></div>
+                <div class="col-1 form control ml-2"><img class="img-fluid" src="images/favorite.png"></div>
+            </div>
             <div class="row justify-content-center">
                 <div class="row">
                     <div class="col-5 ml-1">
                         <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
                     </div>
-                    <div class="col-6 ml-4">
+                    <div class="col-7 ml-2">
                         <div class = "row">
                             <div class="form-control d-flex">
                                 <h1 class="text-center">$1800-3400</h1>
