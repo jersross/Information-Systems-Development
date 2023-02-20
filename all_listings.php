@@ -35,9 +35,9 @@ require_once "config.php";
             </div>
         </div>
         <div class="container form justify-content-center">
-            <div class="row d-flex">
+            <div class="row flex-wrap">
                 <div class="col-10 form-control ml-1"><h1 class="text-left">Apartment Name</h1></div>
-                <div class="col-1 form control d-flex ml-2"><img class="img-fluid" src="images/favorite.png"></div>
+                <div class="col-1 form control ml-2"><img class="img-fluid" src="images/favorite.png"></div>
             </div>
             <div class="row justify-content-center">
                 <div class="row">
