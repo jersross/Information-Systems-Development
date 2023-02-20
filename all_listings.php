@@ -44,7 +44,7 @@ require_once "config.php";
                     <div class="col-5 ml-1">
                         <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
                     </div>
-                    <div class="col-7 ml-2">
+                    <div class="col-7 ml-1">
                         <div class = "row">
                             <div class="form-control d-flex">
                                 <h1 class="text-center">$1800-3400</h1>
