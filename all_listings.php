@@ -97,7 +97,7 @@ require_once "config.php";
                         <div class="row justify-content-center">
                             <div class="row">
                                 <div class="col-5 ml-3">
-                                    <div class="form-control d-flex"><img class="img-fluid" src="<?php echo $home_picture;?>"></div>
+                                    <div class="form-control d-flex"><img class="img-fluid" src="<?php echo 'uploads/'.$home_picture;?>"></div>
                                 </div>
                                 <div class="col-6 ml-4">
                                     <div class = "row">
