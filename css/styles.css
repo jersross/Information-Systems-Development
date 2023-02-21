@@ -301,7 +301,7 @@ h4.listing_desc.form-control.text-center{
 .col-9 .form-control{
     color: #990000;
 }
-.pre{
+pre{
     overflow-x: auto;
     white-space: pre-wrap; 
     white-space: -moz-pre-wrap; 
