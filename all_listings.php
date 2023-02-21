@@ -102,17 +102,17 @@ require_once "config.php";
                                 <div class="col-6 ml-4">
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <h1 class="text-center">><?php echo $listing_price;?></h1>
+                                            <h1 class="text-center"><?php echo $listing_price;?></h1>
                                         </div>
                                     </div>
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <h4 class="text-center">><?php echo $listing_bedrooms;?></h4>
+                                            <h4 class="text-center"><?php echo $listing_bedrooms;?></h4>
                                         </div>
                                     </div>
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <p class="text-center">><?php echo $listing_description;?></p>
+                                            <p class="text-center"><?php echo $listing_description;?></p>
                                         </div>
                                     </div>
                                 </div>
