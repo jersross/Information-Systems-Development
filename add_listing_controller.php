@@ -17,7 +17,7 @@ if(isset($_POST['submit_listing'])){
         //echo $userid['id'];
     }
     $listing_name = $_POST['listing_name'];
-    $listing_price = $_POST['listing_price']
+    $listing_price = $_POST['listing_price'];
     //echo $listing_name; 
     $listing_beds = $_POST['listing_beds'];
     //echo $listing_beds;
