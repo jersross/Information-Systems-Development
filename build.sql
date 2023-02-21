@@ -57,7 +57,7 @@ CREATE TABLE listing (
     squareft varchar(50) NOT NULL DEFAULT '',
     description TEXT NOT NULL DEFAULT '',
     address1 varchar(255) NOT NULL DEFAULT '',
-    address2 varchar(255) NOT NULL DEFAULT '',
+    address2 varchar(255) NULL DEFAULT '',
     state varchar(255) NOT NULL DEFAULT 'Indiana',
     city varchar(255) NOT NULL DEFAULT 'Bloomington',
     zip varchar(255) NOT NULL DEFAULT '',

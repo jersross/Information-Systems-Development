@@ -20,8 +20,10 @@ if (mysqli_num_rows($listing_query)>0 ){
         $listing_zip = $row['zip'];
         $listing_type = $row['listingtype'];
         $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+        $img_result = mysqli_query($conn, $sql_images);
         if (mysqli_num_rows($img_result)>0){
-            $home_picture = $img_result["image_file"][0];
+            $fetch_img = fetch_object($conn, $img_result);
+            $home_picture = $fetch_img["image_file"][0];
            }
        }
         echo '<div class="container form justify-content-center">
