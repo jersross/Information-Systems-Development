@@ -86,7 +86,7 @@ require_once "config.php";
                         $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
-                            $fetch_img = mysqli_fetch_object($img_result);
+                            $fetch_img = mysqli_fetch_array($img_result);
                             $home_picture = $fetch_img["image_file"][0];
                         }?>
                         <div class="container form justify-content-center">
