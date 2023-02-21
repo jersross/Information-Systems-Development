@@ -87,7 +87,7 @@ require_once "config.php";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
                             $fetch_img = mysqli_fetch_object($img_result);
-                            $home_picture = $fetch_img["image_file"];
+                            $home_picture = $fetch_img["image_file"][0];
                         }?>
                         <div class="container form justify-content-center">
                         <div class="d-flex flex-row">
