@@ -52,6 +52,14 @@ $user_profile = $_SESSION['profile_url'];
                     <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
                 </div>
             </div>
+            <div class = "row justify-content-center">
+                <div class="col-3 label">
+                    <h4 class="listing_desc form-control text-center">Price Per Month</h4>
+                </div>
+                <div class="col-9 form-group">
+                    <input class="form-control" type = "number" name = "listing_price" placeholder = "Enter the price per month here, $ not needed" required>
+                </div>
+            </div>
             <div class = "row  justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Number of Bedrooms</h4>
@@ -113,7 +121,7 @@ $user_profile = $_SESSION['profile_url'];
                     <h4 class="listing_desc form-control text-center">Zip</h4>
                 </div>
                 <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "zip" placeholder="Enter Zipcode here. Ex) 12345" required>
+                <input class="form-control" type = "number" name = "zip" min = "0" max = "100000" placeholder="Enter Zipcode here. Ex) 12345" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">

@@ -3,11 +3,58 @@ require_once "user_data.php";
 require_once "config.php";
 $sql_listings = "SELECT * FROM listing"; 
 $listing_query = mysqli_query($conn, $sql_listings);
-if ($listing_query){
-    $listing_id = $listing_query["id"];
-    $listing_
+if (mysqli_num_rows($listing_query)>0 ){
+    while($row = mysqli_fetch_assoc($listing_query)){
+        $listing_id = $row["id"];
+        $realtor_id = $row['realtorid'];
+        $listing_name = $row['listingname'];
+        $listing_price = $row['price'];
+        $listing_bedrooms = $row['bedrooms'];
+        $listing_bathrooms = $row['bathrooms'];
+        $listing_squareft = $row['squareft'];
+        $listing_description = $row['description'];
+        $listing_address1 = $row['address1'];
+        $listing_address2 = $row['address2'];
+        $listing_state = $row['state'];
+        $listing_city = $row['city'];
+        $listing_zip = $row['zip'];
+        $listing_type = $row['listingtype'];
+        $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+        if (mysqli_num_rows($img_result)>0){
+            $home_picture = $img_result["image_file"][0];
+           }
+       }
+        echo '<div class="container form justify-content-center">
+        <div class="d-flex flex-row">
+            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">'.$listing_name.'</h1></div></div>
+            <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="row">
+                <div class="col-5 ml-3">
+                    <div class="form-control d-flex"><img class="img-fluid" src="'.$home_picture.'"></div>
+                </div>
+                <div class="col-6 ml-4">
+                    <div class = "row">
+                        <div class="form-control d-flex">
+                            <h1 class="text-center">'.$listing_price.'</h1>
+                        </div>
+                    </div>
+                    <div class = "row">
+                        <div class="form-control d-flex">
+                            <h4 class="text-center">'.$listing_bedrooms.'</h4>
+                        </div>
+                    </div>
+                    <div class = "row">
+                        <div class="form-control d-flex">
+                            <p class="text-center">'.$listing_description.'</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>'; 
 } 
-$sql_images = "SELECT * "
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -41,7 +88,6 @@ $sql_images = "SELECT * "
                 <div class="welcome"><h1 class="text-center">All B-Town Listings</h1></div>
             </div>
         </div>
-        <?php
             <div class="container form justify-content-center">
                 <div class="d-flex flex-row">
                     <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">Apartment Name</h1></div></div>
@@ -72,7 +118,6 @@ $sql_images = "SELECT * "
                     </div>
                 </div>
             </div>
-        ?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>

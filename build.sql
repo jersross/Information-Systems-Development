@@ -51,6 +51,7 @@ CREATE TABLE listing (
     id int(11) NOT NULL AUTO_INCREMENT,
     realtorid int(11) NOT NULL,
     listingname varchar(128) NOT NULL DEFAULT '',
+    price int(10) NOT NULL DEFAULT '',
     bedrooms varchar(50) NOT NULL DEFAULT '',
     bathrooms varchar(50) NOT NULL DEFAULT '',
     squareft varchar(50) NOT NULL DEFAULT '',
