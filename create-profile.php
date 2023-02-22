@@ -122,15 +122,14 @@ if (isset($_SESSION['user_token'])){
                 if ($result){
                     if ($user_type == "REALTOR"){
                         //setting realtor redirect
-                        echo $user_type;
                         $_SESSION['profile_url'] = "realtor-profile.php"; 
-                        echo $_SESSION['profile_url']; 
+                        //echo $_SESSION['profile_url']; 
                         echo "<script>window.location.href='verification.php';</script>";
                     }
                     else{
                         //setting student redirect
                         $_SESSION['profile_url'] = "student-profile.php";
-                        header("refresh:1; url=home.php");
+                        echo "<script>window.location.href='home.php';</script>";
                     }       
                 }
             }
