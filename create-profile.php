@@ -124,7 +124,8 @@ if (isset($_SESSION['user_token'])){
                         //setting realtor redirect
                         echo $user_type;
                         $_SESSION['profile_url'] = "realtor-profile.php"; 
-                        echo "<script>window.location.href='index.php';</script";
+                        echo $_SESSION['profile_url']; 
+                        //echo "<script>window.location.href='index.php';</script";
                     }
                     else{
                         //setting student redirect
