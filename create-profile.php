@@ -134,13 +134,13 @@ if (isset($_SESSION['user_token'])){
                 //Below updated 2.21 - Blake
                 if ($result)
                 {
-                    if ($user_type == "REALTOR")
+                    if ($_SESSION['profile_url'] = "realtor-profile.php")
                     {
                         echo "Your profile has been created!"; 
                         header("refresh:3; url=verification.php");
                     }
 
-                    elseif ($user_type == "STUDENT") //elseif needed, not else
+                    elseif ($_SESSION['profile_url'] = "student-profile.php") //elseif needed, not else
                     {
                         echo "Your profile has been created!"; 
                         header("refresh:3; url=home.php");
