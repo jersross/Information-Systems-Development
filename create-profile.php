@@ -134,6 +134,7 @@ if (isset($_SESSION['user_token'])){
                 //Below updated 2.21 - Blake
                 if ($result)
                 {
+                    {
                     if ($_SESSION['profile_url'] == "realtor-profile.php")
                     {
                         echo "Your profile has been created!"; 
@@ -152,6 +153,7 @@ if (isset($_SESSION['user_token'])){
             {
                 echo "User is not created";
             }
+        }
             
         ?>
     </div>
