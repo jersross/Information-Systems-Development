@@ -37,14 +37,6 @@ require_once "config.php";
                         $user_full_name = $row['full_name'];
                         $user_email = $row['email'];
                         $user_picture = $row['picture']
-                        
-                        /*$sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
-                        $img_result = mysqli_query($conn, $sql_images);
-                        if (mysqli_num_rows($img_result)>0){
-                            $fetch_img = mysqli_fetch_object($conn, $img_result);
-                            $home_picture = $fetch_img["image_file"][0];
-                        }
-                        */
 
                         echo '<div class="container form justify-content-center">
                         <div class="d-flex flex-row">
