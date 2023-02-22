@@ -135,12 +135,12 @@ if (isset($_SESSION['user_token'])){
                 //Below updated 2.21 - Blake
                         if ($result & $_SESSION['profile_url'] == "realtor-profile.php")
                             {
-                                echo "Your profile has been created!"; 
+                                // echo "Your profile has been created!"; 
                                 header("Location: verification.php");
                             }
                             elseif ($result & $_SESSION['profile_url'] == "student-profile.php") 
                             {
-                                echo "Your profile has been created!"; 
+                                // echo "Your profile has been created!"; 
                                 header("Location: home.php");
                             }
                         }
