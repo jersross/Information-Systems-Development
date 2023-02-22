@@ -137,7 +137,7 @@ if (isset($_SESSION['user_token'])){
                     if ($user_type == "REALTOR")
                     {
                         echo "Your profile has been created!"; 
-                        header("refresh:3; url=verification.php");
+                        header("refresh:3; url=Verification.php");
                     }
 
                     elseif ($user_type == "STUDENT") //elseif needed, not else
