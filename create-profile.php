@@ -120,9 +120,9 @@ if (isset($_SESSION['user_token'])){
                 $user_type = $_POST['user_type'];
                 $id = '';
                 if ($result){
-                    echo $user_type;
                     if ($user_type == "REALTOR"){
                         //setting realtor redirect
+                        echo $user_type;
                         $_SESSION['profile_url'] = "realtor-profile.php"; 
                         header("refresh:1; url=verification.php");
                     }
