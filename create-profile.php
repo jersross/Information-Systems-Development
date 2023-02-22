@@ -117,7 +117,7 @@ if (isset($_SESSION['user_token'])){
                 $user_type = $_POST['user_type'];
                 $id = '';
                 if ($user_type == "REALTOR"){
-                    $_SESSION['profile_url'] = "realtor-profile.php";
+                    $_SESSION['profile_url'] = "verification.php";
                 }else{
                     $_SESSION['profile_url'] = "student-profile.php";
                 }
