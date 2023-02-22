@@ -137,7 +137,7 @@ if (isset($_SESSION['user_token'])){
                     if ($_SESSION['profile_url'] == "realtor-profile.php")
                     {
                         echo "Your profile has been created!"; 
-                        header("refresh: 3; url = https://cgi.luddy.indiana.edu/~team38/verification.php");
+                        header("Refresh: 0; url = verification.php");
                     }
 
                     elseif ($_SESSION['profile_url'] == "student-profile.php") //elseif needed, not else
