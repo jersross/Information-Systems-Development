@@ -1,0 +1,10 @@
+Verification Process:
+	• Drop realtor table and create new realtor table with new verification columns
+	• Possibly create a function specifically for registering realtors
+	• Add activation code and expiry parameter to when registering realtor
+	• Create a function that finds user by username that includes the new 'active' column in the SELECT FROM WHERE statement
+	• Create a function that returns true if a user is active
+	• Create a login function that only allows active users to sign in
+	• Modify realtor registration by generating an activation code, registering the realtor with activation code, and then send an email to the realtor's email address by calling the send_activation_email() function
+	• After sending email, redirect the realtor to the login page and show a flash message that requests the realtor to activate the account via email
+	• To allow realtors to activate account after registering I need to create a public activate page or use the current verification page, anitize and validate the email and activation code, find the unverified realtor based on the email and verification code if there are no validation errors (The find_unverified_user() will also delete the unverified realtor if the expiration time is expired),activate the realtor and redirect to the login page,redirect to the registration if there’s an error
