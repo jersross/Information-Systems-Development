@@ -114,24 +114,23 @@ if (isset($_SESSION['user_token'])){
         </form>
         <?php
         // ob_start();
-            if(isset($_POST['submit']))
-            {
+            if(isset($_POST['submit'])){
                 $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
                 $result = mysqli_query($conn, $sql);
                 $user_type = $_POST['user_type'];
                 $id = '';
-                if ($user_type == "REALTOR") //User is realtor
-                {
-                    $_SESSION['profile_url'] = "realtor-profile.php"; 
-                    header("Location: verification.php");
+                if ($result){
+                    if ($user_type == "REALTOR"){
+                        //setting realtor redirect
+                        $_SESSION['profile_url'] = "realtor-profile.php"; 
+                        header("refresh:1; url=verification.php");
+                    }
+                    else{
+                        //setting student redirect
+                        $_SESSION['profile_url'] = "student-profile.php";
+                        header("refresh:1; url=home.php");
+                    }       
                 }
-                else
-                {
-                    $_SESSION['profile_url'] = "student-profile.php"; //Student
-                    header("Location: home.php");
-                }
-
-                        
             }
                 //Below updated 2.21 - Blake
                         // if ($result & $_SESSION['profile_url'] == "realtor-profile.php")
