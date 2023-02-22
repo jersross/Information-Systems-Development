@@ -113,7 +113,7 @@ if (isset($_SESSION['user_token'])){
             </div>
         </form>
         <?php
-        
+
             if(isset($_POST['submit']))
             {
                 $user_type = $_POST['user_type'];
@@ -131,6 +131,7 @@ if (isset($_SESSION['user_token'])){
 
                 $result = mysqli_query($conn, $sql);
 
+                //Below updated 2.21 - Blake
                 if ($result)
                 {
                     if ($user_type == "REALTOR")
