@@ -22,6 +22,7 @@ require_once "config.php";
         ?>
             <a class = "btn btn" href = "login-user.php">Login</a>
             <a class = "btn btn" href = "register-user.php">Register Here!</a>
+            <a class = "btn active" href = "edit-profile.php">Edit Profile</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
             <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
@@ -30,31 +31,47 @@ require_once "config.php";
     </div>
     <div class="container container1">
         <div class="form_container">
-            <form action="" method="POST">
-                <div class="profile_row">
-                    <p> <a class="profile_text"> First Name: </a><input type="text" name="user_name" required></p>
+            <form action = "" method = "POST" autocomplete="">
+            <div class="container form justify-content-center">
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">First Name: </h4>
+                    </div>
+                    <div class="col-9">
+                        <input class="form-control" type="text" placeholder="<?php echo $user_fname; ?>" required>
+                     </div>
                 </div>
-                <div class="profile_row">
-                    <p> <a class="profile_text"> Last Name: </a><input type="text" name="user_name" required></p>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Last Name: </h4>
+                    </div>
+                    <div class="col-9">
+                        <input class="form-control" type="text" placeholder="<?php echo $user_lname; ?>" required>
+                     </div>
                 </div>
-                <div class="profile_row">
-                    <p><a class="profile_text"> Phone Number: </a><input type="text" name="user_phonenumber" required></p>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Email: </h4>
+                    </div>
+                    <div class="col-9">
+                        <input class="form-control" type="text" placeholder="<?php echo $user_email; ?>" required>
+                     </div>
                 </div>
-                <div class="profile_row">
-                    <p> <a class="profile_text"> Email: </a><input type="text" name="user_email" required></p>
+                <div class = "row  justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Profile Picture</h4>
+                    </div>
+                    <div class="col-9 form-group">
+                        <input class="form-control button" type = "file" name="image[]" required>
+                    </div>
                 </div>
-                <div class="profile_row">
-                    <p> <a class="profile_text"> Gender: </a><input type="text" name="user_gender" required></p>
+                <div class = "row  justify-content-center">
+                    <div class="col-9 form-group">
+                        <input class="form-control button" type = "submit" Value="Finish Editing">
+                    </div>
                 </div>
-                <div class="profile_row">
-                    <button type=button class="profile_button">
-                        <input class="profile_button" type="submit" value="Confirm Changes"><br>
-                    </button>
-                </div>
+            </div>
             </form>
-        </div>
-        <div class="image_container">
-            <img class="ProfilePicture" src="img/DefaultPicture.jpeg" alt="ProfilePicture">
         </div>
     </div>
 

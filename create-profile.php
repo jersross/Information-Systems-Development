@@ -38,7 +38,8 @@ if (isset($_SESSION['user_token'])){
 <body class= "body">
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
-        <a class = "btn btn" href= "map.php">Profile Creation</a>
+        <a class = "btn btn" href= "map.php">Map</a>
+        <a class = "btn active" href= "create-profile.php">Profile Creation</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
@@ -106,37 +107,46 @@ if (isset($_SESSION['user_token'])){
                 </div>
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
-                        <input class="form-control button" type = "submit" name="submit" Value="Finish Registration!">
+                        <input class="form-control button" type = "submit" name="submit_user" Value="Finish Registration!">
                     </div>
                 </div>
             </div>
         </form>
         <?php
-            if(isset($_POST['submit'])){
+        // ob_start();
+            if(isset($_POST['submit_user'])){
                 $user_type = $_POST['user_type'];
-                $id = '';
-                if ($user_type == "REALTOR"){
-                    $_SESSION['profile_url'] = "realtor-profile.php";
-                }else{
-                    $_SESSION['profile_url'] = "student-profile.php";
-                }
                 $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
                 $result = mysqli_query($conn, $sql);
+                $id = '';
                 if ($result){
-                    echo "Your profile has been created!"; 
-                    header("refresh:3; url=home.php");
-                } else{
-                    echo "User is not created";
+                    if ($user_type == "REALTOR"){
+                        //setting realtor redirect
+                        $_SESSION['profile_url'] = "realtor-profile.php"; 
+                        //echo $_SESSION['profile_url']; 
+                        echo "<script>window.location.href='create-realtor-profile.php';</script>";
+                    }
+                    else{
+                        //setting student redirect
+                        $_SESSION['profile_url'] = "student-profile.php";
+                        echo "<script>window.location.href='home.php';</script>";
+                    }       
                 }
             }
+                //Below updated 2.21 - Blake
+                        // if ($result & $_SESSION['profile_url'] == "realtor-profile.php")
+                        //     {
+                        //         // echo "Your profile has been created!"; 
+                        //         header("Location: verification.php");
+                        //     }
+                        //     elseif ($result & $_SESSION['profile_url'] == "student-profile.php") 
+                        //     {
+                        //         // echo "Your profile has been created!"; 
+                        //         header("Location: home.php");
+                        //     }
+                        
+        // ob_end_flush()       
         ?>
-        
-    
-
-
-
-
-
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>

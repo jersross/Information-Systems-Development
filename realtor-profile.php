@@ -69,6 +69,7 @@ require_once "config.php";
                 </div>
                 <div class="button_container">
                     <p><a type="button" class="realtor_button" href="add_listings.php"> Add A Lisiting </a></p>
+                    <p><a type="button" class="realtor_button" href="edit-realtor.php"> Edit or Delete Profile </a></p>
                 </div>
             </div>
         </div>
