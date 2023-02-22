@@ -116,11 +116,9 @@ if (isset($_SESSION['user_token'])){
         // ob_start();
         // I think there will have to be two INSERT INTO statements, one for user and one for realtor, can possibly use an IF statement regarding user_type (realtor & student)
             if(isset($_POST['submit_user'])){
-                // Moved $user_type = $_POST before inserting into database
-                $user_type = $_POST['user_type']; 
+                $user_type = $_POST['user_type'];
                 $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
                 $result = mysqli_query($conn, $sql);
-                // $user_type = $_POST['user_type'];
                 $id = '';
                 if ($result){
                     if ($user_type == "REALTOR"){
