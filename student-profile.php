@@ -10,13 +10,14 @@ require_once "config.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href = "css/styles.css"> 
     <link rel="stylesheet" href = "https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <title>B-town Student Housing Home Page</title>
+    <title>B-Town Student Housing Home Page</title>
 </head>
 <body class= "body">
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
+        <a class = "btn active" href = "student-profile.php">All Listings</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
@@ -27,7 +28,47 @@ require_once "config.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
+            <?php
+                $sql_user = "SELECT * FROM user"; 
+                $user_query = mysqli_query($conn, $sql_user);
+                if (mysqli_num_rows($user_query)>0 ){
+                    while($row = mysqli_fetch_assoc($user_query)){
+                        $user_id = $row["id"];
+                        $user_full_name = $row['full_name'];
+                        $user_email = $row['email'];
+                        $user_picture = $row['picture']
+                        
+                        /*$sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+                        $img_result = mysqli_query($conn, $sql_images);
+                        if (mysqli_num_rows($img_result)>0){
+                            $fetch_img = mysqli_fetch_object($conn, $img_result);
+                            $home_picture = $fetch_img["image_file"][0];
+                        }
+                        */
 
+                        echo '<div class="container form justify-content-center">
+                        <div class="d-flex flex-row">
+                            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">'.$user_full_name.'</h1></div></div>
+                        </div>
+                        <div class="row justify-content-center">
+                            <div class="row">
+                                <div class="col-5 ml-3">
+                                    <div class="form-control d-flex"><img class="img-fluid" src="'.$user_picture.'"></div>
+                                </div>
+                                <div class="col-6 ml-4">
+                                    <div class = "row">
+                                        <div class="form-control d-flex">
+                                            <h1 class="text-center">$ '.$user_email.'</h1>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>'; 
+                    }
+                }
+            ?> 
+    </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
