@@ -116,44 +116,47 @@ if (isset($_SESSION['user_token'])){
 
             if(isset($_POST['submit']))
             {
-                $user_type = $_POST['user_type'];
-                $id = '';
-                if ($user_type == "REALTOR") //User is realtor
                 {
-                    $_SESSION['profile_url'] = "realtor-profile.php";
-                }
-                else
-                {
-                    $_SESSION['profile_url'] = "student-profile.php"; //Student
-                }
+                    $user_type = $_POST['user_type'];
+                    $id = '';
+                        if ($user_type == "REALTOR") //User is realtor
+                        {
+                            $_SESSION['profile_url'] = "realtor-profile.php";
+                        }
+                        else
+                        {
+                            $_SESSION['profile_url'] = "student-profile.php"; //Student
+                        }
 
-                $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
+                        $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
 
-                $result = mysqli_query($conn, $sql);
-
+                        $result = mysqli_query($conn, $sql);
+                
                 //Below updated 2.21 - Blake
-                if ($result)
-                {
-                    {
-                    if ($_SESSION['profile_url'] == "realtor-profile.php")
-                    {
-                        echo "Your profile has been created!"; 
-                        header("Refresh: 0; url = verification.php");
-                    }
-
-                    elseif ($_SESSION['profile_url'] == "student-profile.php") //elseif needed, not else
-                    {
-                        echo "Your profile has been created!"; 
-                        header("refresh:3; url=home.php");
-                    }
-                } //Closes above IF 
-            } //Closes primary IF
-                 
+                        if ($result)
+                        {
+                            if ($_SESSION['profile_url'] == "realtor-profile.php")
+                            {
+                                echo "Your profile has been created!"; 
+                                header("Refresh: 0; url = verification.php");
+                            }
+                            else//if ($_SESSION['profile_url'] == "student-profile.php") //elseif needed, not else
+                            {
+                                echo "Your profile has been created!"; 
+                                header("refresh:3; url=home.php");
+                            }
+                        }
+                    }        
+            
+            }        
+            
             else
             {
                 echo "User is not created";
             }
-        }
+            
+
+
             
         ?>
     </div>
