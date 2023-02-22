@@ -38,7 +38,8 @@ if (isset($_SESSION['user_token'])){
 <body class= "body">
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
-        <a class = "btn btn" href= "map.php">Profile Creation</a>
+        <a class = "btn btn" href= "map.php">Map</a>
+        <a class = "btn active" href= "create-profile.php">Profile Creation</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
@@ -116,7 +117,7 @@ if (isset($_SESSION['user_token'])){
                 $user_type = $_POST['user_type'];
                 $id = '';
                 if ($user_type == "REALTOR"){
-                    $_SESSION['profile_url'] = "realtor-profile.php";
+                    $_SESSION['profile_url'] = "verification.php";
                 }else{
                     $_SESSION['profile_url'] = "student-profile.php";
                 }
