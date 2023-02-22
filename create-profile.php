@@ -116,22 +116,22 @@ if (isset($_SESSION['user_token'])){
         // ob_start();
             if(isset($_POST['submit']))
             {
-                    $user_type = $_POST['user_type'];
-                    $id = '';
-                        if ($user_type == "REALTOR") //User is realtor
-                        {
-                            header("Location: verification.php");
-                            $_SESSION['profile_url'] = "realtor-profile.php";  
-                        }
-                        else
-                        {
-                            header("Location: home.php");
-                            $_SESSION['profile_url'] = "student-profile.php"; //Student
-                        }
+                $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
+                $result = mysqli_query($conn, $sql);
+                $user_type = $_POST['user_type'];
+                $id = '';
+                if ($user_type == "REALTOR") //User is realtor
+                {
+                    $_SESSION['profile_url'] = "realtor-profile.php"; 
+                    header("Location: verification.php");
+                }
+                else
+                {
+                    $_SESSION['profile_url'] = "student-profile.php"; //Student
+                    header("Location: home.php");
+                }
 
-                        $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
-
-                        $result = mysqli_query($conn, $sql);
+                        
             }
                 //Below updated 2.21 - Blake
                         // if ($result & $_SESSION['profile_url'] == "realtor-profile.php")
