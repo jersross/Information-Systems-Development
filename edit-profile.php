@@ -38,7 +38,7 @@ require_once "config.php";
                         <h4 class="listing_desc form-control text-center">First Name: </h4>
                     </div>
                     <div class="col-9">
-                        <type class="form-control" type="text" placeholder="<?php echo $user_fname; ?>" required>
+                        <input class="form-control" type="text" placeholder="<?php echo $user_fname; ?>" required>
                      </div>
                 </div>
                 <div class="row justify-content-center">
