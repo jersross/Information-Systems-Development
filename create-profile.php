@@ -131,7 +131,7 @@ if (isset($_SESSION['user_token'])){
                         $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
 
                         $result = mysqli_query($conn, $sql);
-                
+                }
                 //Below updated 2.21 - Blake
                         if ($result)
                         {
@@ -140,22 +140,19 @@ if (isset($_SESSION['user_token'])){
                                 echo "Your profile has been created!"; 
                                 header("Location: verification.php");
                             }
-                            else//if ($_SESSION['profile_url'] == "student-profile.php") //elseif needed, not else
+                            else if ($_SESSION['profile_url'] == "student-profile.php") //elseif needed, not else
                             {
                                 echo "Your profile has been created!"; 
                                 header("refresh:3; url=home.php");
                             }
                         }
-                    }        
-            
-            }        
-            
+            }   
             else
             {
                 echo "User is not created";
             }
             
-
+    
 
             
         ?>
