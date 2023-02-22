@@ -133,27 +133,17 @@ if (isset($_SESSION['user_token'])){
                         $result = mysqli_query($conn, $sql);
                 }
                 //Below updated 2.21 - Blake
-                        if ($result)
-                        {
-                            if ($_SESSION['profile_url'] == "realtor-profile.php")
+                        if ($result & $_SESSION['profile_url'] == "realtor-profile.php")
                             {
                                 echo "Your profile has been created!"; 
                                 header("Location: verification.php");
                             }
-                            else if ($_SESSION['profile_url'] == "student-profile.php") //elseif needed, not else
+                            elseif ($result & $_SESSION['profile_url'] == "student-profile.php") 
                             {
                                 echo "Your profile has been created!"; 
                                 header("refresh:3; url=home.php");
                             }
                         }
-            }   
-            else
-            {
-                echo "User is not created";
-            }
-            
-    
-
             
         ?>
     </div>
