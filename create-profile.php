@@ -132,27 +132,34 @@ if (isset($_SESSION['user_token'])){
                 $result = mysqli_query($conn, $sql);
 
                 //Below updated 2.21 - Blake
-                    if ($result)
-                    {
-                        if ($user_type == "REALTOR")
-                        {
-                            echo "Your profile has been created!"; 
-                            header("refresh:3; url=Verification.php");
-                        }
+                //     if ($result)
+                //     {
+                //         if ($user_type == "REALTOR")
+                //         {
+                //             echo "Your profile has been created!"; 
+                //             header("refresh:3; url=Verification.php");
+                //         }
 
-                        elseif ($user_type == "STUDENT") //elseif needed, not else
-                        {
-                            echo "Your profile has been created!"; 
-                            header("refresh:3; url=home.php");
-                        }
-                    } //Closes above IF 
-                } //Closes primary IF
+                //         elseif ($user_type == "STUDENT") //elseif needed, not else
+                //         {
+                //             echo "Your profile has been created!"; 
+                //             header("refresh:3; url=home.php");
+                //         }
+                //     } //Closes above IF 
+                // } //Closes primary IF
                     
-                else
-                {
+                // else
+                // {
+                //     echo "User is not created";
+                // }
+                if ($result){
+                    echo "Your profile has been created!"; 
+                    header("Location: home.php");
+                    header("refresh:3; url=home.php");
+                } else{
                     echo "User is not created";
-                }
-                
+                } 
+            }  
         ?>
         
     
