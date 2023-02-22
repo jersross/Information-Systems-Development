@@ -113,7 +113,7 @@ if (isset($_SESSION['user_token'])){
             </div>
         </form>
         <?php
-
+        ob_start();
             if(isset($_POST['submit']))
             {
                 {
@@ -141,10 +141,10 @@ if (isset($_SESSION['user_token'])){
                             elseif ($result & $_SESSION['profile_url'] == "student-profile.php") 
                             {
                                 echo "Your profile has been created!"; 
-                                header("refresh:3; url=home.php");
+                                header("Location: home.php");
                             }
                         }
-            
+               
         ?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
