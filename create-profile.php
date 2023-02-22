@@ -121,13 +121,15 @@ if (isset($_SESSION['user_token'])){
                     $id = '';
                         if ($user_type == "REALTOR") //User is realtor
                         {
-                            $_SESSION['profile_url'] = "realtor-profile.php";
                             header("Location: verification.php");
+                            $_SESSION['profile_url'] = "realtor-profile.php";
+                            
                         }
                         else
                         {
-                            $_SESSION['profile_url'] = "student-profile.php"; //Student
                             header("Location: home.php");
+                            $_SESSION['profile_url'] = "student-profile.php"; //Student
+                            
                         }
 
                         $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
