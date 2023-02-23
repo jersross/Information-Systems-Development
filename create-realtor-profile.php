@@ -148,7 +148,7 @@ if (isset($_SESSION['user_token'])){
                     $result = mysqli_query($conn, $sql);
                     if ($result){
                         echo "query works";
-                        echo "<script>window.location.href='realtor-profile.php';</script>";
+                        echo "<script>window.location.href='verification.php';</script>";
                     }
                 }
             }
