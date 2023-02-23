@@ -54,7 +54,7 @@ if ($result){
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container form">
+    <div class="container form mt-5">
         <div class="row justify-content-center">
             <div class = "col-8 form">
                 <div class="welcome"><h1 class="text-center"><?php echo $listing_name;?></h1><div>
