@@ -60,8 +60,10 @@ if ($result){
                 <div class="welcome"><h1 class="text-center"><?php echo $listing_name;?></h1><div>
             </div>
         </div>
-        <div class="row justify-content-left mt-4">
+        <div class = "container justify-content-center">
+            <div class="row justify-content-left mt-4">
                 <div class="col-6 form-control ml-0"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
+            </div>
         </div>    
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
