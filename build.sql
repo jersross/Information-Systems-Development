@@ -95,6 +95,7 @@ CREATE TABLE messages (
 CREATE TABLE listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL,
+    home_image varchar(255) NOT NULL DEFAULT "",
     image_file varchar(255) NOT NULL DEFAULT "",
     PRIMARY KEY(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
@@ -149,3 +150,4 @@ CREATE TABLE listing_log (
 --     -- activated_at datetime DEFAULT NULL
 -- ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 -- -- Created new realtor table with new verification columns
+-- ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
