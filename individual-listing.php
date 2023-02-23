@@ -54,17 +54,15 @@ if ($result){
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container mt-5">
+    <div class="container-fluid mt-5">
         <div class="row justify-content-center">
             <div class = "col-8 form">
                 <div class="welcome"><h1 class="text-center"><?php echo $listing_name;?></h1><div>
             </div>
         </div>
         <div class="row justify-content-left mt-4">
-            <div class = "d-flex flex-row">
-                <div class="col-6 p-2 form-control ml-0"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
-            </div>
-        </div>
+                <div class="col-6 form-control ml-0"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
+        </div>    
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
