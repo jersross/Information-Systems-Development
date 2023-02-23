@@ -40,25 +40,23 @@ require_once "config.php";
                     <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class="row">
-                        <div class="col-5 ml-3">
-                            <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
+                    <div class="col-5 ml-3">
+                        <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
+                    </div>
+                    <div class="col-6 ml-4">
+                        <div class = "row">
+                            <div class="form-control d-flex">
+                                <h1 class="text-center">$1800-3400</h1>
+                            </div>
                         </div>
-                        <div class="col-6 ml-4">
-                            <div class = "row">
-                                <div class="form-control d-flex">
-                                    <h1 class="text-center">$1800-3400</h1>
-                                </div>
+                        <div class = "row">
+                            <div class="form-control d-flex">
+                                <h4 class="text-center">2 Beds</h4>
                             </div>
-                            <div class = "row">
-                                <div class="form-control d-flex">
-                                    <h4 class="text-center">2 Beds</h4>
-                                </div>
-                            </div>
-                            <div class = "row">
-                                <div class="form-control d-flex">
-                                    <p class="text-center">Description of apartment goes here/ maybe description of company testing to see if this adds a new line or not</p>
-                                </div>
+                        </div>
+                        <div class = "row">
+                            <div class="form-control d-flex">
+                                <p class="text-center">Description of apartment goes here/ maybe description of company testing to see if this adds a new line or not</p>
                             </div>
                         </div>
                     </div>
