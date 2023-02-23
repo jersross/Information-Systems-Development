@@ -40,23 +40,25 @@ require_once "config.php";
                     <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
                 </div>
                 <div class="row justify-content-center">
-                    <div class="col-5 ml-3">
-                        <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
-                    </div>
-                    <div class="col-6 ml-4">
-                        <div class = "row">
-                            <div class="form-control d-flex">
-                                <h1 class="text-center">$1800-3400</h1>
-                            </div>
+                    <div class="row">
+                        <div class="col-5 ml-3">
+                            <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
                         </div>
-                        <div class = "row">
-                            <div class="form-control d-flex">
-                                <h4 class="text-center">2 Beds</h4>
+                        <div class="col-6 ml-4">
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <h1 class="text-center">$1800-3400</h1>
+                                </div>
                             </div>
-                        </div>
-                        <div class = "row">
-                            <div class="form-control d-flex">
-                                <p class="text-center">Description of apartment goes here/ maybe description of company testing to see if this adds a new line or not</p>
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <h4 class="text-center">2 Beds</h4>
+                                </div>
+                            </div>
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <p class="text-center">Description of apartment goes here/ maybe description of company testing to see if this adds a new line or not</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -93,35 +95,33 @@ require_once "config.php";
                                 <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
                             </div>
                             <div class="row justify-content-center">
-                                <div class="row">
-                                    <div class="col-5 ml-3">
-                                        <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="data:image/jpg;charset=utf8;base64,<?php echo base64_encode('uploads/'.$home_picture);?>"alt="home picture"></a></div>
+                                <div class="col-5 ml-3">
+                                    <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="data:image/jpg;charset=utf8;base64,<?php echo base64_encode('uploads/'.$home_picture);?>"alt="home picture"></a></div>
+                                </div>
+                                <div class="col-6 ml-4">
+                                    <div class = "row">
+                                        <div class="form-control d-flex">
+                                            <h1 class="text-center">$<?php echo $listing_price;?></h1>
+                                        </div>
                                     </div>
-                                    <div class="col-6 ml-4">
-                                        <div class = "row">
-                                            <div class="form-control d-flex">
-                                                <h1 class="text-center">$<?php echo $listing_price;?></h1>
-                                            </div>
+                                    <div class = "row">
+                                        <div class="form-control d-flex">
+                                            <h4 class="text-center"><?php echo $listing_bedrooms;?> Bedroom Apartment</h4>
                                         </div>
-                                        <div class = "row">
-                                            <div class="form-control d-flex">
-                                                <h4 class="text-center"><?php echo $listing_bedrooms;?> Bedroom Apartment</h4>
-                                            </div>
+                                    </div>
+                                    <div class = "row">
+                                        <div class="form-control d-flex">
+                                            <p class="text-center"><?php echo $listing_description;?></p>
                                         </div>
-                                        <div class = "row">
-                                            <div class="form-control d-flex">
-                                                <p class="text-center"><?php echo $listing_description;?></p>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <a href="individual-listing.php?name=<?php echo $listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
-                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <a href="individual-listing.php?name=<?php echo $listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     <?php }?>
-                <?php } ?>
+                <?php }?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
