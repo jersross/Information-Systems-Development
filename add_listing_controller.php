@@ -43,7 +43,8 @@ if(isset($_POST['submit_listing'])){
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
             //echo $listing_id;
-            $uploadFolder = 'uploads/';
+            //$uploadFolder = 'uploads/';
+            $uploadFolder = 'team38/';
             $extension = array('jpeg','jpg','jpg');
             foreach($_FILES['image']['tmp_name'] as $key => $value){
                 $imageName = $_FILES['image']['name'][$key];
