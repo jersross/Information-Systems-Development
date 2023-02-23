@@ -83,7 +83,7 @@ require_once "config.php";
                         $listing_city = $row['city'];
                         $listing_zip = $row['zip'];
                         $listing_type = $row['listingtype'];
-                        $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+                        $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
                             $fetch_img = mysqli_fetch_assoc($img_result);
@@ -97,7 +97,7 @@ require_once "config.php";
                             <div class="row justify-content-center">
                                 <div class="row">
                                     <div class="col-5 ml-3">
-                                        <div class="form-control"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="<?php echo 'apartment2.jpg';?>"alt="home picture"></a></div>
+                                        <div class="form-control"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="<?php echo 'uploads/'.$home_picture;?>"alt="home picture"></a></div>
                                     </div>
                                     <div class="col-6 ml-4">
                                         <div class = "row">
