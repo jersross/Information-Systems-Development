@@ -86,7 +86,7 @@ require_once "config.php";
                         $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
-                            $fetch_img = mysqli_fetch_array($img_result);
+                            $fetch_img = mysqli_fetch_assoc($img_result);
                             $home_picture = $fetch_img["image_file"];
                         }?>
                         <div class="container form justify-content-center">
@@ -97,7 +97,7 @@ require_once "config.php";
                             <div class="row justify-content-center">
                                 <div class="row">
                                     <div class="col-5 ml-3">
-                                        <div class="form-control"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="data:image;charset=utf8;base64,uploads/<?php echo base64_encode($home_picture);?>"alt="home picture"></a></div>
+                                        <div class="form-control"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="data:image;charset=utf8;base64,<?php echo base64_encode($home_picture);?>"alt="home picture"></a></div>
                                     </div>
                                     <div class="col-6 ml-4">
                                         <div class = "row">
