@@ -251,7 +251,6 @@
     background-color: #990000;
     border-radius: 5px;
     padding: 10px;
-    margin-top: 30px;
     justify-content: center;
     box-shadow: 0 4px 8px 0 rgba(0,0,0, 0.2), 0 6px 20px 0 rgba(0,0,0, 0.19);
 }
@@ -301,10 +300,18 @@ h4.listing_desc.form-control.text-center{
 .col-9 .form-control{
     color: #990000;
 }
-.form-control.d-flex .pre{
+ /* .form-control.d-flex.pre{
     overflow-x: auto;
     white-space: pre-wrap; 
     white-space: -moz-pre-wrap; 
+    white-space: -pre-wrap;
+    white-space: -o-pre-wrap;
+    word-wrap: break-word;
+}  */
+pre {
+    overflow-x: auto;
+    white-space: pre-wrap;
+    white-space: -moz-pre-wrap;
     white-space: -pre-wrap;
     white-space: -o-pre-wrap;
     word-wrap: break-word;

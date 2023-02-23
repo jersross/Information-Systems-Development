@@ -41,7 +41,7 @@ CREATE TABLE realtor (
     p_address varchar(128) NOT NULL DEFAULT '',
     s_address varchar (128) NOT NULL DEFAULT '',
     city varchar(64) NOT NULL DEFAULT '',
-    state char(2) NOT NULL DEFAULT '',
+    state char(20) NOT NULL DEFAULT '',
     zip char(5) NOT NULL DEFAULT '',
     phone char(10) DEFAULT NULL,
     company varchar(128) DEFAULT NULL,
@@ -97,7 +97,7 @@ CREATE TABLE listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL,
     home_image varchar(255) NOT NULL DEFAULT "",
-    image_file varchar(255) NOT NULL DEFAULT "",
+    image_file longblob NOT NULL DEFAULT "",
     PRIMARY KEY(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

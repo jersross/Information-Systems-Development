@@ -48,7 +48,7 @@ if (isset($_SESSION['user_token'])){
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class = "container-fluid">
+    <div class = "container-fluid mt-5">
         <div class = "row justify-content-right">
             <div class="col-2 form">
                 <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
@@ -57,13 +57,13 @@ if (isset($_SESSION['user_token'])){
                 <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
             </div>
         </div>
-        <div class = "row justify-content-center">
+        <div class = "row justify-content-center mt-4">
             <div class = "col-8 form">
                 <div class= "heading"><h3 class="text-center">Finish Creating Your Realtor Profile!</h3></div>
             </div>
         </div>
         <form action = "" method = "POST" autocomplete="">
-            <div class="container form justify-content-center">
+            <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">Primary Street Address Address: </h4>
@@ -136,6 +136,7 @@ if (isset($_SESSION['user_token'])){
                 if ($query1){
                     $fetch_assoc =mysqli_fetch_assoc($query1); 
                     $userid = $fetch_assoc['id'];
+                    echo $userid; 
                     $r_p_address = $_POST['realtor_primary'];
                     $r_s_address = $_POST['realtor_secondary'];
                     $r_city = $_POST['realtor_city'];
@@ -146,7 +147,8 @@ if (isset($_SESSION['user_token'])){
                     $sql = "INSERT INTO realtor (userid, p_address, s_address, city, state, zip, phone, company) VALUES ('$userid','$r_p_address','$r_s_address','$r_city','$r_state','$r_zip','$r_phone','$r_company')";
                     $result = mysqli_query($conn, $sql);
                     if ($result){
-                        echo "<script>window.location.href='realtor-profile.php';</script>";
+                        echo "query works";
+                        echo "<script>window.location.href='verification.php';</script>";
                     }
                 }
             }

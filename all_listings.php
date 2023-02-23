@@ -28,7 +28,7 @@ require_once "config.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container-fluid">
+    <div class="container-fluid mt-5">
         <div class = "row justify-content-center">
             <div class="col-8 form">
                 <div class="welcome"><h1 class="text-center">All B-Town Listings</h1></div>
@@ -83,31 +83,30 @@ require_once "config.php";
                         $listing_city = $row['city'];
                         $listing_zip = $row['zip'];
                         $listing_type = $row['listingtype'];
-                        $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+                        $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
-                            $fetch_img = mysqli_fetch_array($img_result);
+                            $fetch_img = mysqli_fetch_assoc($img_result);
                             $home_picture = $fetch_img["image_file"];
                         }?>
-                        <div class="container form justify-content-center">
-                        <div class="d-flex flex-row">
-                            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
-                            <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
-                        </div>
-                        <div class="row justify-content-center">
-                            <div class="row">
-                                <div class="col-5 ml-3">
-                                    <div class="form-control d-flex"><img class="img-fluid" src="<?php echo 'uploads/'.$home_picture;?>"alt="home picture"></div>
+                        <div class="container form justify-content-center mt-4">
+                            <div class="d-flex flex-row">
+                                <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
+                                <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                            </div>
+                            <div class="row justify-content-center">
+                                <div class="col-5 mr-4 align-left">
+                                    <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="data:image/jpg;charset=utf8;base64,<?php echo base64_encode('uploads/'.$home_picture);?>"alt="home picture"></a></div>
                                 </div>
-                                <div class="col-6 ml-4">
+                                <div class="col-6 ml-5">
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <h1 class="text-center"><?php echo $listing_price;?></h1>
+                                            <h1 class="text-center">$<?php echo $listing_price;?></h1>
                                         </div>
                                     </div>
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <h4 class="text-center"><?php echo $listing_bedrooms;?></h4>
+                                            <h4 class="text-center"><?php echo $listing_bedrooms;?> Bedroom Apartment</h4>
                                         </div>
                                     </div>
                                     <div class = "row">
@@ -115,11 +114,14 @@ require_once "config.php";
                                             <p class="text-center"><?php echo $listing_description;?></p>
                                         </div>
                                     </div>
+                                    <div class="row">
+                                        <a href="individual-listing.php?name=<?php echo $listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <?php }}?>
+                    <?php }?>
+                <?php }?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
