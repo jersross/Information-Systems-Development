@@ -107,7 +107,7 @@ require_once "config.php";
                                         </div>
                                         <div class = "row">
                                             <div class="form-control d-flex">
-                                                <h4 class="text-center">Bedrooms: <?php echo $listing_bedrooms;?></h4>
+                                                <h4 class="text-center"><?php echo $listing_bedrooms;?> Bedroom Apartment</h4>
                                             </div>
                                         </div>
                                         <div class = "row">
