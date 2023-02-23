@@ -33,8 +33,8 @@ require_once "config.php";
                     $user_id = $row["id"];
                     $user_full_name = $row['full_name'];
                     $user_email = $row['email'];
-                    $user_picture = $row['picture']
-                        echo '<div class="container form justify-content-center">
+                    $user_picture = $row['picture'];
+                        echo <div class="container form justify-content-center">
                         <div class="d-flex flex-row">
                             <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">'.$user_full_name.'</h1></div></div>
                         </div>
@@ -52,7 +52,7 @@ require_once "config.php";
                                 </div>
                             </div>
                         </div>
-                    </div>'; 
+                    </div> 
             ?> 
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
