@@ -101,23 +101,23 @@ require_once "config.php";
                                     </div>
                                     <div class="col-6 ml-4">
                                         <div class = "row">
-                                            <div class="form-control col-12">
+                                            <div class="form-control d-flex">
                                                 <h1 class="text-center">$<?php echo $listing_price;?></h1>
                                             </div>
                                         </div>
                                         <div class = "row">
-                                            <div class="form-control">
+                                            <div class="form-control d-flex">
                                                 <h4 class="text-center"><?php echo $listing_bedrooms;?> Bedroom</h4>
                                             </div>
                                         </div>
                                         <div class = "row">
-                                            <div class="form-control">
+                                            <div class="form-control d-flex">
                                                 <p class="text-center"><?php echo $listing_description;?></p>
                                             </div>
                                         </div>
-                                        <!-- <div class="row">
+                                        <div class="row">
                                             <a href="individual-listing.php?name=<?php echo $listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
-                                        </div> -->
+                                        </div>
                                     </div>
                                 </div>
                             </div>
