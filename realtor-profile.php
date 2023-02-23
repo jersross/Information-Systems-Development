@@ -35,46 +35,81 @@ require_once "config.php";
         <div class="row justify-content-left">
             <p class="realtor_title2"> My Listings </p>
         </div>
-        <div class="listing_container">
-            <div class="listing_row">
-                <div class="row">
-                    <img class="listing_image" src="images/DefaultPicture.jpeg" alt="listing image">
-                    <div clas="column">
-                        <p class="listing_price"> $1200/mo </p>
-                        <p class="listing_address"> 111 E 3rd Street </a>
-                        <p><a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p>
+        <? 
+        $sql_user = "SELECT * FROM user WHERE email='$user_email'";
+        $user_query = mysqli_query($conn, $sql_user);
+        $user_assoc = mysqli_fetch_assoc($user_query);
+        $user_id = $user_assoc(['id']);
+        $sql_r_listings = "SELECT * FROM listing WHERE realtorid='$user_id'"; 
+        $r_listing_query = mysqli_query($conn, $sql_r_listings);
+        if (mysqli_num_rows($r_listing_query)>0 ){
+            while($row = mysqli_fetch_assoc($r_listing_query)){
+                $listing_id = $row["id"];
+                $realtor_id = $row['realtorid'];
+                $listing_name = $row['listingname'];
+                $listing_price = $row['price'];
+                $listing_bedrooms = $row['bedrooms'];
+                $listing_bathrooms = $row['bathrooms'];
+                $listing_squareft = $row['squareft'];
+                $listing_description = $row['description'];
+                $listing_address1 = $row['address1'];
+                $listing_address2 = $row['address2'];
+                $listing_state = $row['state'];
+                $listing_city = $row['city'];
+                $listing_zip = $row['zip'];
+                $listing_type = $row['listingtype'];
+                $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+                $img_result = mysqli_query($conn, $sql_images);
+                if (mysqli_num_rows($img_result)>0){
+                    $fetch_img = mysqli_fetch_object($conn, $img_result);
+                    $home_picture = $fetch_img["image_file"][0];
+                }
+                echo '<div class="listing_container">
+                    <div class="listing_row">
+                        <div class="row">
+                            <img class="listing_image" src="'.$home_picture.'" alt="listing image">
+                            <div clas="column">
+                                <p class="listing_price">'.$listing_price.'"/Month"</p>
+                                <p class="listing_address">'.$listing_address1.'", "'.$listing_city.'", "'.$listing_state.'", "'.$listing_zip.'</p>
+                                <p class="listing_address">'.$listing_type.'", "'.$listing_bedrooms.'"bed, "'.$listing_bathrooms.'"bath, "'.$listing_squareft.'"sq. ft."</p>
+                                <p><a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <div class="listing_row">
-                <div class="row">
-                    <img class="listing_image" src="images/DefaultPicture.jpeg" alt="listing image">
-                    <div class="column">
-                        <p class="listing_price"> $930/mo </p>
-                        <p class="listing_address"> 111 N Jordan Ave </p>
-                        <p> <a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <?php
-            $sql="SELECT * FROM realtor WHERE userid REFERENCES user(id)";
-            $result=mysqli_query($con,$sql);
+                </div>';
+            }
+        }
         ?>
         <?php
-            while($row=mysqli_fetch_array($result)){
+            $sql="SELECT * FROM user WHERE email = '$user_email'";
+            $result=mysqli_query($conn,$sql);
+            if ($result){
+                $assoc_user = mysqli_fetch_assoc($result);
+                $userid = $assoc_user['id'];
+                $sql2 = "SELECT * FROM realtor WHERE userid = '$userid'";
+                $result2 = mysqli_query($conn, $sql2); 
+                $assoc_realtor = mysqli_fetch_assoc($result2);
+                $r_company = $assoc_realtor['company'];
+                $r_address = $assoc_realtor['address'];
+                $r_city = $assoc_realtor['city'];
+                $r_state = $assoc_realtor['state'];
+                $r_zip = $assoc_realtor['zip'];
+                $r_phone = $assoc_realtor['phone'];
+            }
         ?>
         <div class="realtor_container">
             <div class="realtor_text">
                 <div class="row">
                     <div class="column">
                         <img class="realtor_image" src="images/DefaultPicture.jpeg" alt="realtor image">
-                        <p class="realtor_name"> <?php $row['company'] ?> </p>
-                        <p class="realtor_info"> <?php $row['phone'] ?> </p>
-                        <p class="realtor_info"> <?php $row['email'] ?></p>
+                        <p class="realtor_name"> <?php echo $r_company ?> </p>
+                        <p class="realtor_info"> <?php echo $r_address ?> </p>
+                        <p class="realtor_info"> <?php echo $r_city ?> </p>
+                        <p class="realtor_info"> <?php echo $r_state ?> </p>
+                        <p class="realtor_info"> <?php echo $r_zip ?> </p>
+                        <p class="realtor_info"> <?php echo $user_email ?></p>
                     </div>
                 </div>
-        <?php } ?>
                 <div class="button_container">
                     <p><a type="button" class="realtor_button" href="add_listings.php"> Add A Lisiting </a></p>
                     <p><a type="button" class="realtor_button" href="edit-realtor.php"> Edit or Delete Profile </a></p>
