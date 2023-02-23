@@ -109,7 +109,7 @@ if (isset($_SESSION['user_token'])){
                         <h4 class="listing_desc form-control text-center">Phone: </h4>
                     </div>
                     <div class="col-9">
-                        <input class="form-control" type = "number" name = "realtor_phone" placeholder = "Enter your phone number here. ex) 0001112233" required>
+                        <input class="form-control" type = "number" name = "realtor_phone" min ="1000000000" max ="10000000000" placeholder = "Enter your phone number here. ex) 0001112233" required>
                     </div>
                 </div>
                 <div class="row justify-content-center">
