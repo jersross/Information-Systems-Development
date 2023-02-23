@@ -44,6 +44,7 @@ CREATE TABLE realtor (
     zip char(5) NOT NULL DEFAULT '',
     phone char(10) DEFAULT NULL,
     company varchar(128) DEFAULT NULL,
+    email varchar(128) CHARACTER SET utf8 NOT NULL DEFAULT '',
     FOREIGN KEY (userid) REFERENCES user(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
