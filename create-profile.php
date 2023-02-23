@@ -57,13 +57,13 @@ if (isset($_SESSION['user_token'])){
                 <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
             </div>
         </div>
-        <div class = "row justify-content-center mt-3">
+        <div class = "row justify-content-center mt-4">
             <div class = "col-8 form">
                 <div class= "heading"><h3 class="text-center">Finish Creating Your Profile!</h3></div>
             </div>
         </div>
         <form action = "" method = "POST" autocomplete="">
-            <div class="container form justify-content-center mt-3">
+            <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">First Name: </h4>
