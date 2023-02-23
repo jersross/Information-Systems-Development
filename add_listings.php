@@ -48,7 +48,7 @@ $user_profile = $_SESSION['profile_url'];
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Listing Name</h4>
                 </div>
-                <div class="col-9 form-group">
+                <div class="col-9">
                     <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
                 </div>
             </div>

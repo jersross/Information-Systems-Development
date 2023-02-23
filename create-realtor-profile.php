@@ -59,55 +59,70 @@ if (isset($_SESSION['user_token'])){
         </div>
         <div class = "row justify-content-center">
             <div class = "col-8 form">
-                <div class= "heading"><h3 class="text-center">Finish Creating Your Profile!</h3></div>
+                <div class= "heading"><h3 class="text-center">Finish Creating Your Realtor Profile!</h3></div>
             </div>
         </div>
         <form action = "" method = "POST" autocomplete="">
             <div class="container form justify-content-center">
                 <div class="row justify-content-center">
                     <div class="col-3 label">
-                        <h4 class="listing_desc form-control text-center">First Name: </h4>
+                        <h4 class="listing_desc form-control text-center">Primary Street Address Address: </h4>
                     </div>
                     <div class="col-9">
-                        <div class="form-control"><?php echo $user_fname; ?></div>
-                     </div>
+                        <input class="form-control" type = "text" name = "realtor_primary" placeholder = "Enter your primary street address here" required>
+                    </div>
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-3 label">
-                        <h4 class="listing_desc form-control text-center">Last Name: </h4>
+                        <h4 class="listing_desc form-control text-center">Secondary Street Address Address: </h4>
                     </div>
                     <div class="col-9">
-                        <div class="form-control"><?php echo $user_lname; ?></div>
-                     </div>
+                        <input class="form-control" type = "text" name = "realtor_secondary" placeholder = "Enter your secondary street address here" required>
+                    </div>
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-3 label">
-                        <h4 class="listing_desc form-control text-center">Email: </h4>
+                        <h4 class="listing_desc form-control text-center">City: </h4>
                     </div>
                     <div class="col-9">
-                        <div class="form-control"><?php echo $user_email; ?></div>
-                     </div>
+                        <input class="form-control" type = "text" name = "realtor_city" placeholder = "Enter the name of city that your company is located in" required>
+                    </div>
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-3 label">
-                        <h4 class="listing_desc form-control text-center">User Type: </h4>
+                        <h4 class="listing_desc form-control text-center">State: </h4>
                     </div>
-                    <div class="col-9 form-group radio_buttons">
-                        <div class="row">
-                            <div class="col-3 radio">
-                                <input type = "radio" name = "user_type" id="student" value="STUDENT" required>
-                                <label for="student">Student</label>
-                            </div>
-                            <div class="col-3 radio">
-                                <input  type = "radio" name = "user_type" id="realtor" value="REALTOR" required>
-                                <label for="realtor">Realtor</label>
-                            </div>
-                        </div>
+                    <div class="col-9">
+                        <input class="form-control" type = "text" name = "realtor_state" placeholder = "Enter the name of the state here" required>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Zip: </h4>
+                    </div>
+                    <div class="col-9">
+                        <input class="form-control" type = "number" name = "realtor_zip" placeholder = "Enter the name of your zip here" required>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Phone: </h4>
+                    </div>
+                    <div class="col-9">
+                        <input class="form-control" type = "number" name = "realtor_phone" placeholder = "Enter your phone number here. ex) 0001112233" required>
+                    </div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Company: </h4>
+                    </div>
+                    <div class="col-9">
+                        <input class="form-control" type = "text" name = "realtor_company" placeholder = "Enter your company here" required>
                     </div>
                 </div>
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
-                        <input class="form-control button" type = "submit" name="submit_user" Value="Finish Registration!">
+                        <input class="form-control button" type = "submit" name="submit_user" Value="Finish Registration and Get Verified!">
                     </div>
                 </div>
             </div>
@@ -116,19 +131,38 @@ if (isset($_SESSION['user_token'])){
         // ob_start();
         //change if statements to redirect to verification.php
             if(isset($_POST['submit_user'])){
-                $user_type = $_POST['user_type'];
-                $sql = "INSERT INTO user (oauth_uid, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
-                $result = mysqli_query($conn, $sql);
-                $id = '';
-                if ($result){
-                    if ($user_type == "REALTOR"){
-                        //setting realtor redirect
-                        //$_SESSION['profile_url'] = "realtor-profile.php"; 
-                        //echo $_SESSION['profile_url']; 
+                $sql1 = "SELECT * FROM user WHERE email='user_email'";
+                $query1 = mysqli_query($conn, $sql1);
+                if ($query1){
+                    $fetch_assoc =mysqli_fetch_assoc($query1); 
+                    $userid = mysqli_fetch_assoc($fetch_assoc);
+                    $r_p_address = $_POST['realtor_primary'];
+                    $r_s_address = $_POST['realtor_secondary'];
+                    $r_city = $_POST['realtor_city'];
+                    $r_state = $_POST['realtor_state'];
+                    $r_zip = $_POST['realtor_zip'];
+                    $r_phone = $_POST['realtor_phone'];
+                    $r_company = $_POST['realtor_company'];
+                    $sql = "INSERT INTO user (userid, realtor_primary, realtor_secondary, city, state, zip, phone, company) VALUES ('$userid','$r_p_address','$r_s_address','$r_city','$r_state','$r_zip','$r_phone','$r_company')";
+                    $result = mysqli_query($conn, $sql);
+                    if ($result){
                         echo "<script>window.location.href='verification.php';</script>";
-                    }      
+                    }
                 }
             }
+            //     $user_type = $_POST['user_type'];
+            //     $sql = "INSERT INTO user (, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
+            //     $result = mysqli_query($conn, $sql);
+            //     $id = '';
+            //     if ($result){
+            //         if ($user_type == "REALTOR"){
+            //             //setting realtor redirect
+            //             //$_SESSION['profile_url'] = "realtor-profile.php"; 
+            //             //echo $_SESSION['profile_url']; 
+            //             echo "<script>window.location.href='verification.php';</script>";
+            //         }      
+            //     }
+            // }
                 //Below updated 2.21 - Blake
                         // if ($result & $_SESSION['profile_url'] == "realtor-profile.php")
                         //     {
