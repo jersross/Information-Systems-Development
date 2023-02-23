@@ -95,6 +95,7 @@ CREATE TABLE messages (
 CREATE TABLE listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL,
+    home_image varchar(255) NOT NULL DEFAULT "",
     image_file varchar(255) NOT NULL DEFAULT "",
     PRIMARY KEY(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
@@ -131,3 +132,22 @@ CREATE TABLE listing_log (
     FOREIGN KEY (realtorid) REFERENCES user(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+-- -- Verification Process:
+-- DROP TABLE realtor;
+-- -- Dropping realtor table to create new realtor table with new verification columns
+-- CREATE TABLE realtor (
+--     userid int(11) NOT NULL, /* Possibly drop the int constraint */
+--     address varchar(128) NOT NULL DEFAULT '',
+--     city varchar(64) NOT NULL DEFAULT '',
+--     state char(2) NOT NULL DEFAULT '',
+--     zip char(5) NOT NULL DEFAULT '',
+--     phone char(10) DEFAULT NULL,
+--     company varchar(128) DEFAULT NULL,
+--     FOREIGN KEY (userid) REFERENCES user(id)
+--     active tinyint(1) DEFAULT 0,
+--     activation_code varchar(255) NOT NULL
+--     -- activation_expiry datetime NOT NULL,
+--     -- activated_at datetime DEFAULT NULL
+-- ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+-- -- Created new realtor table with new verification columns
+-- ) ENGINE=InnoDB DEFAULT CHARSET=latin1;

@@ -86,45 +86,43 @@ require_once "config.php";
                         $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
-                            $fetch_img = mysqli_fetch_object($conn, $img_result);
-                            $home_picture = $fetch_img["image_file"][0];
-                        }
-                        echo '<div class="container form justify-content-center">
+                            $fetch_img = mysqli_fetch_array($img_result);
+                            $home_picture = $fetch_img["image_file"];
+                        }?>
+                        <div class="container form justify-content-center">
                         <div class="d-flex flex-row">
-                            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">'.$listing_name.'</h1></div></div>
+                            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
                             <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
                         </div>
                         <div class="row justify-content-center">
                             <div class="row">
                                 <div class="col-5 ml-3">
-                                    <div class="form-control d-flex"><img class="img-fluid" src="'.$home_picture.'"></div>
+                                    <div class="form-control d-flex"><img class="img-fluid" src="<?php echo 'uploads/'.$home_picture;?>"alt="home picture"></div>
                                 </div>
                                 <div class="col-6 ml-4">
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <h1 class="text-center">$ '.$listing_price.'</h1>
+                                            <h1 class="text-center"><?php echo $listing_price;?></h1>
                                         </div>
                                     </div>
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <h4 class="text-center">'.$listing_bedrooms.'</h4>
+                                            <h4 class="text-center"><?php echo $listing_bedrooms;?></h4>
                                         </div>
                                     </div>
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <p class="text-center">'.$listing_description.'</p>
+                                            <p class="text-center"><?php echo $listing_description;?></p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>'; 
-                    }
-                }
-            ?> 
+                    </div>
+                    <?php }}?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 </body>
-</html>
+</html

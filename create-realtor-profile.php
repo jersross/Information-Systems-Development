@@ -123,15 +123,10 @@ if (isset($_SESSION['user_token'])){
                 if ($result){
                     if ($user_type == "REALTOR"){
                         //setting realtor redirect
-                        $_SESSION['profile_url'] = "realtor-profile.php"; 
+                        //$_SESSION['profile_url'] = "realtor-profile.php"; 
                         //echo $_SESSION['profile_url']; 
-                        echo "<script>window.location.href='create-realtor-profile.php';</script>";
-                    }
-                    else{
-                        //setting student redirect
-                        $_SESSION['profile_url'] = "student-profile.php";
-                        echo "<script>window.location.href='home.php';</script>";
-                    }       
+                        echo "<script>window.location.href='verification.php';</script>";
+                    }      
                 }
             }
                 //Below updated 2.21 - Blake
