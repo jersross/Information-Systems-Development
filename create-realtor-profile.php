@@ -135,7 +135,7 @@ if (isset($_SESSION['user_token'])){
                 $query1 = mysqli_query($conn, $sql1);
                 if ($query1){
                     $fetch_assoc =mysqli_fetch_assoc($query1); 
-                    $userid = mysqli_fetch_assoc($fetch_assoc);
+                    $userid = $fetch_assoc['id'];
                     $r_p_address = $_POST['realtor_primary'];
                     $r_s_address = $_POST['realtor_secondary'];
                     $r_city = $_POST['realtor_city'];
