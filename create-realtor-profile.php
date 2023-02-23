@@ -147,6 +147,7 @@ if (isset($_SESSION['user_token'])){
                     $sql = "INSERT INTO realtor (userid, p_address, s_address, city, state, zip, phone, company) VALUES ('$userid','$r_p_address','$r_s_address','$r_city','$r_state','$r_zip','$r_phone','$r_company')";
                     $result = mysqli_query($conn, $sql);
                     if ($result){
+                        echo "query works";
                         echo "<script>window.location.href='realtor-profile.php';</script>";
                     }
                 }
