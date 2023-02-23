@@ -115,18 +115,8 @@ require_once "config.php";
                                             <p class="text-center"><?php echo $listing_description;?></p>
                                         </div>
                                     </div>
-                                    <div class = "row">
-                                        <div class="form-control d-flex">
-                                            <p class="text-center"><?php echo $listing_description;?></p>
-                                        </div>
-                                    </div>
-                                    <div class = "row">
-                                        <div class="form-control d-flex">
-                                            <p class="text-center"><?php echo $listing_description;?></p>
-                                        </div>
-                                    </div>
                                     <div class="row">
-                                        <a href="individual-listing.php?name=<?php echo $listing_name;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
+                                        <a href="individual-listing.php?name=<?php echo $listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
                                     </div>
                                 </div>
                             </div>
