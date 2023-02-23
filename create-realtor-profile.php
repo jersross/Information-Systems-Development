@@ -131,7 +131,7 @@ if (isset($_SESSION['user_token'])){
         // ob_start();
         //change if statements to redirect to verification.php
             if(isset($_POST['submit_user'])){
-                $sql1 = "SELECT * FROM user WHERE email='user_email'";
+                $sql1 = "SELECT * FROM user WHERE email='$user_email'";
                 $query1 = mysqli_query($conn, $sql1);
                 if ($query1){
                     $fetch_assoc =mysqli_fetch_assoc($query1); 
