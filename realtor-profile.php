@@ -57,16 +57,24 @@ require_once "config.php";
                 </div>
             </div>
         </div>
+        <?php
+            $sql="SELECT * FROM realtor WHERE userid REFERENCES user(id)";
+            $result=mysqli_query($con,$sql);
+        ?>
+        <?php
+            while($row=mysqli_fetch_array($result)){
+        ?>
         <div class="realtor_container">
             <div class="realtor_text">
                 <div class="row">
                     <div class="column">
                         <img class="realtor_image" src="images/DefaultPicture.jpeg" alt="realtor image">
-                        <p class="realtor_name"> Informatics Realtors, LLC </p>
-                        <p class="realtor_info"> (555)-550-5555 </p>
-                        <p class="realtor_info"> realty123@email.com </p>
+                        <p class="realtor_name"> <?php $row['company'] ?> </p>
+                        <p class="realtor_info"> <?php $row['phone'] ?> </p>
+                        <p class="realtor_info"> <?php $row['email'] ?></p>
                     </div>
                 </div>
+        <?php } ?>
                 <div class="button_container">
                     <p><a type="button" class="realtor_button" href="add_listings.php"> Add A Lisiting </a></p>
                     <p><a type="button" class="realtor_button" href="edit-realtor.php"> Edit or Delete Profile </a></p>
