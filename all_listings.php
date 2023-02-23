@@ -98,7 +98,7 @@ require_once "config.php";
                                 <div class="col-6 ml-1">
                                     <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="data:image/jpg;charset=utf8;base64,<?php echo base64_encode('uploads/'.$home_picture);?>"alt="home picture"></a></div>
                                 </div>
-                                <div class="col-6 ml-4">
+                                <div class="col-6 ml-1">
                                     <div class = "row">
                                         <div class="form-control d-flex">
                                             <h1 class="text-center">$<?php echo $listing_price;?></h1>
