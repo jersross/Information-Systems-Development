@@ -64,6 +64,7 @@ require_once "config.php";
                     </div>
                 </div>
             </div>
+    </div>
             <?php
                 $sql_listings = "SELECT * FROM listing"; 
                 $listing_query = mysqli_query($conn, $sql_listings);
@@ -89,6 +90,7 @@ require_once "config.php";
                             $fetch_img = mysqli_fetch_assoc($img_result);
                             $home_picture = $fetch_img["image_file"];
                         }?>
+                        <div class="container-fluid">
                         <div class="container form justify-content-center">
                             <div class="d-flex flex-row">
                                 <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
@@ -122,6 +124,7 @@ require_once "config.php";
                                 </div>
                             </div>
                         </div>
+                    </div>
                     <?php }}?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
