@@ -301,11 +301,11 @@ h4.listing_desc.form-control.text-center{
 .col-9 .form-control{
     color: #990000;
 }
-.form-control.d-flex .pre{
+/* .form-control.d-flex .pre{
     overflow-x: auto;
     white-space: pre-wrap; 
     white-space: -moz-pre-wrap; 
     white-space: -pre-wrap;
     white-space: -o-pre-wrap;
     word-wrap: break-word;
-}
+} */
