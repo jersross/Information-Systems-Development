@@ -97,7 +97,7 @@ require_once "config.php";
                             <div class="row justify-content-center">
                                 <div class="row">
                                     <div class="col-5 ml-3">
-                                        <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="<?php echo 'uploads/'.$home_picture;?>"alt="home picture"></div></a>
+                                        <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="<?php echo 'uploads/'.$home_picture;?>"alt="home picture"></a></div>
                                     </div>
                                     <div class="col-6 ml-4">
                                         <div class = "row">
