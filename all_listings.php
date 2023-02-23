@@ -28,7 +28,7 @@ require_once "config.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-    <div class="container-fluid">
+    <div class="container-fluid mt-5">
         <div class = "row justify-content-center">
             <div class="col-8 form">
                 <div class="welcome"><h1 class="text-center">All B-Town Listings</h1></div>
@@ -89,7 +89,7 @@ require_once "config.php";
                             $fetch_img = mysqli_fetch_assoc($img_result);
                             $home_picture = $fetch_img["image_file"];
                         }?>
-                        <div class="container form justify-content-center">
+                        <div class="container form justify-content-center mt-4">
                             <div class="d-flex flex-row">
                                 <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
                                 <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
