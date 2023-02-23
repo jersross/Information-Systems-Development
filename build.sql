@@ -97,7 +97,7 @@ CREATE TABLE listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL,
     home_image varchar(255) NOT NULL DEFAULT "",
-    image_file varchar(255) NOT NULL DEFAULT "",
+    image_file longblob NOT NULL DEFAULT "",
     PRIMARY KEY(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
