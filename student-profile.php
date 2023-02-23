@@ -28,32 +28,36 @@ require_once "config.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-            <?php
-                $sql_user = "SELECT * FROM user"; 
-                    $user_id = $row["id"];
-                    $user_full_name = $row['full_name'];
-                    $user_email = $row['email'];
-                    $user_picture = $row['picture'];
-                        echo <div class="container form justify-content-center">
-                        <div class="d-flex flex-row">
-                            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">'.$user_full_name.'</h1></div></div>
-                        </div>
-                        <div class="row justify-content-center">
-                            <div class="row">
-                                <div class="col-5 ml-3">
-                                    <div class="form-control d-flex"><img class="img-fluid" src="'.$user_picture.'"></div>
-                                </div>
-                                <div class="col-6 ml-4">
-                                    <div class = "row">
-                                        <div class="form-control d-flex">
-                                            <h1 class="text-center">$ '.$user_email.'</h1>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> 
-            ?> 
+    <?php
+            $sql="SELECT * FROM user WHERE email = '$user_email'";
+            $result=mysqli_query($conn,$sql);
+            if ($result){
+                $assoc_user = mysqli_fetch_assoc($result);
+                $userid = $assoc_user['id'];
+                $sql2 = "SELECT * FROM realtor WHERE userid = '$userid'";
+                $result2 = mysqli_query($conn, $sql2); 
+                $u_name = $assoc_user['full_name'];
+                $u_email = $assoc_user['email'];
+                $u_picture = $assoc_user['picture'];
+            }
+        ?>
+        <div class="user_container">
+            <div class="user_text">
+                <div class="row">
+                    <div class="column">
+                        <img class="user_image" src="images/DefaultPicture.jpeg" alt="user image">
+                        <p class="user_name"> <?php echo $u_name ?> </p>
+                        <p class="user_email"> <?php echo $u_email ?> </p>
+                        <p class="user_picture"> <?php echo $u_picture ?> </p>
+                    </div>
+                </div>
+                <div class="button_container">
+                    <p><a type="button" class="user_button" href="edit-realtor.php"> Edit or Delete Profile </a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+     
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
