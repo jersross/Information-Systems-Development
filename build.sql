@@ -39,7 +39,7 @@ CREATE TABLE user (
 CREATE TABLE realtor (
     userid int(11) NOT NULL,
     p_address varchar(128) NOT NULL DEFAULT '',
-    s_primary varchar (128) NOT NULL DEFAULT '',
+    s_address varchar (128) NOT NULL DEFAULT '',
     city varchar(64) NOT NULL DEFAULT '',
     state char(2) NOT NULL DEFAULT '',
     zip char(5) NOT NULL DEFAULT '',
