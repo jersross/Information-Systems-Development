@@ -101,7 +101,7 @@ require_once "config.php";
                                     </div>
                                     <div class="col-6 ml-4">
                                         <div class = "row">
-                                            <div class="form-control d-flex">
+                                            <div class="form-control col-12 d-flex">
                                                 <h1 class="text-center">$<?php echo $listing_price;?></h1>
                                             </div>
                                         </div>
