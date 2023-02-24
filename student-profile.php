@@ -17,14 +17,14 @@ require_once "config.php";
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
-        <a class = "btn active" href = "student-profile.php">All Listings</a>
+        <a class = "btn btn" href = "all_listings.php">All Listings</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
             <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
-            <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
+            <a class = "btn active" href = "<?php echo $profile_url; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
@@ -45,7 +45,7 @@ require_once "config.php";
             <div class="user_text">
                 <div class="row">
                     <div class="column">
-                        <img class="user_image" src="images/DefaultPicture.jpeg" alt="user image">
+                        <img class="user_image" src="data:image/jpg;charset=utf8;base64,<?php echo base64_encode($row['picture']) alt="user image">
                         <p class="user_name"> <?php echo $u_name ?> </p>
                         <p class="user_email"> <?php echo $u_email ?> </p>
                         <p class="user_picture"> <?php echo $u_picture ?> </p>
