@@ -45,7 +45,7 @@ require_once "config.php";
             <div class="user_text">
                 <div class="row">
                     <div class="column">
-                        <img class="user_image" src= "<?php echo $u_picture" alt="user image">
+                        <img class="user_image" src= "<?php echo $u_picture ?> " alt="user image">
                         <p class="user_name"> <?php echo $u_name ?> </p>
                         <p class="user_email"> <?php echo $u_email ?> </p>
                         <p class="user_picture"> <?php echo $u_picture ?> </p>
