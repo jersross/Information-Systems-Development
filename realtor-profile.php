@@ -90,7 +90,7 @@ require_once "config.php";
                 $result2 = mysqli_query($conn, $sql2); 
                 $assoc_realtor = mysqli_fetch_assoc($result2);
                 $r_company = $assoc_realtor['company'];
-                $r_address = $assoc_realtor['address'];
+                $r_address = $assoc_realtor['p_address'];
                 $r_city = $assoc_realtor['city'];
                 $r_state = $assoc_realtor['state'];
                 $r_zip = $assoc_realtor['zip'];
