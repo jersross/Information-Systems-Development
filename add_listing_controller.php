@@ -51,7 +51,7 @@ if(isset($_POST['submit_listing'])){
             $home_FilePath = $uploadFolder . $home_img;
             $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
             if (in_array($home_type, $extension)){
-                $move_home = move_uploaded_file($FILES['home_image']['name'], $home_FilePath);
+                $move_home = move_uploaded_file($_FILES['home_image']['name'], $home_FilePath);
             }
             foreach($_FILES['image']['tmp_name'] as $key => $value){
                 $imageName = $_FILES['image']['name'][$key];
