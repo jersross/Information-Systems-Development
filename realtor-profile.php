@@ -67,11 +67,11 @@ require_once "config.php";
                 <div class="listing_container">
                     <div class="listing_row">
                         <div class="row">
-                            <img class="listing_image" src=<?php echo $home_picture?> alt="listing image">
+                            <img class="listing_image" src=<?php echo $home_picture;?> alt="listing image">
                             <div clas="column">
-                                <p class="listing_price"><?php echo $listing_price?>/Month"</p>
-                                <p class="listing_address"><?php echo $listing_address1 ?>, <?php echo $listing_city?>, <?php echo $listing_state?>, <?php echo $listing_zip?></p>
-                                <p class="listing_address"><?php echo $listing_type?>, <?php echo $listing_bedrooms?> bed, <?php echo $listing_bathrooms?> bath, <?php echo $listing_squareft?> sq. ft.</p>
+                                <p class="listing_price"><?php echo $listing_price;?>/Month</p>
+                                <p class="listing_address"><?php echo $listing_address1; ?>, <?php echo $listing_city;?>, <?php echo $listing_state;?>, <?php echo $listing_zip;?></p>
+                                <p class="listing_address"><?php echo $listing_type;?>, <?php echo $listing_bedrooms;?> bed, <?php echo $listing_bathrooms;?> bath, <?php echo $listing_squareft;?> sq. ft.</p>
                                 <p><a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p>
                             </div>
                         </div>
@@ -101,12 +101,12 @@ require_once "config.php";
                 <div class="row">
                     <div class="column">
                         <img class="realtor_image" src="images/DefaultPicture.jpeg" alt="realtor image">
-                        <p class="realtor_name"> <?php echo $r_company ?> </p>
-                        <p class="realtor_info"> <?php echo $r_address ?> </p>
-                        <p class="realtor_info"> <?php echo $r_city ?> </p>
-                        <p class="realtor_info"> <?php echo $r_state ?> </p>
-                        <p class="realtor_info"> <?php echo $r_zip ?> </p>
-                        <p class="realtor_info"> <?php echo $user_email ?></p>
+                        <p class="realtor_name"> <?php echo $r_company; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_address; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_city; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_state; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_zip; ?> </p>
+                        <p class="realtor_info"> <?php echo $user_email; ?></p>
                     </div>
                 </div>
                 <div class="button_container">
