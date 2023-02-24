@@ -71,7 +71,7 @@ if ($result){
                     <h4 class = "text-center"><?php echo $listing_bedrooms ?> Bedroom(s)</h4>
                 </div>
                 <div class = "row form-control ml-0">
-                    <h4 class = "text-center"><?php echo $listing_bathrooms ?> Bathrooms</h4>
+                    <h4 class = "text-center"><?php echo $listing_bathrooms ?> Bathroom(s)</h4>
                 </div>
                 <div class ="row form-control ml-0">
                     <h4 class = "text-center"><?php echo $listing_squareft ?> Square Feet</h4>
@@ -80,7 +80,19 @@ if ($result){
                     <h4 class = "text-center">Type: <?php echo $listing_type ?></h4>
                 </div>
                 <div class = "row form-control ml-0">
-                    <p class = "text-center"><?php echo $listing_description ?></h4>
+                    <p class = "text-center"><?php echo $listing_description ?></p>
+                </div>
+                <div class = "row form-control ml-0">
+                    <h4 class = "text-center"><?php echo $listing_address1 ?></h4>
+                </div>
+                <div class = "row form-control ml-0">
+                    <h4 class = "text-center"><?php echo $listing_city ?></h4>
+                </div>
+                <div class = "row form-control ml-0">
+                    <h4 class = "text-center"><?php echo $listing_state ?></h4>
+                </div>
+                <div class = "row form-control ml-0">
+                    <h4 class = "text-center"><?php echo $listing_zip ?></h4>
                 </div>
             </div>
         </div> 
