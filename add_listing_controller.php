@@ -61,7 +61,7 @@ if(isset($_POST['submit_listing'])){
                 //echo $imageName;
                 $imageTmpName = $_FILES['image']['tmp_name'][$key];
                 $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
-                echo "result not working"
+                echo "result not working";
                 if ($result){
                     //echo "move_uploaded_file success";
                     $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$home_img','$listing_id','$imageName')";
