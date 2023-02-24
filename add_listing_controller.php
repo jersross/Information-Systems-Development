@@ -47,17 +47,18 @@ if(isset($_POST['submit_listing'])){
             //allowed  picture types
             $extension = array('jpeg','jpg','png','pdf');
             //setting home image
-            $home_img = $_FILES['home_image']['name']; 
+            $home_img = basename($_FILES['home_image']['name']); 
+            $home_tmp = $_FILES['home_image']['tmp_name'];
             $home_FilePath = $uploadFolder.$home_img;
             $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
             if (in_array($home_type, $extension)){
-                $move_home = move_uploaded_file($home_img, $home_FilePath);
+                $move_home = move_uploaded_file($home_tmp, $home_FilePath);
                 //echo "home image uploaded";
             } else{
                 echo "home image did not upload";
             }
             foreach($_FILES['image']['tmp_name'] as $key => $value){
-                $imageName = $_FILES['image']['name'][$key];
+                $imageName = basename($_FILES['image']['name'][$key]);
                 //echo $imageName;
                 $imageTmpName = $_FILES['image']['tmp_name'][$key];
                 $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
