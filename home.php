@@ -57,6 +57,15 @@ require_once "config.php";
                 <a class = "form-control button d-flex justify-content-center" href="all_listings.php"><h2 class = text-center>Click here to view all listings</h2></a>
             </div>
         </div>
+        <div class = "row justify-content-center mt-2">
+            <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
+                <form action="/action_page.php">
+                    <label for="fname">First name:</label><br>
+                    <input type="text" id="fname" name="fname"><br><br>
+                    <input type="submit" value="Submit">
+                </form>
+            </div>
+        </div>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
