@@ -47,7 +47,7 @@ if(isset($_POST['submit_listing'])){
             //allowed picture types
             $extension = array('jpeg','jpg','jpg','pdf');
             //setting home image
-            $home_img = $_FILES['home_image']['name']; 
+            $home_img = $_FILES['home_image']; 
             $home_FilePath = $uploadFolder.$home_img;
             $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
             if (in_array($home_type, $extension)){
