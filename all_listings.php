@@ -34,6 +34,20 @@ require_once "config.php";
                 <div class="welcome"><h1 class="text-center">All B-Town Listings</h1></div>
             </div>
         </div>
+        <div class = "row justify-content-center mt-2">
+            <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
+                <form action="preferences.php">
+                    <label for="bedroom">How many bedrooms?</label>
+                    <select id="bedrooms" name="bedrooms">
+                        <option value="1">1 Bed</option>
+                        <option value="2">2 Bed</option>
+                        <option value="3">3 Bed</option>
+                        <option value="4">4 Bed</option>
+                    </select>
+                    <input type="submit">
+                </form>
+            </div>
+        </div>
             <div class="container form justify-content-center">
                 <div class="d-flex flex-row">
                     <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">Apartment Name</h1></div></div>

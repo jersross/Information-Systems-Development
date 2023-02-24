@@ -38,57 +38,57 @@ require_once "config.php";
         $r_listing_query = mysqli_query($conn, $sql_r_listings);
         if (mysqli_num_rows($r_listing_query)>0 ){
             while($row = mysqli_fetch_assoc($r_listing_query)){
-                $listing_id = $row["id"];
-                $realtor_id = $row['realtorid'];
-                $listing_name = $row['listingname'];
-                $listing_price = $row['price'];
-                $listing_bedrooms = $row['bedrooms'];
-                $listing_bathrooms = $row['bathrooms'];
-                $listing_squareft = $row['squareft'];
-                $listing_description = $row['description'];
-                $listing_address1 = $row['address1'];
-                $listing_address2 = $row['address2'];
-                $listing_state = $row['state'];
-                $listing_city = $row['city'];
-                $listing_zip = $row['zip'];
-                $listing_type = $row['listingtype'];
-                $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
-                $img_result = mysqli_query($conn, $sql_images);
-                if (mysqli_num_rows($img_result)>0){
-                    $fetch_img = mysqli_fetch_object($conn, $img_result);
-                    $home_picture = $fetch_img["image_file"][0];
+                $r_listing_id = $row["id"];
+                $r_realtor_id = $row['realtorid'];
+                $r_listing_name = $row['listingname'];
+                $r_listing_price = $row['price'];
+                $r_listing_bedrooms = $row['bedrooms'];
+                $r_listing_bathrooms = $row['bathrooms'];
+                $r_listing_squareft = $row['squareft'];
+                $r_listing_description = $row['description'];
+                $r_listing_address1 = $row['address1'];
+                $r_listing_address2 = $row['address2'];
+                $r_listing_state = $row['state'];
+                $r_listing_city = $row['city'];
+                $r_listing_zip = $row['zip'];
+                $r_listing_type = $row['listingtype'];
+                $r_sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$r_listing_id'";
+                $r_img_result = mysqli_query($conn, $r_sql_images);
+                if (mysqli_num_rows($r_img_result)>0){
+                    $r_fetch_img = mysqli_fetch_object($conn, $r_img_result);
+                    $r_home_picture = $r_fetch_img["image_file"][0];
                 }?>
                 <div class="container form justify-content-center mt-4">
-                        <div class="d-flex flex-row">
-                            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
-                            <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                    <div class="d-flex flex-row">
+                        <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $r_listing_name;?></h1></div></div>
+                        <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-5 mr-4 align-left">
+                            <div class="form-control d-flex"><a href="individual-listing.php?image=<?php echo $r_listing_id;?>"><img class="img-fluid" src="<?php echo('uploads/'.$r_home_picture);?>"alt="home picture"></a></div>
                         </div>
-                        <div class="row justify-content-center">
-                            <div class="col-5 mr-4 align-left">
-                                <div class="form-control d-flex"><a href="individual-listing.php?image=<?php echo $listing_id;?>"><img class="img-fluid" src="<?php echo('uploads/'.$home_picture);?>"alt="home picture"></a></div>
+                        <div class="col-6 ml-5">
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <h1 class="text-center">$<?php echo $r_listing_price;?></h1>
+                                </div>
                             </div>
-                            <div class="col-6 ml-5">
-                                <div class = "row">
-                                    <div class="form-control d-flex">
-                                        <h1 class="text-center">$<?php echo $listing_price;?></h1>
-                                    </div>
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <h4 class="text-center"><?php echo $r_listing_bedrooms;?> Bedroom Apartment</h4>
                                 </div>
-                                <div class = "row">
-                                    <div class="form-control d-flex">
-                                        <h4 class="text-center"><?php echo $listing_bedrooms;?> Bedroom Apartment</h4>
-                                    </div>
+                            </div>
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <p class="text-center"><?php echo $r_listing_description;?></p>
                                 </div>
-                                <div class = "row">
-                                    <div class="form-control d-flex">
-                                        <p class="text-center"><?php echo $listing_description;?></p>
-                                    </div>
-                                </div>
-                                <div class="row"> 
-                                    <a href="individual-listing.php?name=<?php echo $listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
-                                </div>
+                            </div>
+                            <div class="row"> 
+                                <a href="individual-listing.php?name=<?php echo $r_listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
                             </div>
                         </div>
                     </div>
+                </div>
             <?php }?>
         <?php }?>
 
