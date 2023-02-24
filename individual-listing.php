@@ -67,7 +67,7 @@ if ($result){
                 <div class="form-control"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
             </div>
             <div class ="col-5 form mx-3">
-                <div class = "row form-control ml-1">
+                <div class = "row form-control justify-content-center">
                     <h4 class = ""><?php echo $listing_bedrooms ?></h4>
                 </div>
                 <div class = "row form-control ml-1">
