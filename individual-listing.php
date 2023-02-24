@@ -68,16 +68,19 @@ if ($result){
             </div>
             <div class ="col-5 form mx-3">
                 <div class = "row form-control ml-0">
-                    <h4 class = ""><?php echo $listing_bedrooms ?></h4>
+                    <h4 class = "text-center"><?php echo $listing_bedrooms ?> Bedroom(s)</h4>
                 </div>
-                <div class = "row form-control ml-1">
-                    <h4 class = ""><?php echo $listing_bathrooms ?></h4>
+                <div class = "row form-control ml-0">
+                    <h4 class = "text-center"><?php echo $listing_bathrooms ?> Bathrooms</h4>
                 </div>
-                <div class ="row form-control ml-1">
-                    <h4 class = ""><?php echo $listing_squareft ?></h4>
+                <div class ="row form-control ml-0">
+                    <h4 class = "text-center"><?php echo $listing_squareft ?> Square Feet</h4>
                 </div>
-                <div class = "row form-control ml-1">
-                    <h4 class = ""><?php echo $listing_type ?></h4>
+                <div class = "row form-control ml-0">
+                    <h4 class = "text-center">Type: <?php echo $listing_type ?></h4>
+                </div>
+                <div class = "row form-control ml-0">
+                    <p class = "text-center"><?php echo $listing_description ?></h4>
                 </div>
             </div>
         </div> 
