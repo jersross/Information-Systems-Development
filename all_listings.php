@@ -87,7 +87,7 @@ require_once "config.php";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
                             $fetch_img = mysqli_fetch_assoc($img_result);
-                            $home_picture = $fetch_img["image_file"];
+                            $home_picture = $fetch_img["home_image"];
                         }?>
                         <div class="container form justify-content-center mt-4">
                             <div class="d-flex flex-row">
@@ -97,7 +97,7 @@ require_once "config.php";
                             <div class="row justify-content-center">
                                 <div class="col-5 mr-4 align-left">
                                     <!-- Changed name to image below -->
-                                    <div class="form-control d-flex"><a href="individual-listing.php?image=<?php echo $listing_id;?>"><img class="img-fluid" src="<?php echo('uploads/'.$home_picture);?>"alt="home picture"></a></div>
+                                    <div class="form-control d-flex"><a href="individual-listing.php?image=<?php echo $listing_id;?>"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></a></div>
                                 </div>
                                 <div class="col-6 ml-5">
                                     <div class = "row">
