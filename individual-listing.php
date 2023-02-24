@@ -86,6 +86,9 @@ if ($result){
                     <h4 class = "text-center"><?php echo $listing_address1.' '.$listing_city.', '.$listing_state.', '.$listing_zip ;?></h4>
                 </div>
             </div>
+        </div>
+        <div class = "row justify-content-center mt-4">
+            <a href = "view-images.php?name=<?php echo$listing_id;?>" class = form-control button><h2 class="text-center">View More Images Here!</h2></a>
         </div> 
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
