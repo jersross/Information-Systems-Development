@@ -300,6 +300,9 @@ h4.listing_desc.form-control.text-center{
 .col-9 .form-control{
     color: #990000;
 }
+.col-5.form .form-control{
+    color: #990000;
+}
  /* .form-control.d-flex.pre{
     overflow-x: auto;
     white-space: pre-wrap; 

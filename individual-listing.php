@@ -64,9 +64,29 @@ if ($result){
         </div>
         <div class="row justify-content-left ml-4 mt-4">
             <div class="col-6 form">
-                <div class="form-control ml-0"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
+                <div class="form-control"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
             </div>
-        </div>  
+        </div> 
+        <div class ="row justify-content-right mr-4 mt-4">
+            <div class = "col-5 form">
+                <div class="form-control"><h4 class = "align-left"><?php echo $listing_bedrooms ?></h4>
+            </div>
+        </div>
+        <div class ="row justify-content-right mr-4 mt-4">
+            <div class = "col-5 form">
+                <div class="form-control"><h4 class = "align-left"><?php echo $listing_bathrooms ?></h4>
+            </div>
+        </div>
+        <div class ="row justify-content-right mr-4 mt-4">
+            <div class = "col-5 form">
+                <div class="form-control"><h4 class = "align-left"><?php echo $listing_squareft ?></h4>
+            </div>
+        </div>
+        <div class ="row justify-content-right mr-4 mt-4">
+            <div class = "col-5 form">
+                <div class="form-control"><h4 class = "align-left"><?php echo $listing_type ?></h4>
+            </div>
+        </div> 
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
