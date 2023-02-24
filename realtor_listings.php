@@ -29,7 +29,7 @@ require_once "config.php";
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
-<? 
+    <?php 
          $sql_user = "SELECT * FROM user WHERE email='$user_email'";
          $user_query = mysqli_query($conn, $sql_user);
          $user_assoc = mysqli_fetch_assoc($user_query);
