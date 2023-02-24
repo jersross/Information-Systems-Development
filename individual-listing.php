@@ -59,7 +59,7 @@ if ($result){
             <div class = "col-8 form">
                 <div class="welcome">
                     <h1 class="text-center"><?php echo $listing_name;?></h1>
-                <div>
+                </div>
             </div>
         </div>
         <div class = "container justify-content-center">
