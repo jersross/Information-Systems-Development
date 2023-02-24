@@ -166,7 +166,7 @@ $user_profile = $_SESSION['profile_url'];
                     <h4 class="listing_desc form-control text-center">Add Home Image</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control button" type = "file" multiple name="home_image" required>
+                    <input class="form-control button" type = "file" name="home_image" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
