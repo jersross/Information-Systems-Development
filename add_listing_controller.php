@@ -37,11 +37,12 @@ if(isset($_POST['submit_listing'])){
     $sql1 = "INSERT INTO listing (realtorid, listingname, price, bedrooms, bathrooms, squareft, description, address1, address2, state, city, zip, listingtype) VALUES ('$userid','$listing_name', '$listing_price','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_address1','$listing_address2','$listing_state','$listing_city','$listing_zip','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
-        $select_listing = "SELECT * FROM listing WHERE realtorid='$userid'";
+        $select_listing = "SELECT * FROM listing WHERE id=(SELECT max(id) FROM listing) and realtorid = '$userid'";
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
+            echo $listing_id;
             //echo $listing_id;
             $uploadFolder = 'uploads/';
             //allowed  picture types
@@ -54,30 +55,53 @@ if(isset($_POST['submit_listing'])){
             if (in_array($home_type, $extension)){
                 $move_home = move_uploaded_file($home_tmp, $home_FilePath);
                 //echo "home image uploaded";
+                foreach($_FILES['image']['tmp_name'] as $key => $value){
+                    $imageName = basename($_FILES['image']['name'][$key]);
+                    //echo $imageName;
+                    $imageTmpName = $_FILES['image']['tmp_name'][$key];
+                    $imgs_FilePath = $uploadFolder.$imageName;
+                    $result = move_uploaded_file($imageTmpName, $imgs_FilePath);
+                    //echo "result not working";
+                    if ($result){
+                        //echo "move_uploaded_file success";
+                        $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
+                        //echo "move uploaded file into db";
+                        $query = mysqli_query($conn, $sql);
+                        if ($query){
+                            echo "image saved successfully";
+                            echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+                            echo '<script>window.location.href="realtor-profile.php";</script>';
+                        }else{
+                            echo "error in saving multiple images";
+                        }
+    
+                    }
+                }
             } else{
                 echo "home image did not upload";
             }
-            foreach($_FILES['image']['tmp_name'] as $key => $value){
-                $imageName = basename($_FILES['image']['name'][$key]);
-                //echo $imageName;
-                $imageTmpName = $_FILES['image']['tmp_name'][$key];
-                $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
-                //echo "result not working";
-                if ($result){
-                    //echo "move_uploaded_file success";
-                    $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
-                    //echo "move uploaded file into db";
-                    $query = mysqli_query($conn, $sql);
-                    if ($query){
-                        echo "image saved successfully";
-                        echo '<scipt> alert ("listing images uploaded successfully!")</script>';
-                        echo '<script>window.location.href="realtor-profile.php";</script>';
-                    }else{
-                        echo "error in saving images";
-                    }
+            // foreach($_FILES['image']['tmp_name'] as $key => $value){
+            //     $imageName = basename($_FILES['image']['name'][$key]);
+            //     //echo $imageName;
+            //     $imageTmpName = $_FILES['image']['tmp_name'][$key];
+            //     $imgs_FilePath = $uploadFolder.$imageName;
+            //     $result = move_uploaded_file($imageTmpName, $imgs_FilePath);
+            //     //echo "result not working";
+            //     if ($result){
+            //         //echo "move_uploaded_file success";
+            //         $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
+            //         //echo "move uploaded file into db";
+            //         $query = mysqli_query($conn, $sql);
+            //         if ($query){
+            //             echo "image saved successfully";
+            //             echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+            //             echo '<script>window.location.href="realtor-profile.php";</script>';
+            //         }else{
+            //             echo "error in saving images";
+            //         }
 
-                }
-            }
+            //     }
+            // }
         }
         
         //save to db

@@ -65,7 +65,7 @@ require_once "config.php";
                 </div>
             </div>
             <?php
-                $sql_listings = "SELECT * FROM listing WHERE ; 
+                $sql_listings = "SELECT * FROM listing WHERE bedrooms = 2; 
                 $listing_query = mysqli_query($conn, $sql_listings);
                 if (mysqli_num_rows($listing_query)>0 ){
                     while($row = mysqli_fetch_assoc($listing_query)){
@@ -83,7 +83,7 @@ require_once "config.php";
                         $listing_city = $row['city'];
                         $listing_zip = $row['zip'];
                         $listing_type = $row['listingtype'];
-                        $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
+                        $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id';
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
                             $fetch_img = mysqli_fetch_assoc($img_result);
