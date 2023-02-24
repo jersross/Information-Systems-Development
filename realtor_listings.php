@@ -36,7 +36,7 @@ require_once "config.php";
         $user_id = $user_assoc(['id']);
         $sql_r_listings = "SELECT * FROM listing WHERE realtorid='$user_id'"; 
         $r_listing_query = mysqli_query($conn, $sql_r_listings);
-        if (mysqli_num_rows($r_listing_query)>0 ){
+        if (mysqli_num_rows($r_listing_query)>=0 ){
             while($row = mysqli_fetch_assoc($r_listing_query)){
                 $r_listing_id = $row["id"];
                 $r_realtor_id = $row['realtorid'];
