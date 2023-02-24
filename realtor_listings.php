@@ -30,33 +30,33 @@ require_once "config.php";
         <?php } ?>
     </div>
     <?php 
-         $sql_user = "SELECT * FROM user WHERE email='$user_email'";
-         $user_query = mysqli_query($conn, $sql_user);
-         $user_assoc = mysqli_fetch_assoc($user_query);
-         $user_id = $user_assoc(['id']);
-         $sql_r_listings = "SELECT * FROM listing WHERE realtorid='$user_id'"; 
-         $r_listing_query = mysqli_query($conn, $sql_r_listings);
-         if (mysqli_num_rows($r_listing_query)>0 ){
-             while($row = mysqli_fetch_assoc($r_listing_query)){
-                 $listing_id = $row["id"];
-                 $realtor_id = $row['realtorid'];
-                 $listing_name = $row['listingname'];
-                 $listing_price = $row['price'];
-                 $listing_bedrooms = $row['bedrooms'];
-                 $listing_bathrooms = $row['bathrooms'];
-                 $listing_squareft = $row['squareft'];
-                 $listing_description = $row['description'];
-                 $listing_address1 = $row['address1'];
-                 $listing_address2 = $row['address2'];
-                 $listing_state = $row['state'];
-                 $listing_city = $row['city'];
-                 $listing_zip = $row['zip'];
-                 $listing_type = $row['listingtype'];
-                 $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
-                 $img_result = mysqli_query($conn, $sql_images);
-                 if (mysqli_num_rows($img_result)>0){
-                     $fetch_img = mysqli_fetch_object($conn, $img_result);
-                     $home_picture = $fetch_img["image_file"][0];
+        $sql_user = "SELECT * FROM user WHERE email='$user_email'";
+        $user_query = mysqli_query($conn, $sql_user);
+        $user_assoc = mysqli_fetch_assoc($user_query);
+        $user_id = $user_assoc(['id']);
+        $sql_r_listings = "SELECT * FROM listing WHERE realtorid='$user_id'"; 
+        $r_listing_query = mysqli_query($conn, $sql_r_listings);
+        if (mysqli_num_rows($r_listing_query)>0 ){
+            while($row = mysqli_fetch_assoc($r_listing_query)){
+                $listing_id = $row["id"];
+                $realtor_id = $row['realtorid'];
+                $listing_name = $row['listingname'];
+                $listing_price = $row['price'];
+                $listing_bedrooms = $row['bedrooms'];
+                $listing_bathrooms = $row['bathrooms'];
+                $listing_squareft = $row['squareft'];
+                $listing_description = $row['description'];
+                $listing_address1 = $row['address1'];
+                $listing_address2 = $row['address2'];
+                $listing_state = $row['state'];
+                $listing_city = $row['city'];
+                $listing_zip = $row['zip'];
+                $listing_type = $row['listingtype'];
+                $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+                $img_result = mysqli_query($conn, $sql_images);
+                if (mysqli_num_rows($img_result)>0){
+                    $fetch_img = mysqli_fetch_object($conn, $img_result);
+                    $home_picture = $fetch_img["image_file"][0];
                 }?>
                 <div class="container form justify-content-center mt-4">
                         <div class="d-flex flex-row">
@@ -89,8 +89,8 @@ require_once "config.php";
                             </div>
                         </div>
                     </div>
-                <?php }?>
             <?php }?>
+        <?php }?>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
