@@ -66,18 +66,18 @@ if ($result){
             <div class="col-6 form mx-4">
                 <div class="form-control"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
             </div>
-        <div class ="col-5 form justify-content-center mx-4">
+            <div class ="col-5 mx-4">
             <div class = "row justify-content-center form-control">
-                <div class="d-flex"><h4 class = "align-left"><?php echo $listing_bedrooms ?></h4></div>
+                <div class="d-flex"><h4 class = ""><?php echo $listing_bedrooms ?></h4></div>
             </div>
             <div class = "row justify-content-center form-control">
-                <div class="d-flex"><h4 class = "align-left"><?php echo $listing_bathrooms ?></h4></div>
+                <div class="d-flex"><h4 class = ""><?php echo $listing_bathrooms ?></h4></div>
             </div>
             <div class ="row justify-content-center form-control">
-                <div class="d-flex"><h4 class = "align-left"><?php echo $listing_squareft ?></h4></div>
+                <div class="d-flex"><h4 class = ""><?php echo $listing_squareft ?></h4></div>
             </div>
             <div class = "row justify-content-center form-control">
-                <div class="d-flex"><h4 class = "align-left"><?php echo $listing_type ?></h4></div>
+                <div class="d-flex"><h4 class = ""><?php echo $listing_type ?></h4></div>
             </div>
         </div> 
     </div>
