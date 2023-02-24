@@ -44,15 +44,23 @@ if(isset($_POST['submit_listing'])){
             $listing_id = $fetch_listingid['id'];
             //echo $listing_id;
             $uploadFolder = 'uploads/';
-            $extension = array('jpeg','jpg','jpg');
+            //allowed picture types
+            $extension = array('jpeg','jpg','jpg','pdf');
+            //setting home image
+            $home_img = basename($_FILES['home_image']['name']); 
+            $home_FilePath = $uploadFolder . $home_img;
+            $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
+            if (in_array($home_type, $extension)){
+                $move_home = move_uploaded_file($FILES['home_image']['name'], $home_FilePath);
+            }
             foreach($_FILES['image']['tmp_name'] as $key => $value){
                 $imageName = $_FILES['image']['name'][$key];
                 //echo $imageName;
-                $imageTmpName = $_FILES['image']['tmp_name'][$key];
+                $imageTmpName = basename($_FILES['image']['tmp_name'][$key]);
                 $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
                 if ($result){
                     //echo "move_uploaded_file success";
-                    $sql = "INSERT INTO listing_image (listingid, image_file) VALUES ('$listing_id','$imageName')";
+                    $sql = "INSERT INTO listing_image (home_image, listingid, image_file) VALUES ('$home_img','$listing_id','$imageName')";
                     $query = mysqli_query($conn, $sql);
                     if ($query){
                         echo "image saved successfully";
