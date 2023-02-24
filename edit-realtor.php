@@ -17,7 +17,7 @@ require_once "config.php";
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
-        <a class="btn btn" href="edit-realtor.php"> Edit Profile </a>
+        <a class="btn active" href="edit-realtor.php"> Edit Profile </a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
@@ -25,7 +25,7 @@ require_once "config.php";
             <a class = "btn btn" href = "register-user.php">Register Here!</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
-            <a class = "btn active" href = "<?php echo $profile_url; ?>" >Profile</a>
+            <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
