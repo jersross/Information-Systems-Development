@@ -53,7 +53,7 @@ if(isset($_POST['submit_listing'])){
             if (in_array($home_type, $extension)){
                 $move_home = move_uploaded_file($_FILES['home_image']['name'], $home_FilePath);
             } else{
-                echo "home image did not upload"
+                echo "home image did not upload";
             }
             foreach($_FILES['image']['tmp_name'] as $key => $value){
                 $imageName = $_FILES['image']['name'][$key];
