@@ -33,7 +33,7 @@ require_once "config.php";
         $sql_user = "SELECT * FROM user WHERE email='$user_email'";
         $user_query = mysqli_query($conn, $sql_user);
         $user_assoc = mysqli_fetch_assoc($user_query);
-        $user_id = $user_assoc(['id']);
+        $user_id = $user_assoc['id'];
         $sql_r_listings = "SELECT * FROM listing WHERE realtorid='$user_id'"; 
         $r_listing_query = mysqli_query($conn, $sql_r_listings);
         if (mysqli_num_rows($r_listing_query)>0 ){
