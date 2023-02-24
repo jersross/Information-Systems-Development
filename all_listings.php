@@ -46,6 +46,30 @@ require_once "config.php";
                     </select>
                     <input type="submit">
                 </form>
+                <form action="preferences.php">
+                    <label for="bath">How many bathrooms?</label>
+                    <select id="bathrooms" name="bathrooms">
+                        <option value="1">1 bathrooms</option>
+                        <option value="2">2 bathrooms</option>
+                        <option value="3">3 bathrooms</option>
+                        <option value="4">4 bathrooms</option>
+                    </select>
+                    <input type="submit">
+                </form>
+                <form action="preferences.php">
+                    <label for="bedroom">Location</label>
+                    <select id="location" name="location">
+                        <option value="1">On Campus</option>
+                        <option value="2">Off Campus</option>
+                    </select>
+                    <input type="submit">
+                </form>
+                <form action="preferences.php">
+                    <label for="rent">Max Rent</label><br>
+                    <input type="int" id="rent" name="rent"><br><br>
+                    <input type="submit" value="Submit">
+                </form>
+
             </div>
         </div>
             <div class="container form justify-content-center">
