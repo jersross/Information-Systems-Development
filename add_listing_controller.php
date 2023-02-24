@@ -2,7 +2,6 @@
 ini_set('display_errors', 1);
 require_once 'user_data.php';
 require_once "config.php";
-
 if(isset($_POST['submit_listing'])){
     //first pull user from db
     //header("Location: home.php");
@@ -48,22 +47,25 @@ if(isset($_POST['submit_listing'])){
             //allowed picture types
             $extension = array('jpeg','jpg','jpg','pdf');
             //setting home image
-            $home_img = basename($_FILES['home_image']['name']); 
-            $home_FilePath = $uploadFolder . $home_img;
+            $home_img = $_FILES['home_image']['name']; 
+            $home_FilePath = $uploadFolder.$home_img;
             $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
             if (in_array($home_type, $extension)){
-                $move_home = move_uploaded_file($_FILES['home_image']['name'], $home_FilePath);
+                $move_home = move_uploaded_file($home_img, $home_FilePath);
+                //echo "home image uploaded";
             } else{
                 echo "home image did not upload";
             }
             foreach($_FILES['image']['tmp_name'] as $key => $value){
                 $imageName = $_FILES['image']['name'][$key];
                 //echo $imageName;
-                $imageTmpName = basename($_FILES['image']['tmp_name'][$key]);
+                $imageTmpName = $_FILES['image']['tmp_name'][$key];
                 $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
+                //echo "result not working";
                 if ($result){
                     //echo "move_uploaded_file success";
-                    $sql = "INSERT INTO listing_image (home_image, listingid, image_file) VALUES ('$home_img','$listing_id','$imageName')";
+                    $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
+                    //echo "move uploaded file into db";
                     $query = mysqli_query($conn, $sql);
                     if ($query){
                         echo "image saved successfully";
