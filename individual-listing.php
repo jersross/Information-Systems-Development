@@ -57,7 +57,9 @@ if ($result){
     <div class="container-fluid mt-5">
         <div class="row justify-content-center">
             <div class = "col-8 form">
-                <div class="welcome"><h1 class="text-center"><?php echo $listing_name;?></h1><div>
+                <div class="welcome">
+                    <h1 class="text-center"><?php echo $listing_name;?></h1>
+                <div>
             </div>
         </div>
         <div class = "container justify-content-center">
