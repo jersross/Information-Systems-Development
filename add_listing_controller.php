@@ -41,7 +41,7 @@ if(isset($_POST['submit_listing'])){
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
             $fetch_listingid = mysqli_fetch_assoc($result2);
-            $listing_id = $fetch_listingid['id'];
+            $listing_id = $result2;
             //echo $listing_id;
             $uploadFolder = 'uploads/';
             //allowed  picture types
