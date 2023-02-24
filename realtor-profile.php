@@ -85,6 +85,7 @@ require_once "config.php";
             if ($result){
                 $assoc_user = mysqli_fetch_assoc($result);
                 $userid = $assoc_user['id'];
+                $userimage = $assoc_user['picture'];
                 $sql2 = "SELECT * FROM realtor WHERE userid = '$userid'";
                 $result2 = mysqli_query($conn, $sql2); 
                 $assoc_realtor = mysqli_fetch_assoc($result2);
@@ -100,7 +101,7 @@ require_once "config.php";
             <div class="realtor_text">
                 <div class="row">
                     <div class="column">
-                        <img class="realtor_image" src="images/DefaultPicture.jpeg" alt="realtor image">
+                        <img class="realtor_image" src="<?php echo $userimage?>" alt="realtor image">
                         <p class="realtor_name"> <?php echo $r_company; ?> </p>
                         <p class="realtor_info"> <?php echo $r_address; ?> </p>
                         <p class="realtor_info"> <?php echo $r_city; ?> </p>
