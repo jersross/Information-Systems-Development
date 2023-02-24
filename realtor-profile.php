@@ -24,7 +24,7 @@ require_once "config.php";
             <a class = "btn btn" href = "register-user.php">Register Here!</a>
         <?php } else { ?>
             <a class = "btn btn" href= "favorites.php">Favorites </a>
-            <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
+            <a class = "btn active" href = "<?php echo $profile_url; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
     </div>
@@ -32,53 +32,53 @@ require_once "config.php";
         <div class="row justify-content-left">
             <p class="realtor_title"> Realtor Dashboard</p>
         </div>
-        <!-- <div class="row justify-content-left">
+        <!--<div class="row justify-content-left">
             <p class="realtor_title2"> My Listings </p>
-        </div> -->
+        </div>-->
         <? 
-        $sql_user = "SELECT * FROM user WHERE email='$user_email'";
-        $user_query = mysqli_query($conn, $sql_user);
-        $user_assoc = mysqli_fetch_assoc($user_query);
-        $user_id = $user_assoc(['id']);
-        $sql_r_listings = "SELECT * FROM listing WHERE realtorid='$user_id'"; 
-        $r_listing_query = mysqli_query($conn, $sql_r_listings);
-        if (mysqli_num_rows($r_listing_query)>0 ){
-            while($row = mysqli_fetch_assoc($r_listing_query)){
-                $listing_id = $row["id"];
-                $realtor_id = $row['realtorid'];
-                $listing_name = $row['listingname'];
-                $listing_price = $row['price'];
-                $listing_bedrooms = $row['bedrooms'];
-                $listing_bathrooms = $row['bathrooms'];
-                $listing_squareft = $row['squareft'];
-                $listing_description = $row['description'];
-                $listing_address1 = $row['address1'];
-                $listing_address2 = $row['address2'];
-                $listing_state = $row['state'];
-                $listing_city = $row['city'];
-                $listing_zip = $row['zip'];
-                $listing_type = $row['listingtype'];
-                $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
-                $img_result = mysqli_query($conn, $sql_images);
-                if (mysqli_num_rows($img_result)>0){
-                    $fetch_img = mysqli_fetch_object($conn, $img_result);
-                    $home_picture = $fetch_img["image_file"][0];
-                }?>
-                 <div class="listing_container">
+        // $sql_user = "SELECT * FROM user WHERE email='$user_email'";
+        // $user_query = mysqli_query($conn, $sql_user);
+        // $user_assoc = mysqli_fetch_assoc($user_query);
+        // $user_id = $user_assoc(['id']);
+        // $sql_r_listings = "SELECT * FROM listing WHERE realtorid='$user_id'"; 
+        // $r_listing_query = mysqli_query($conn, $sql_r_listings);
+        // if (mysqli_num_rows($r_listing_query)>0 ){
+        //     while($row = mysqli_fetch_assoc($r_listing_query)){
+        //         $listing_id = $row["id"];
+        //         $realtor_id = $row['realtorid'];
+        //         $listing_name = $row['listingname'];
+        //         $listing_price = $row['price'];
+        //         $listing_bedrooms = $row['bedrooms'];
+        //         $listing_bathrooms = $row['bathrooms'];
+        //         $listing_squareft = $row['squareft'];
+        //         $listing_description = $row['description'];
+        //         $listing_address1 = $row['address1'];
+        //         $listing_address2 = $row['address2'];
+        //         $listing_state = $row['state'];
+        //         $listing_city = $row['city'];
+        //         $listing_zip = $row['zip'];
+        //         $listing_type = $row['listingtype'];
+        //         $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+        //         $img_result = mysqli_query($conn, $sql_images);
+        //         if (mysqli_num_rows($img_result)>0){
+        //             $fetch_img = mysqli_fetch_object($conn, $img_result);
+        //             $home_picture = $fetch_img["image_file"][0];
+                //}?>
+                <!-- <div class="listing_container">
                     <div class="listing_row">
                         <div class="row">
-                            <img class="listing_image" src=<?php echo $home_picture;?> alt="listing image">
+                            <img class="listing_image" src=<?php// echo $home_picture;?> alt="listing image">
                             <div clas="column">
-                                <p class="listing_price"><?php echo $listing_price;?>/Month</p>
-                                <!--<p class="listing_address"><?php// echo $listing_address1; ?>, <?php// echo $listing_city;?>, <?php// echo $listing_state;?>, <?php// echo $listing_zip;?></p>
+                                <p class="listing_price"><?php// echo $listing_price;?>/Month</p>
+                                <p class="listing_address"><?php// echo $listing_address1; ?>, <?php// echo $listing_city;?>, <?php// echo $listing_state;?>, <?php// echo $listing_zip;?></p>
                                 <p class="listing_address"><?php// echo $listing_type;?>, <?php// echo $listing_bedrooms;?> bed, <?php// echo $listing_bathrooms;?> bath, <?php// echo $listing_squareft;?> sq. ft.</p>
-                                <p><a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p> -->
+                                <p><a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p>
                             </div>
                         </div>
                     </div>
-                </div>
-            <?php }?>
-        <?php }?>
+                </div> -->
+            <?php// }?>
+        <?php// }?>
         <?php
             $sql="SELECT * FROM user WHERE email = '$user_email'";
             $result=mysqli_query($conn,$sql);
