@@ -62,22 +62,26 @@ if ($result){
                 </div>
             </div>
         </div>
-        <div class="row justify-content-center mt-4">
-            <div class="col-6 form mx-4">
-                <div class="form-control"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
+        <div class="row mt-4">
+            <div class = "justify-content-left">
+                <div class="col-6 form mx-4">
+                    <div class="form-control"><img class="img-fluid" src = "<?php echo 'uploads/'.$home_picture;?>"></div>
+                </div>
             </div>
-            <div class ="col-5 form">
-                <div class = "row justify-content-center form-control">
-                    <h4 class = ""><?php echo $listing_bedrooms ?></h4>
-                </div>
-                <div class = "row form-control">
-                    <h4 class = ""><?php echo $listing_bathrooms ?></h4>
-                </div>
-                <div class ="row form-control">
-                    <h4 class = ""><?php echo $listing_squareft ?></h4>
-                </div>
-                <div class = "row form-control">
-                    <h4 class = ""><?php echo $listing_type ?></h4>
+            <div class="justify-content-right">
+                <div class ="col-5 form">
+                    <div class = "row justify-content-center form-control">
+                        <h4 class = ""><?php echo $listing_bedrooms ?></h4>
+                    </div>
+                    <div class = "row form-control">
+                        <h4 class = ""><?php echo $listing_bathrooms ?></h4>
+                    </div>
+                    <div class ="row form-control">
+                        <h4 class = ""><?php echo $listing_squareft ?></h4>
+                    </div>
+                    <div class = "row form-control">
+                        <h4 class = ""><?php echo $listing_type ?></h4>
+                    </div>
                 </div>
             </div>
         </div> 
