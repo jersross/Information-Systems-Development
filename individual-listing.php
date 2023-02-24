@@ -69,7 +69,7 @@ if ($result){
                 </div>
             </div>
             <div class="justify-content-right">
-                <div class ="col-5 form">
+                <div class ="col-5 form ml-1">
                     <div class = "row justify-content-center form-control">
                         <h4 class = ""><?php echo $listing_bedrooms ?></h4>
                     </div>
