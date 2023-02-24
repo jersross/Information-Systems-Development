@@ -37,7 +37,7 @@ if(isset($_POST['submit_listing'])){
     $sql1 = "INSERT INTO listing (realtorid, listingname, price, bedrooms, bathrooms, squareft, description, address1, address2, state, city, zip, listingtype) VALUES ('$userid','$listing_name', '$listing_price','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_address1','$listing_address2','$listing_state','$listing_city','$listing_zip','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
-        $select_listing = "SELECT id FROM listing WHERE realtorid='$userid'";
+        $select_listing = "SELECT * FROM listing WHERE id=(SELECT max(id) FROM listing)";
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
             $fetch_listingid = mysqli_fetch_assoc($result2);
