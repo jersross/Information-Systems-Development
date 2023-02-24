@@ -59,36 +59,36 @@ require_once "config.php";
                     $r_home_picture = $r_fetch_img["image_file"][0];
                 }?>
                 <div class="container form justify-content-center mt-4">
-                        <div class="d-flex flex-row">
-                            <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $r_listing_name;?></h1></div></div>
-                            <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                    <div class="d-flex flex-row">
+                        <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $r_listing_name;?></h1></div></div>
+                        <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-5 mr-4 align-left">
+                            <div class="form-control d-flex"><a href="individual-listing.php?image=<?php echo $r_listing_id;?>"><img class="img-fluid" src="<?php echo('uploads/'.$r_home_picture);?>"alt="home picture"></a></div>
                         </div>
-                        <div class="row justify-content-center">
-                            <div class="col-5 mr-4 align-left">
-                                <div class="form-control d-flex"><a href="individual-listing.php?image=<?php echo $r_listing_id;?>"><img class="img-fluid" src="<?php echo('uploads/'.$r_home_picture);?>"alt="home picture"></a></div>
+                        <div class="col-6 ml-5">
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <h1 class="text-center">$<?php echo $r_listing_price;?></h1>
+                                </div>
                             </div>
-                            <div class="col-6 ml-5">
-                                <div class = "row">
-                                    <div class="form-control d-flex">
-                                        <h1 class="text-center">$<?php echo $r_listing_price;?></h1>
-                                    </div>
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <h4 class="text-center"><?php echo $r_listing_bedrooms;?> Bedroom Apartment</h4>
                                 </div>
-                                <div class = "row">
-                                    <div class="form-control d-flex">
-                                        <h4 class="text-center"><?php echo $r_listing_bedrooms;?> Bedroom Apartment</h4>
-                                    </div>
+                            </div>
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <p class="text-center"><?php echo $r_listing_description;?></p>
                                 </div>
-                                <div class = "row">
-                                    <div class="form-control d-flex">
-                                        <p class="text-center"><?php echo $r_listing_description;?></p>
-                                    </div>
-                                </div>
-                                <div class="row"> 
-                                    <a href="individual-listing.php?name=<?php echo $r_listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
-                                </div>
+                            </div>
+                            <div class="row"> 
+                                <a href="individual-listing.php?name=<?php echo $r_listing_id;?>" class ="form-control button"><h4 class="text-center">View this listing!</h4></a>
                             </div>
                         </div>
                     </div>
+                </div>
             <?php }?>
         <?php }?>
 
