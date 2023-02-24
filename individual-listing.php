@@ -68,16 +68,16 @@ if ($result){
             </div>
             <div class ="col-5 form">
                 <div class = "row justify-content-center form-control">
-                    <div class="d-flex"><h4 class = ""><?php echo $listing_bedrooms ?></h4></div>
+                    <h4 class = ""><?php echo $listing_bedrooms ?></h4>
                 </div>
-                <div class = "row justify-content-center form-control">
-                    <div class="d-flex"><h4 class = ""><?php echo $listing_bathrooms ?></h4></div>
+                <div class = "row form-control">
+                    <h4 class = ""><?php echo $listing_bathrooms ?></h4>
                 </div>
-                <div class ="row justify-content-center form-control">
-                    <div class="d-flex"><h4 class = ""><?php echo $listing_squareft ?></h4></div>
+                <div class ="row form-control">
+                    <h4 class = ""><?php echo $listing_squareft ?></h4>
                 </div>
-                <div class = "row justify-content-center form-control">
-                    <div class="d-flex"><h4 class = ""><?php echo $listing_type ?></h4></div>
+                <div class = "row form-control">
+                    <h4 class = ""><?php echo $listing_type ?></h4>
                 </div>
             </div>
         </div> 
