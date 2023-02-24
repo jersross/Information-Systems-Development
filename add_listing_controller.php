@@ -41,8 +41,8 @@ if(isset($_POST['submit_listing'])){
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
             $fetch_listingid = mysqli_fetch_assoc($result2);
-            $listing_id = $result2;
-            echo $listing_id['id'];
+            $listing_id = $fetch_listingid['id'];
+            echo $listing_id;
             //echo $listing_id;
             $uploadFolder = 'uploads/';
             //allowed  picture types
@@ -62,20 +62,20 @@ if(isset($_POST['submit_listing'])){
                     $imgs_FilePath = $uploadFolder.$imageName;
                     $result = move_uploaded_file($imageTmpName, $imgs_FilePath);
                     //echo "result not working";
-                    if ($result){
-                        //echo "move_uploaded_file success";
-                        $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
-                        //echo "move uploaded file into db";
-                        $query = mysqli_query($conn, $sql);
-                        if ($query){
-                            echo "image saved successfully";
-                            echo '<scipt> alert ("listing images uploaded successfully!")</script>';
-                            echo '<script>window.location.href="realtor-profile.php";</script>';
-                        }else{
-                            echo "error in saving multiple images";
-                        }
+                    // if ($result){
+                    //     //echo "move_uploaded_file success";
+                    //     $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
+                    //     //echo "move uploaded file into db";
+                    //     $query = mysqli_query($conn, $sql);
+                    //     if ($query){
+                    //         echo "image saved successfully";
+                    //         echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+                    //         echo '<script>window.location.href="realtor-profile.php";</script>';
+                    //     }else{
+                    //         echo "error in saving multiple images";
+                    //     }
     
-                    }
+                    // }
                 }
             } else{
                 echo "home image did not upload";
