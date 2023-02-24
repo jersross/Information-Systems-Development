@@ -51,7 +51,7 @@ if(isset($_POST['submit_listing'])){
             $home_FilePath = $uploadFolder . $home_img;
             $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
             if (in_array($home_type, $extension)){
-                $move_home = move_uploaded_file($_FILES['home_image']['name'], $home_FilePath);
+                $move_home = move_uploaded_file($home_img, $home_FilePath);
             } else{
                 echo "home image did not upload";
             }
@@ -62,7 +62,7 @@ if(isset($_POST['submit_listing'])){
                 $result = move_uploaded_file($imageTmpName, $uploadFolder.$imageName);
                 if ($result){
                     //echo "move_uploaded_file success";
-                    $sql = "INSERT INTO listing_image (home_image, listingid, image_file) VALUES ('$home_img','$listing_id','$imageName')";
+                    $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$home_img','$listing_id','$imageName')";
                     $query = mysqli_query($conn, $sql);
                     if ($query){
                         echo "image saved successfully";
