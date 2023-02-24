@@ -2,6 +2,7 @@
 ini_set('display_errors', 1);
 require_once 'user_data.php';
 require_once "config.php";
+
 if(isset($_POST['submit_listing'])){
     //first pull user from db
     //header("Location: home.php");
