@@ -63,23 +63,22 @@ require_once "config.php";
                 if (mysqli_num_rows($img_result)>0){
                     $fetch_img = mysqli_fetch_object($conn, $img_result);
                     $home_picture = $fetch_img["image_file"][0];
-                }
-                echo '<div class="listing_container">
+                }?>
+                <div class="listing_container">
                     <div class="listing_row">
                         <div class="row">
-                            <img class="listing_image" src="'.$home_picture.'" alt="listing image">
+                            <img class="listing_image" src=<?php echo $home_picture?> alt="listing image">
                             <div clas="column">
-                                <p class="listing_price">'.$listing_price.'"/Month"</p>
-                                <p class="listing_address">'.$listing_address1.'", "'.$listing_city.'", "'.$listing_state.'", "'.$listing_zip.'</p>
-                                <p class="listing_address">'.$listing_type.'", "'.$listing_bedrooms.'"bed, "'.$listing_bathrooms.'"bath, "'.$listing_squareft.'"sq. ft."</p>
+                                <p class="listing_price"><?php echo $listing_price?>/Month"</p>
+                                <p class="listing_address"><?php echo $listing_address1 ?>, <?php echo $listing_city?>, <?php echo $listing_state?>, <?php echo $listing_zip?></p>
+                                <p class="listing_address"><?php echo $listing_type?>, <?php echo $listing_bedrooms?> bed, <?php echo $listing_bathrooms?> bath, <?php echo $listing_squareft?> sq. ft.</p>
                                 <p><a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p>
                             </div>
                         </div>
                     </div>
-                </div>';
-            }
-        }
-        ?>
+                </div>
+            <?php }?>
+        <?php }?>
         <?php
             $sql="SELECT * FROM user WHERE email = '$user_email'";
             $result=mysqli_query($conn,$sql);
@@ -90,7 +89,7 @@ require_once "config.php";
                 $result2 = mysqli_query($conn, $sql2); 
                 $assoc_realtor = mysqli_fetch_assoc($result2);
                 $r_company = $assoc_realtor['company'];
-                $r_address = $assoc_realtor['address'];
+                $r_address = $assoc_realtor['p_address'];
                 $r_city = $assoc_realtor['city'];
                 $r_state = $assoc_realtor['state'];
                 $r_zip = $assoc_realtor['zip'];
