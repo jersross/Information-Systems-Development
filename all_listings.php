@@ -145,10 +145,10 @@ require_once "config.php";
                                     </div>
                                     <div class = "row">
                                         <div class="form control d-flex">
-                                            <div class="col-6"><h4 class="text-center">Bedrooms: <?php echo $listing_bedrooms;?></h4></div>
+                                            <div class="col-5"><h4 class="text-center">Bedrooms: <?php echo $listing_bedrooms;?></h4></div>
                                         </div>
                                         <div class="form control d-flex">
-                                            <div class="col-6"><h4 class="text-center">Bathrooms: <?php echo $listing_bathrooms;?></h4></div>
+                                            <div class="col-5"><h4 class="text-center">Bathrooms: <?php echo $listing_bathrooms;?></h4></div>
                                         </div>
                                     </div>
                                     <div class = "row">
