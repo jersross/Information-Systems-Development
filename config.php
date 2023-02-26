@@ -52,7 +52,8 @@ if (isset($_SESSION['user_token'])){
             if(mysqli_num_rows($realtor_result1)>0){
                 //setting assoc variable
                 $main_fetch_realtor = mysqli_fetch_assoc($realtor_result1);
-                //setting realtor variables 
+                //setting realtor variables
+                $main_realtor_id = $main_fetch_realtor['userid'];  
                 $main_realtor_address1 = $main_fetch_realtor['p_address'];
                 $main_realtor_address2 = $main_fetch_realtor['s_address'];
                 $main_realtor_city = $main_fetch_realtor['city'];
