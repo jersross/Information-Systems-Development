@@ -89,9 +89,16 @@ if ($result){
         </div>
         <div class = "row justify-content-center mt-4">
             <div class="col-10 form">
-                <a href = "view-images.php?name=<?php echo$listing_id;?>" class = form-control button><h2 class="text-center">View More Images Here!</h2></a>
+                <a href = "view-images.php?name=<?php echo$listing_id;?>" class = "form-control button"><h2 class="text-center">View More Images Here!</h2></a>
             </div>
-        </div> 
+        </div>
+        <?php
+            if(isset($main_realtor_id) and $main_realtor_id==$realtor_id){?>
+                <div class = "row justify-content-center mt-4">
+                    <div class="col-4 form">
+                        <a href="edit-listing.php?name<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Edit Listing</h2></a>
+                    </div>
+            <?php }?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
