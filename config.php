@@ -51,6 +51,8 @@ if (isset($_SESSION['user_token'])){
             $realtor_result1 = mysqli_query($SQL);
             if(mysqli_num_rows($realtor_result1)>0){
                 //setting assoc variable
+                //to test if user is realtor, call (if(isset($main_realtor_id))){logic}.... this will test if the realtor id is assigned.
+                //meaining, if the realtorid variable is not assigned, the user is not a realtor. 
                 $main_fetch_realtor = mysqli_fetch_assoc($realtor_result1);
                 //setting realtor variables
                 $main_realtor_id = $main_fetch_realtor['userid'];  
