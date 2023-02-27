@@ -5,12 +5,13 @@ $listing_id = $_GET['name'];
 //echo $main_realtor_id;
 //echo $MAIN_userid;
 $sql = "SELECT * FROM listing WHERE id = '$listing_id'";
-$result = mysqli_query($conn,$sql);
+$result = mysqli_query($conn, $sql);
 //setting listing variables
 if ($result){
     $fetch = mysqli_fetch_assoc($result);
     $realtor_id = $fetch['realtorid'];
     $listing_name = $fetch['listingname'];
+    echo $listing_name; 
     $listing_price = $fetch['price'];
     $listing_bedrooms = $fetch['bedrooms'];
     $listing_bathrooms = $fetch['bathrooms'];
@@ -23,7 +24,7 @@ if ($result){
     $listing_zip = $fetch['zip'];
     $listing_type = $fetch['listingtype'];
     $sql_img = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
-    $img_result = mysqli_query($conn,$sql_img); 
+    $img_result = mysqli_query($conn, $sql_img); 
     if (mysqli_num_rows($img_result)>0){
         $fetch_img = mysqli_fetch_assoc($img_result);
         $home_picture = $fetch_img['image_file']; 
