@@ -40,7 +40,7 @@ if (isset($_SESSION['user_token'])){
     $user_oauth = $_SESSION['user_token'];
     $profile_url = $_SESSION['profile_url'];
     $main_sql = "SELECT * FROM user WHERE email='$user_email'";
-    $user_result1 = mysqli_query($main_sql);
+    $user_result1 = mysqli_query($conn, $main_sql);
     if (mysqli_num_rows($user_result1)>0){
         $fetch_Users1 = mysqli_fetch_assoc($user_result1);
         //setting extra user variables, then the logic will set realtor variables if the user is a realtor
@@ -48,7 +48,7 @@ if (isset($_SESSION['user_token'])){
         $MAIN_usertype = $fetch_Users1['user_type']; 
         if ($MAIN_usertype == "REALTOR"){
             $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
-            $realtor_result1 = mysqli_query($SQL);
+            $realtor_result1 = mysqli_query($conn, $SQL);
             if(mysqli_num_rows($realtor_result1)>0){
                 //setting assoc variable
                 //to test if user is realtor, call (if(isset($main_realtor_id))){logic}.... this will test if the realtor id is assigned.
