@@ -104,11 +104,11 @@ if ($result){
                 </div>
                 <div class = "row justify-content-center mt-4">
                     <div class="col-4 form">
-                        <a href="add-pictures.php?name<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Pictures</h2></a>
+                        <a href="add-pictures.php?name<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Add Pictures</h2></a>
                     </div>
                     <div class = "col-2"></div>
                     <div class="col-4 form">
-                        <a href="delete-pictures.php?name<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Add Pictures</h2></a>
+                        <a href="delete-pictures.php?name<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Pictures</h2></a>
                     </div>
                 
             <?php }?>
