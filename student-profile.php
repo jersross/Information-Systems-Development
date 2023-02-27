@@ -41,8 +41,8 @@ require_once "config.php";
                 $u_picture = $assoc_user['picture'];
             }
         ?>
-        <div class="user_container">
-            <div class="user_text">
+        <div class="realtor_container">
+            <div class="realtor_text">
                 <div class="row">
                     <div class="column">
                         <img class="user_image" src= "<?php echo $u_picture ?> " alt="user image">
@@ -51,7 +51,7 @@ require_once "config.php";
                     </div>
                 </div>
                 <div class="button_container">
-                    <p><a type="button" class="user_button" href="edit-realtor.php"> Edit or Delete Profile </a></p>
+                    <p><a type="button" class="user_button" href="edit-profile.php"> Edit or Delete Profile </a></p>
                 </div>
             </div>
         </div>
