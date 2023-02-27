@@ -135,18 +135,18 @@ require_once "config.php";
                             <div class="row justify-content-center">
                                 <div class="col-5 mr-4 align-left">
                                     <!-- Changed name to image below -->
-                                    <div class="form-control d-flex"><a href="individual-listing.php?image=<?php echo $listing_id;?>"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></a></div>
+                                    <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></a></div>
                                 </div>
                                 <div class="col-6 ml-5">
                                     <div class = "row">
                                         <div class="form-control d-flex">
-                                            <h1 class="text-center">$<?php echo $listing_price;?></h1>
+                                            <h1 class="text-center">$<?php echo $listing_price;?> per month</h1>
                                         </div>
                                     </div>
                                     <div class = "row">
-                                        <div class="form-control d-flex">
-                                            <h4 class="text-center"><?php echo $listing_bedrooms;?> Bedroom Apartment</h4>
-                                        </div>
+                                            <div class="col-5 form-control"><h4 class="text-center">Bedrooms: <?php echo $listing_bedrooms;?></h4></div>
+                                            <div class="col-2"></div>
+                                            <div class="col-5 form-control"><h4 class="text-center">Bathrooms: <?php echo $listing_bathrooms;?></h4></div>
                                     </div>
                                     <div class = "row">
                                         <div class="form-control d-flex">

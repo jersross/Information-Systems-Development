@@ -28,6 +28,7 @@ if ($conn === false){
 //including google api client libary -> may need to change this
 require_once  'google-api-php-client/vendor/autoload.php';
 require_once 'google-api-php-client/src/Client.php';
+//setting variables for ENTIRE website
 session_start();
 if (isset($_SESSION['user_token'])){
     $user_full_name = $_SESSION['user_full_name'];
@@ -38,6 +39,32 @@ if (isset($_SESSION['user_token'])){
     $user_picture = $_SESSION['user_picture'];
     $user_oauth = $_SESSION['user_token'];
     $profile_url = $_SESSION['profile_url'];
+    $main_sql = "SELECT * FROM user WHERE email='$user_email'";
+    $user_result1 = mysqli_query($conn, $main_sql);
+    if (mysqli_num_rows($user_result1)>0){
+        $fetch_Users1 = mysqli_fetch_assoc($user_result1);
+        //setting extra user variables, then the logic will set realtor variables if the user is a realtor
+        $MAIN_userid = $fetch_Users1['id']; 
+        $MAIN_usertype = $fetch_Users1['user_type']; 
+        if ($MAIN_usertype == "REALTOR"){
+            $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
+            $realtor_result1 = mysqli_query($conn, $SQL);
+            if(mysqli_num_rows($realtor_result1)>0){
+                //setting assoc variable
+                //to test if user is realtor, call (if(isset($main_realtor_id))){logic}.... this will test if the realtor id is assigned.
+                //meaining, if the realtorid variable is not assigned, the user is not a realtor. 
+                $main_fetch_realtor = mysqli_fetch_assoc($realtor_result1);
+                //setting realtor variables
+                $main_realtor_id = $main_fetch_realtor['userid'];  
+                $main_realtor_address1 = $main_fetch_realtor['p_address'];
+                $main_realtor_address2 = $main_fetch_realtor['s_address'];
+                $main_realtor_city = $main_fetch_realtor['city'];
+                $main_realtor_state = $main_fetch_realtor['state'];
+                $main_realtor_phone = $main_fetch_realtor['phone'];
+                $main_realtor_company = $main_fetch_realtor['company'];
+            }
+        }
+    }
 }
 
 
