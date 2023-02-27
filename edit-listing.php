@@ -18,6 +18,7 @@ if ($result){
     $listing_bathrooms = $fetch['bathrooms'];
     $listing_squareft = $fetch['squareft'];
     $listing_description = $fetch['description'];
+    str($listing_description); 
     strip_tags($listing_description);
     $listing_address1 = $fetch['address1'];
     $listing_address2 = $fetch['address2'];
