@@ -2,6 +2,7 @@
 require_once "user_data.php";
 require_once "config.php";
 $listing_id = $_GET['name'];
+echo $main_realtor_id;
 $sql = "SELECT * FROM listing WHERE id = '$listing_id'";
 $result = mysqli_query($conn,$sql);
 //setting listing variables
@@ -26,7 +27,8 @@ if ($result){
         $fetch_img = mysqli_fetch_assoc($img_result);
         $home_picture = $fetch_img['image_file']; 
     }
-}  
+}
+echo $realtor_id;  
 ?>
 <!DOCTYPE html>
 <html lang="en">
