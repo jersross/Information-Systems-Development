@@ -70,7 +70,7 @@ require_once "config.php";
                             <img class="listing_image" src=<?php echo $home_picture;?> alt="listing image">
                             <div clas="column">
                                 <p class="listing_name"><?php echo $listing_name ?></p>
-                                <p class="listing_price"><?php echo $listing_price;?>/Month</p>
+                                <p class="listing_price">$<?php echo $listing_price;?>/Month</p>
                                 <p class="listing_address"><?php echo $listing_address1; ?>, <?php echo $listing_city;?>, <?php echo $listing_state;?>, <?php echo $listing_zip;?></p>
                                 <p class="listing_address"><?php echo $listing_type;?>, <?php echo $listing_bedrooms;?> bed, <?php echo $listing_bathrooms;?> bath, <?php echo $listing_squareft;?> sq. ft.</p>
                                 <p><a class="listing_address" href="individual-listing.php"> Click to View Listing </a></p>
