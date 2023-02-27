@@ -18,6 +18,8 @@ if ($result){
     $listing_bathrooms = $fetch['bathrooms'];
     $listing_squareft = $fetch['squareft'];
     $listing_description = $fetch['description'];
+    str_replace ('<pre>','',$listing_description);
+    str_replace('</pre>', '', $listing_description);
     $listing_address1 = $fetch['address1'];
     $listing_address2 = $fetch['address2'];
     $listing_state = $fetch['state'];
@@ -63,7 +65,7 @@ if ($result){
     </div>
     <div class ="row justify-content-center mt-4">
             <div class = "col-8 form">
-                <div class="heading"><h3 class="text-center">Add a Listing to Your Page!</h3></div>
+                <div class="heading"><h3 class="text-center">Edit your listing!</h3></div>
             </div>
         </div>
         <form action = "edit_listing_controller.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
