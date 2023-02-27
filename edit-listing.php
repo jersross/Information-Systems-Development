@@ -2,7 +2,7 @@
 require_once "user_data.php";
 require_once "config.php";
 $listing_id = $_GET['name'];
-echo $listing_id;
+//echo $listing_id;
 //echo $main_realtor_id;
 //echo $MAIN_userid;
 $sql = "SELECT * FROM listing WHERE id = '$listing_id'";
@@ -12,14 +12,14 @@ if ($result){
     $fetch = mysqli_fetch_assoc($result);
     $realtor_id = $fetch['realtorid'];
     $listing_name = $fetch['listingname'];
-    echo $listing_name; 
+    //echo $listing_name; 
     $listing_price = $fetch['price'];
     $listing_bedrooms = $fetch['bedrooms'];
     $listing_bathrooms = $fetch['bathrooms'];
     $listing_squareft = $fetch['squareft'];
     $listing_description = $fetch['description'];
-    str($listing_description); 
-    strip_tags($listing_description);
+    //str($listing_description); 
+    //strip_tags($listing_description);
     $listing_address1 = $fetch['address1'];
     $listing_address2 = $fetch['address2'];
     $listing_state = $fetch['state'];
@@ -156,7 +156,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Description</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" value="<?php echo $listing_description;?>" required>
+                    <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" value="<?php echo strip_tags($listing_description);?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
