@@ -2,6 +2,7 @@
 ini_set('display_errors', 1);
 require_once 'user_data.php';
 require_once "config.php";
+//require_once "edit-listing.php";
 if(isset($_POST['edit_listing'])){
     //first pull user from db
     //header("Location: home.php");
@@ -16,6 +17,7 @@ if(isset($_POST['edit_listing'])){
     //     //echo $user_email;
     //     //echo $userid['id'];
     // }
+    $listing_id = $_POST['listing_id'];
     $listing_name = $_POST['listing_name'];
     $listing_price = $_POST['listing_price'];
     //echo $listing_name; 
@@ -35,26 +37,26 @@ if(isset($_POST['edit_listing'])){
     $listing_address2 = $_POST['address2'];
     //echo $listing_type ;
     //add initial sql here
-    $result1 = mysqli_query($conn, $sql1);
+    $update_listing = "UPDATE listing SET listingname='$listing_name', price='$listing_price',bedrooms='$listing_bedrooms', bathrooms='$listing_baths', squareft = '$listing_sqft', description = '$listing_description', address1='$listing_address1', address2='$listing_address2', zip='$listing_zip', listingtype='$listing_type' WHERE id='$listing_id'"; 
+    $result1 = mysqli_query($conn, $update_listing);
     //add alter home_image sql below
     if ($result1){
-        //$select_listing = "SELECT * FROM listing WHERE id=(SELECT max(id) FROM listing) and realtorid = '$main_realtor_id'";
-        $result2 = mysqli_query($conn, $select_listing); 
-        if(mysqli_num_rows($result2)){
-            $fetch_listingid = mysqli_fetch_assoc($result2);
-            $listing_id = $fetch_listingid['id'];
-            echo $listing_id;
-            //echo $listing_id;
-            $uploadFolder = 'uploads/';
-            //allowed  picture types
-            $extension = array('jpeg','jpg','png','pdf');
-            //setting home image
-            $home_img = basename($_FILES['home_image']['name']); 
-            $home_tmp = $_FILES['home_image']['tmp_name'];
-            $home_FilePath = $uploadFolder.$home_img;
-            $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
-            if (in_array($home_type, $extension)){
-                $move_home = move_uploaded_file($home_tmp, $home_FilePath);
+        $uploadFolder = 'uploads/';
+        //allowed  picture types
+        $extension = array('jpeg','jpg','png','pdf');
+        //setting home image
+        $home_img = basename($_FILES['home_image']['name']); 
+        $home_tmp = $_FILES['home_image']['tmp_name'];
+        $home_FilePath = $uploadFolder.$home_img;
+        $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
+        if (in_array($home_type, $extension)){
+            $move_home = move_uploaded_file($home_tmp, $home_FilePath);
+            $update_home_picture = "UPDATE listing SET home_image='$home_img' WHERE listingid = $listing_id";
+            $query_pic = mysqli_query($update_home_picture);
+            if ($query_pic){
+                echo '<script> alert ("listing updated successfully!")</script>';
+                echo '<script>window.location.href="individual-listing.php?name='.$listing_id.';</script>';
+            }
                 //echo "home image uploaded";
                 // foreach($_FILES['image']['tmp_name'] as $key => $value){
                 //     $imageName = basename($_FILES['image']['name'][$key]);
@@ -78,6 +80,7 @@ if(isset($_POST['edit_listing'])){
     
                 //     }
                 // }
+
             } else{
                 echo "home image did not upload";
             }
