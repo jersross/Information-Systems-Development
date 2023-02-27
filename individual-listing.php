@@ -28,7 +28,7 @@ if ($result){
         $home_picture = $fetch_img['image_file']; 
     }
 }
-echo $realtor_id;  
+//echo $realtor_id;  
 ?>
 <!DOCTYPE html>
 <html lang="en">
