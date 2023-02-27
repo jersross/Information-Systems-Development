@@ -2,8 +2,8 @@
 require_once "user_data.php";
 require_once "config.php";
 $listing_id = $_GET['name'];
-echo $main_realtor_id;
-echo $MAIN_userid;
+//echo $main_realtor_id;
+//echo $MAIN_userid;
 $sql = "SELECT * FROM listing WHERE id = '$listing_id'";
 $result = mysqli_query($conn,$sql);
 //setting listing variables
