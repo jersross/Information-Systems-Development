@@ -30,6 +30,8 @@ if ($result){
     }
 }
 //echo $realtor_id;  
+//note to self: may have to make add more picture, delete pictures, change home_image pages.A "view image" page tied to the realtor id that would allow the realtor to delete specific images may work.  
+//for note, ignore the picture aspect since they are not working anyways
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -62,14 +64,14 @@ if ($result){
                 <div class="heading"><h3 class="text-center">Add a Listing to Your Page!</h3></div>
             </div>
         </div>
-        <form action = "add_listing_controller.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
+        <form action = "edit_listing_controller.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
             <div class="container form justify-content-center mt-4">
             <div class = "row justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Listing Name</h4>
                 </div>
                 <div class="col-9">
-                    <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" required>
+                    <input class="form-control" type = "text" name = "listing_name" placeholder = "Enter the name of your listing here" value="<?php echo $listing_name;?>" required>
                 </div>
             </div>
             <div class = "row justify-content-center">
@@ -77,7 +79,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Price Per Month</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control" type = "number" name = "listing_price" placeholder = "Enter the price per month here, $ not needed" required>
+                    <input class="form-control" type = "number" name = "listing_price" placeholder = "Enter the price per month here, $ not needed" value="<?php echo $listing_price;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
@@ -85,7 +87,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Number of Bedrooms</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="Enter the number of bedrooms here" required>
+                    <input class="form-control" type = "number" name = "listing_beds" min="0" max = "10" placeholder="Enter the number of bedrooms here" value="<?php echo $listing_bedrooms;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
@@ -93,7 +95,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Number of Bathrooms</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="Enter the number of bathrooms here" required>
+                    <input class="form-control" type = "number" name = "listing_baths" min="0" max = "10" placeholder="Enter the number of bathrooms here" value="<?php echo $listing_bathrooms;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
@@ -101,7 +103,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Total Square-feet</h4>
                 </div>
                 <div class="col-9 form-group">
-                <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10000" placeholder="Enter the total square feet here" required>
+                <input class="form-control" type = "number" name = "listing_sqft" min="0" max = "10000" placeholder="Enter the total square feet here" value="<?php echo $listing_squareft;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
@@ -109,7 +111,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Primary Street Address</h4>
                 </div>
                 <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "address1" placeholder="Enter primary street address here. Ex) 12345 College Ave" required>
+                <input class="form-control" type = "text" name = "address1" placeholder="Enter primary street address here. Ex) 12345 College Ave" value="<?php echo $listing_address1;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
@@ -117,7 +119,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Secondary Street Address</h4>
                 </div>
                 <div class="col-9 form-group">
-                <input class="form-control" type = "text" name = "address2" placeholder="Enter secondary street address here. Ex) apt 1" required>
+                <input class="form-control" type = "text" name = "address2" placeholder="Enter secondary street address here. Ex) apt 1" value="<?php echo $listing_address2;?>">
                 </div>
             </div>
             <div class="row justify-content-center">
@@ -141,7 +143,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Zip</h4>
                 </div>
                 <div class="col-9 form-group">
-                <input class="form-control" type = "number" name = "zip" min = "0" max = "100000" placeholder="Enter Zipcode here. Ex) 12345" required>
+                <input class="form-control" type = "number" name = "zip" min = "0" max = "100000" placeholder="Enter Zipcode here. Ex) 12345" value="<?php echo $listing_zip;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
@@ -149,7 +151,7 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Description</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" required>
+                    <input class="form-control" type = "textarea" name = "listing_description" maxlength="1000" rows="2" placeholder = "Please describe the listing here" value="<?php echo $listing_description;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
@@ -159,23 +161,53 @@ if ($result){
                 <div class="col-9 form-group radio_buttons">
                     <div class="row">
                         <div class="col-2 radio">
-                            <input type = "radio" name = "listing_type" id="apartment" value="apartment" required>
+                            <input type = "radio" name = "listing_type" id="apartment" value="apartment"  required
+                            <?php
+                                if($listing_type == "apartment"){
+                                    echo "checked";
+                                }
+                            ?>
+                            >
                             <label for="apartment">Apartment</label>
                         </div>
                         <div class="col-2 radio">
-                            <input  type = "radio" name = "listing_type" id="house" value="house" required>
+                            <input  type = "radio" name = "listing_type" id="house" value="house" required
+                            <?php
+                                if($listing_type == "house"){
+                                    echo "checked";
+                                }
+                            ?>
+                            >
                             <label for="house">House</label>
                         </div>
                         <div class="col-2 radio">
-                            <input  type = "radio" name = "listing_type" id="townhouse" value="townhouse" required>
+                            <input  type = "radio" name = "listing_type" id="townhouse" value="townhouse" required
+                            <?php
+                                if($listing_type == "townhouse"){
+                                    echo "checked";
+                                }
+                            ?>
+                            >
                             <label for="townhouse">Townhouse</label>
                         </div>
                         <div class="col-2 radio">
-                            <input  type = "radio" name = "listing_type" id="studio" value="studio" required>
+                            <input  type = "radio" name = "listing_type" id="studio" value="studio" required
+                            <?php
+                                if($listing_type == "studio"){
+                                    echo "checked";
+                                }
+                            ?>
+                            >
                             <label for="studio">Studio</label>
                         </div>
                         <div class="col-2 radio">
-                            <input  type = "radio" name = "listing_type" id="condo" value="condo" required>
+                            <input  type = "radio" name = "listing_type" id="condo" value="condo" required
+                            <?php
+                                if($listing_type == "condo"){
+                                    echo "checked";
+                                }
+                            ?>
+                            >
                             <label for="condo">Condo</label>
                         </div>
                     </div>
@@ -186,20 +218,12 @@ if ($result){
                     <h4 class="listing_desc form-control text-center">Add Home Image</h4>
                 </div>
                 <div class="col-9 form-group">
-                    <input class="form-control button" type = "file" name="home_image" required>
-                </div>
-            </div>
-            <div class = "row  justify-content-center">
-                <div class="col-3 label">
-                    <h4 class="listing_desc form-control text-center">Add Images</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control button" type = "file" multiple name="image[]" required>
+                    <input class="form-control button" type = "file" name="home_image" value="<?php echo $home_picture;?>" required>
                 </div>
             </div>
             <div class = "row  justify-content-center">
                 <div class="col-9 form-group">
-                    <input class="form-control button" type = "submit" name="submit_listing" Value="Add the listing!">
+                    <input class="form-control button" type = "submit" name="edit_listing" Value="Edit this listing!">
                 </div>
             </div>
         </form>
