@@ -3,6 +3,8 @@ require_once "user_data.php";
 require_once "config.php";
 if (isset($_POST['delete_listing'])){
     $listing_id = $_POST['listing_id'];
+    $delete_sql = "DELETE FROM listing_image WHERE listingid='$listing_id'";
+    $img_query = mysqli_query($conn, $sql); 
     $sql = "DELETE FROM listing WHERE id='$listing_id'";
     $delete_result = mysqli_query($conn, $sql);
     if ($delete_result){
