@@ -72,7 +72,7 @@ require_once "config.php";
 
             </div>
         </div>
-            <div class="container form justify-content-center">
+            <!-- <div class="container form justify-content-center">
                 <div class="d-flex flex-row">
                     <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">Apartment Name</h1></div></div>
                     <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
@@ -101,7 +101,7 @@ require_once "config.php";
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <?php
                 $sql_listings = "SELECT * FROM listing"; 
                 $listing_query = mysqli_query($conn, $sql_listings);
