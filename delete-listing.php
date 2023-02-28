@@ -43,7 +43,7 @@ if ($result){
         </div>
     </div>
     <div class="container-fluid">
-        <form action = "delete_listing_contoller.php" method="POST" autocomplete = "">
+        <form action = "delete_listing_controller.php" method="POST" autocomplete = "">
             <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
             <div class="form justify-content-center mt-4">
                 <div class = "row justify-content-center">
