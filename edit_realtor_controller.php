@@ -22,7 +22,7 @@ if(isset($_POST['delete_realtor'])){
     $sql = "DELETE FROM listing-images WHERE realtorid='$userid'";
     $delete_profile = mysqli_query($conn, $sql);
     $sql2 = "DELETE FROM listing WHERE realtorid='$userid'";
-    $delete_profile2 = mysqli_query($conn, $sq2);
+    $delete_profile2 = mysqli_query($conn, $sql2);
     $sql3 = "DELETE FROM realtor WHERE userid='$userid'";
     $delete_profile3 = mysqli_query($conn, $sql3);
     $sql4 = "DELETE FROM user WHERE id='$userid'";
