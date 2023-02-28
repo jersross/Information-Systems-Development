@@ -74,7 +74,6 @@ require_once "config.php";
                                 <p class="listing_address"><?php echo $listing_address1; ?>, <?php echo $listing_city;?>, <?php echo $listing_state;?>, <?php echo $listing_zip;?></p>
                                 <p class="listing_address"><?php echo $listing_type;?>, <?php echo $listing_bedrooms;?> bed, <?php echo $listing_bathrooms;?> bath, <?php echo $listing_squareft;?> sq. ft.</p>
                                 <p><a class="listing_address" href="individual-listing.php?name=<?php echo $listing_id;?>"> Click to View Listing </a></p>
-                                <p><a class="listing_address" href="edit-listing.php"> Click to Edit Listing </a></p>
                             </div>
                         </div>
                     </div>
