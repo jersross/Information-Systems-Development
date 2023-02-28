@@ -60,7 +60,7 @@ if (isset($_SESSION['user_token'])){
         </div>
         <div class = "row justify-content-center mt-4">
             <div class = "col-8 form">
-                <div class= "heading"><h3 class="text-center">Finish Creating Your Profile!</h3></div>
+                <div class= "heading"><h3 class="text-center">Contact a Realtor!</h3></div>
             </div>
         </div>
         <!-- <form action = "" method = "POST" autocomplete="">
