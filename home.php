@@ -18,12 +18,12 @@ require_once "config.php";
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn active" href="home.php"> Home </a>
         <a class = "btn btn" href= "verification.php"> Realtor Verification </a>
-        <a class = "btn btn" href= "contact-form.php">Contact Form</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
             <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
+            <a class = "btn btn" href= "contact-form.php">Contact Form</a>
             <a class = "btn btn" href= "favorites.php">Favorites</a>
             <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
