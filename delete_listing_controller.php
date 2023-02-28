@@ -1,0 +1,13 @@
+<?php
+require_once "user_data.php";
+require_once "config.php";
+if (isset($_POST['delete_listing'])){
+    $listing_id = $_POST['listing_id'];
+    $sql = "DELETE FROM listing WHERE id='$listing_id'";
+    $delete_result = mysqli_query($conn, $sql);
+    if ($delete_result){
+        echo "This listing has been deleted";
+        //header("Location: realtor-profile.php?name=$realtor_id"); 
+    }
+}
+?>

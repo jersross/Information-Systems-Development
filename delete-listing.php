@@ -43,11 +43,12 @@ if ($result){
         </div>
     </div>
     <div class="container-fluid">
-        <form action = "" method="POST" autocomplete = "">
-            <div class="container form justify-content-center mt-4">
+        <form action = "delete_listing_contoller.php" method="POST" autocomplete = "">
+            <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
+            <div class="form justify-content-center mt-4">
                 <div class = "row justify-content-center">
                     <div class = "col-9">
-                        <input class="form control-button" type = "submit" name="delete_listing" value="Delete this listing">
+                        <input class="form-control button" type = "submit" name="delete_listing" value="Delete this listing">
                     </div>
                 </div>
             </div>
@@ -59,12 +60,3 @@ if ($result){
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 </body>
 </html>
-<?php
-if (isset($_POST['delete_listing']))
-    $sql = "DELETE FROM listing WHERE id='$listing_id'";
-    $delete_result = mysqli_query($conn, $sql);
-    if ($delete_result){
-        echo "This listing has been deleted";
-        //header("Location: realtor-profile.php?name=$realtor_id"); 
-    }
-?>
