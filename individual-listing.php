@@ -101,6 +101,7 @@ if ($result){
                     <div class="col-4 form">
                         <a href="edit-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Edit Listing</h2></a>
                     </div>
+                    <div class = "col-2"></div>
                     <div class = "col-4 form">
                         <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Listing</h2></a>
                     </div>
@@ -110,7 +111,6 @@ if ($result){
                         <a href="add-pictures.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Add Pictures</h2></a>
                     </div>
                     <div class="col-2"></div>
-                    <div class = "col-2"></div>
                     <div class="col-4 form">
                         <a href="delete-pictures.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Pictures</h2></a>
                     </div>
