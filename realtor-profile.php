@@ -100,7 +100,7 @@ require_once "config.php";
         ?>
         <div class="realtor_container">
             <div class="realtor_text">
-                <div class="row">
+                <div class="row justify-content-right">
                     <div class="column">
                         <img class="realtor_image" src="<?php echo $userimage?>" alt="realtor image">
                         <p class="realtor_name"> <?php echo $r_company; ?> </p>
