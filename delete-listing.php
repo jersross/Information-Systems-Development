@@ -40,12 +40,14 @@ if ($result){
     <div class = "row justify-content-center mt-4">
         <div class="col-8 form">
             <div class="heading"><h3 class="text-center">Are you sure you want to delete <?php echo $listing_name ?>?</h3></div>
+        </div>
+    </div>
     <div class="container-fluid">
         <form action = "" method="POST" autocomplete = "">
             <div class="container form justify-content-center mt-4">
                 <div class = "row justify-content-center">
                     <div class = "col-9">
-                        <input class="form-control-button" type = "submit" name="delete_listing" value="Delete this listing">
+                        <input class="form control-button" type = "submit" name="delete_listing" value="Delete this listing">
                     </div>
                 </div>
             </div>
