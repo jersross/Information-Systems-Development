@@ -25,7 +25,7 @@ if(isset($_POST['delete_realtor'])){
     $delete_profile2 = mysqli_query($conn, $sql2);
     if ($delete_profile2){
         echo "This profile has been deleted";
-        header("Location: map.php"); 
+        header("Location: home.php"); 
     }
 }
 ?>
