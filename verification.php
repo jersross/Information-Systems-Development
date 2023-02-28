@@ -66,7 +66,7 @@ if (isset($_SESSION['user_token'])){
             <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
                     <div class="col-3 label">
-                        <h4 class="listing_desc form-control text-center">Primary Street Address Address: </h4>
+                        <h4 class="listing_desc form-control text-center">Realtor Email: </h4>
                     </div>
                     <div class="col-9">
                         <input class="form-control" type = "text" name = "realtor_primary" placeholder = "Enter your email here" required>
@@ -74,7 +74,7 @@ if (isset($_SESSION['user_token'])){
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-3 label">
-                        <h4 class="listing_desc form-control text-center">Secondary Street Address Address: </h4>
+                        <h4 class="listing_desc form-control text-center">Authorization Code: </h4>
                     </div>
                     <div class="col-9">
                         <input class="form-control" type = "text" name = "realtor_secondary" placeholder = "Enter your code here" required>
