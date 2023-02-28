@@ -189,7 +189,7 @@
     padding-right:auto;
     padding-top:auto;
     padding-bottom:auto;
-    position:fixed;
+    position:sticky;
     top:0;
 }
 
