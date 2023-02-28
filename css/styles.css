@@ -147,10 +147,10 @@
 
 .container2 .listing_container {
     float: left;
-    padding-left: 100px;
-    padding-top: 100px;
-    padding-right: 100px;
-    padding-bottom: 100px;
+    padding-left: auto;
+    padding-top: auto;
+    padding-right: auto;
+    padding-bottom: auto;
 }
 
 
@@ -187,7 +187,7 @@
     float: right;
     padding-left:auto;
     padding-right:auto;
-    padding-top:20px;
+    padding-top:auto;
     padding-bottom:auto;
     position:sticky;
     top:0;
