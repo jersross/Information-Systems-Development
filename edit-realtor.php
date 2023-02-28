@@ -93,7 +93,7 @@ $sql="SELECT * FROM user WHERE email = '$user_email'";
                         <h4 class="listing_desc form-control text-center">Zip: </h4>
                     </div>
                     <div class="col-9">
-                        <input class="form-control" type = "number" name = "realtor_zip" placeholder = "Enter the name of your zip here" value="value=<?php echo $r_zip; ?>" required>
+                        <input class="form-control" type = "number" name = "realtor_zip" placeholder = "Enter the name of your zip here" value="<?php echo $r_zip; ?>" required>
                     </div>
                 </div>
                 <div class="row justify-content-center">
