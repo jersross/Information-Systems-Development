@@ -38,7 +38,7 @@ require_once "config.php";
             <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
             
             <form method="post" action="preferences.php">
-                <label for="bedrooms" color: "white" ># Bedrooms:</label>
+                <label for="bedrooms" color= "white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
 
                 <label for="bathroom"># Bathrooms:</label>
