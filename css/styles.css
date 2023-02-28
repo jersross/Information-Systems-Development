@@ -194,6 +194,7 @@
 }
 
 .container2 .realtor_image{
+    float: right;
     border: black solid 2px;
     width:300px;
     height:300px;
@@ -206,6 +207,7 @@
 }
 
 .container2 .realtor_text{
+    float:right;
     text-align: center;
 }
 
