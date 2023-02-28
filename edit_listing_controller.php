@@ -55,7 +55,7 @@ if(isset($_POST['edit_listing'])){
             $query_pic = mysqli_query($conn, $update_home_picture);
             if ($query_pic){
                 echo '<script> alert ("listing updated successfully!")</script>';
-                echo '<script>window.location.href="individual-listing.php?name='.$listing_id.';</script>';
+                echo '<script>window.location.href="individual-listing.php?name='.$listing_id.'";</script>';
             }
                 //echo "home image uploaded";
                 // foreach($_FILES['image']['tmp_name'] as $key => $value){
