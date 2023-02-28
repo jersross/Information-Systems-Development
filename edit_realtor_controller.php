@@ -19,15 +19,17 @@ if(isset($_POST['edit_realtor'])){
 
 if(isset($_POST['delete_realtor'])){
     $userid = $_POST['realtor_id'];
-    $sql = "DELETE FROM listings WHERE realtorid='$userid'";
+    $sql = "DELETE FROM listing-images WHERE realtorid='$userid'";
     $delete_profile = mysqli_query($conn, $sql);
-    $sql2 = "DELETE FROM realtor WHERE userid='$userid'";
+    $sql2 = "DELETE FROM listing WHERE realtorid='$userid'";
     $delete_profile2 = mysqli_query($conn, $sql2);
-    $sql3 = "DELETE FROM user WHERE id='$userid'";
+    $sql3 = "DELETE FROM realtor WHERE userid='$userid'";
     $delete_profile3 = mysqli_query($conn, $sql3);
-    if ($delete_profile3){
+    $sql4 = "DELETE FROM user WHERE id='$userid'";
+    $delete_profile4 = mysqli_query($conn, $sql4);
+    if ($delete_profile4){
         echo "This profile has been deleted";
-        header("Location: logout.php"); 
+        header("Location: logout-user.php"); 
     }
 }
 ?>
