@@ -35,6 +35,43 @@ require_once "config.php";
         <div class="row justify-content-left">
             <p class="realtor_title2"> My Listings </p>
         </div>
+        <?php
+            $sql="SELECT * FROM user WHERE email = '$user_email'";
+            $result=mysqli_query($conn,$sql);
+            if ($result){
+                $assoc_user = mysqli_fetch_assoc($result);
+                $userid = $assoc_user['id'];
+                $userimage = $assoc_user['picture'];
+                $sql2 = "SELECT * FROM realtor WHERE userid = '$userid'";
+                $result2 = mysqli_query($conn, $sql2); 
+                $assoc_realtor = mysqli_fetch_assoc($result2);
+                $r_company = $assoc_realtor['company'];
+                $r_address = $assoc_realtor['p_address'];
+                $r_city = $assoc_realtor['city'];
+                $r_state = $assoc_realtor['state'];
+                $r_zip = $assoc_realtor['zip'];
+                $r_phone = $assoc_realtor['phone'];
+            }
+        ?>
+        <div class="realtor_container">
+            <div class="realtor_text">
+                <div class="row">
+                    <div class="column">
+                        <img class="realtor_image" src="<?php echo $userimage?>" alt="realtor image">
+                        <p class="realtor_name"> <?php echo $r_company; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_address; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_city; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_state; ?> </p>
+                        <p class="realtor_info"> <?php echo $r_zip; ?> </p>
+                        <p class="realtor_info"> <?php echo $user_email; ?></p>
+                    </div>
+                </div>
+                <div class="button_container">
+                    <p><a type="button" class="realtor_button" href="add_listings.php"> Add A Listing </a></p>
+                    <p><a type="button" class="realtor_button" href="edit-realtor.php"> Edit or Delete Profile </a></p>
+                </div>
+            </div>
+        </div>
         <? 
         $sql_user = "SELECT * FROM user WHERE email='$user_email'";
         $user_query = mysqli_query($conn, $sql_user);
@@ -80,43 +117,6 @@ require_once "config.php";
                 </div>
             <?php }?>
         <?php }?>
-        <?php
-            $sql="SELECT * FROM user WHERE email = '$user_email'";
-            $result=mysqli_query($conn,$sql);
-            if ($result){
-                $assoc_user = mysqli_fetch_assoc($result);
-                $userid = $assoc_user['id'];
-                $userimage = $assoc_user['picture'];
-                $sql2 = "SELECT * FROM realtor WHERE userid = '$userid'";
-                $result2 = mysqli_query($conn, $sql2); 
-                $assoc_realtor = mysqli_fetch_assoc($result2);
-                $r_company = $assoc_realtor['company'];
-                $r_address = $assoc_realtor['p_address'];
-                $r_city = $assoc_realtor['city'];
-                $r_state = $assoc_realtor['state'];
-                $r_zip = $assoc_realtor['zip'];
-                $r_phone = $assoc_realtor['phone'];
-            }
-        ?>
-        <div class="realtor_container">
-            <div class="realtor_text">
-                <div class="row">
-                    <div class="column">
-                        <img class="realtor_image" src="<?php echo $userimage?>" alt="realtor image">
-                        <p class="realtor_name"> <?php echo $r_company; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_address; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_city; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_state; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_zip; ?> </p>
-                        <p class="realtor_info"> <?php echo $user_email; ?></p>
-                    </div>
-                </div>
-                <div class="button_container">
-                    <p><a type="button" class="realtor_button" href="add_listings.php"> Add A Listing </a></p>
-                    <p><a type="button" class="realtor_button" href="edit-realtor.php"> Edit or Delete Profile </a></p>
-                </div>
-            </div>
-        </div>
     </div>
      
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
