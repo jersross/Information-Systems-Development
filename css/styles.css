@@ -181,15 +181,15 @@
 .container2 .listing_row{
     padding-bottom: 10px;
     padding-right: 45px;
+    margin:auto;
 }
 
 .container2 .realtor_container{
     float: right;
     padding-left:auto;
     padding-right:auto;
-    padding-top:auto;
     padding-bottom:auto;
-    position:sticky;
+    position:top;
     top:0;
 }
 
