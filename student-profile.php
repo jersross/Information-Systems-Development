@@ -41,6 +41,13 @@ require_once "config.php";
                 $u_picture = $assoc_user['picture'];
             }
         ?>
+    <div class="container container2">
+    <div class="row justify-content-left">
+        <p class="realtor_title"> Realtor Dashboard</p>
+    </div>
+    <div class="row justify-content-left">
+        <p class="realtor_title2"> My Listings </p>
+    </div>
         <div class="realtor_container">
             <div class="realtor_text">
                 <div class="row">
