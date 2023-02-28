@@ -13,6 +13,8 @@ if(isset($_POST['edit_realtor'])){
     $r_phone = $_POST['realtor_phone'];
     $update_realtor ="UPDATE realtor SET p_address='$r_address', s_address='$r_address2', city='$r_city', state='$r_state', zip='$r_zip', phone='$r_phone', company='$r_company'";
     $result=mysqli_query($conn, $update_realtor);
+    echo "Your profile has been edited";
+    header("Location:realtor-profile.php");
 }
 
 if(isset($_POST['delete_realtor'])){
