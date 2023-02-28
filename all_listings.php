@@ -38,7 +38,7 @@ require_once "config.php";
             <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
             
             <form method="post" action="preferences.php">
-                <label for="bedrooms"># Bedrooms:</label>
+                <label for="bedrooms" color: "white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
 
                 <label for="bathroom"># Bathrooms:</label>
@@ -46,14 +46,12 @@ require_once "config.php";
 
                 <label for="age">Location:</label>
                 <select id="location" name="location" required>
-                    <option value="">Select one</option>
                     <option value="on-campus">On-Campus</option>
                     <option value="off-campus">Off-Campus</option>
                 </select>
 
                 <label for="type">Listing Type:</label>
                 <select id="type" name="type" required>
-                    <option value="">Select one</option>
                     <option value="apartment">Apartment</option>
                     <option value="townhouse">Townhouse</option>
                     <option value="house">House</option>
