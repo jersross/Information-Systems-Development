@@ -189,6 +189,8 @@
     padding-right:auto;
     padding-top:auto;
     padding-bottom:auto;
+    position:fixed;
+    top:0;
 }
 
 .container2 .realtor_image{
