@@ -41,23 +41,23 @@ require_once "config.php";
                 <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
 
-                <label for="bathroom"># Bathrooms:</label>
+                <label for="bathroom" style = "color: white"># Bathrooms:</label>
                 <input type="int" id="bathroom" name="bathroom" required>
 
-                <label for="age">Location:</label>
+                <label for="age" style = "color: white">Location:</label>
                 <select id="location" name="location" required>
                     <option value="on-campus">On-Campus</option>
                     <option value="off-campus">Off-Campus</option>
                 </select>
 
-                <label for="type">Listing Type:</label>
+                <label for="type" style = "color: white" >Listing Type:</label>
                 <select id="type" name="type" required>
                     <option value="apartment">Apartment</option>
                     <option value="townhouse">Townhouse</option>
                     <option value="house">House</option>
                 </select>
 
-                <label for="max_rent">Max Rent:</label>
+                <label for="max_rent" style = "color: white" >Max Rent:</label>
                 <input type="int" id="max_rent" name="max_rent">
 
                 <input type="submit" value="Submit">
