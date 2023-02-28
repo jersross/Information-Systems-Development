@@ -37,7 +37,7 @@ if(isset($_POST['edit_listing'])){
     $listing_address2 = $_POST['address2'];
     //echo $listing_type ;
     //add initial sql here
-    $update_listing = "UPDATE listing SET listingname='$listing_name', price='$listing_price',bedrooms='$listing_bedrooms', bathrooms='$listing_baths', squareft = '$listing_sqft', description = '$listing_description', address1='$listing_address1', address2='$listing_address2', zip='$listing_zip', listingtype='$listing_type' WHERE id='$listing_id'"; 
+    $update_listing = "UPDATE listing SET listingname='$listing_name', price='$listing_price',bedrooms='$listing_beds', bathrooms='$listing_baths', squareft = '$listing_sqft', description = '$listing_description', address1='$listing_address1', address2='$listing_address2', zip='$listing_zip', listingtype='$listing_type' WHERE id='$listing_id'"; 
     $result1 = mysqli_query($conn, $update_listing);
     //add alter home_image sql below
     if ($result1){
@@ -52,7 +52,7 @@ if(isset($_POST['edit_listing'])){
         if (in_array($home_type, $extension)){
             $move_home = move_uploaded_file($home_tmp, $home_FilePath);
             $update_home_picture = "UPDATE listing SET home_image='$home_img' WHERE listingid = $listing_id";
-            $query_pic = mysqli_query($update_home_picture);
+            $query_pic = mysqli_query($conn, $update_home_picture);
             if ($query_pic){
                 echo '<script> alert ("listing updated successfully!")</script>';
                 echo '<script>window.location.href="individual-listing.php?name='.$listing_id.';</script>';
