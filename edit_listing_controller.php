@@ -51,7 +51,7 @@ if(isset($_POST['edit_listing'])){
         $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
         if (in_array($home_type, $extension)){
             $move_home = move_uploaded_file($home_tmp, $home_FilePath);
-            $update_home_picture = "UPDATE listing SET home_image='$home_img' WHERE listingid = $listing_id";
+            $update_home_picture = "UPDATE listing SET home_image='$home_img' WHERE listingid = '$listing_id'";
             $query_pic = mysqli_query($conn, $update_home_picture);
             if ($query_pic){
                 echo '<script> alert ("listing updated successfully!")</script>';
