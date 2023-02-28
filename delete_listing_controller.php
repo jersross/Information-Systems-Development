@@ -7,7 +7,7 @@ if (isset($_POST['delete_listing'])){
     $delete_result = mysqli_query($conn, $sql);
     if ($delete_result){
         echo "This listing has been deleted";
-        //header("Location: realtor-profile.php?name=$realtor_id"); 
+        header("Location: realtor-profile.php?name=$realtor_id"); 
     }
 }
 ?>
