@@ -101,6 +101,9 @@ if ($result){
                     <div class="col-4 form">
                         <a href="edit-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Edit Listing</h2></a>
                     </div>
+                    <div class = "col-4 form">
+                        <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Edit Listing</h2></a>
+                    </div>
                 </div>
                 <div class = "row justify-content-center mt-4">
                     <div class="col-4 form">
