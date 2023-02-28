@@ -1,0 +1,29 @@
+<?php
+ini_set('display_errors', 1);
+require_once 'user_data.php';
+require_once "config.php";
+
+if(isset($_POST['edit_realtor'])){
+    $r_company = $_POST['realtor_company'];
+    $r_address = $_POST['realtor_primary'];
+    $r_address2 = $_POST['realtor_secondary'];
+    $r_city = $_POST['realtor_city'];
+    $r_state = $_POST['realtor_state'];
+    $r_zip = $_POST['realtor_zip'];
+    $r_phone = $_POST['realtor_phone'];
+    $update_realtor ="UPDATE realtor SET p_address='$r_address', s_address='$r_address2', city='$r_city', state='$r_state', zip='$r_zip', phone='$r_phone', company='$r_company'";
+    $result=mysqli_squery($conn, $update_realtor);
+}
+
+if(isset($_POST['delete_realtor'])){
+    $userid = $_POST['realtor_id'];
+    $sql = "DELETE FROM realtor WHERE userid='$userid'";
+    $delete_profile = mysqli_query($conn, $sql);
+    $sql2 = "DELETE FROM user WHERE id='$userid'";
+    $delete_profile2 = mysqli_query($conn, $sql2);
+    if ($delete_profile2){
+        echo "This profile has been deleted";
+        header("Location: map.php"); 
+    }
+}
+?>
