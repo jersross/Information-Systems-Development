@@ -43,10 +43,7 @@ require_once "config.php";
         ?>
     <div class="container container2">
     <div class="row justify-content-left">
-        <p class="realtor_title"> Realtor Dashboard</p>
-    </div>
-    <div class="row justify-content-left">
-        <p class="realtor_title2"> My Listings </p>
+        <p class="realtor_title"> User Dashboard</p>
     </div>
         <div class="realtor_container">
             <div class="realtor_text">
