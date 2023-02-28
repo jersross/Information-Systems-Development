@@ -75,9 +75,9 @@ require_once "config.php";
                                 <p class="listing_address"><?php echo $listing_type;?>, <?php echo $listing_bedrooms;?> bed, <?php echo $listing_bathrooms;?> bath, <?php echo $listing_squareft;?> sq. ft.</p>
                                 <p><a class="listing_address" href="individual-listing.php?name=<?php echo $listing_id;?>"> Click to View Listing </a></p>
                             </div>
-                        </div>
+                        <!-- </div>
                     </div>
-                </div>
+                </div> -->
             <?php }?>
         <?php }?>
         <?php
@@ -98,17 +98,19 @@ require_once "config.php";
                 $r_phone = $assoc_realtor['phone'];
             }
         ?>
-        <div class="realtor_container">
+        <!-- <div class="realtor_container">
             <div class="realtor_text">
-                <div class="row">
-                    <div class="column">
-                        <img class="realtor_image" src="<?php echo $userimage?>" alt="realtor image">
-                        <p class="realtor_name"> <?php echo $r_company; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_address; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_city; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_state; ?> </p>
-                        <p class="realtor_info"> <?php echo $r_zip; ?> </p>
-                        <p class="realtor_info"> <?php echo $user_email; ?></p>
+                <div class="row"> -->
+                            <div class="column">
+                                <img class="realtor_image" src="<?php echo $userimage?>" alt="realtor image">
+                                <p class="realtor_name"> <?php echo $r_company; ?> </p>
+                                <p class="realtor_info"> <?php echo $r_address; ?> </p>
+                                <p class="realtor_info"> <?php echo $r_city; ?> </p>
+                                <p class="realtor_info"> <?php echo $r_state; ?> </p>
+                                <p class="realtor_info"> <?php echo $r_zip; ?> </p>
+                                <p class="realtor_info"> <?php echo $user_email; ?></p>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="button_container">
