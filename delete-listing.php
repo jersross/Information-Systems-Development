@@ -45,9 +45,8 @@ if ($result){
     <div class="container-fluid">
         <form action = "delete_listing_controller.php" method="POST" autocomplete = "">
             <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
-            <div class="form justify-content-center mt-4">
-                <div class = "row justify-content-center">
-                    <div class = "col-9">
+                <div class = "row justify-content-center mt-4">
+                    <div class = "col-9 form">
                         <input class="form-control button" type = "submit" name="delete_listing" value="Delete this listing">
                     </div>
                 </div>
