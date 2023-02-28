@@ -4,6 +4,7 @@ require_once 'user_data.php';
 require_once "config.php";
 
 if(isset($_POST['edit_realtor'])){
+    $userid = $_POST['realtor_id'];
     $r_company = $_POST['realtor_company'];
     $r_address = $_POST['realtor_primary'];
     $r_address2 = $_POST['realtor_secondary'];
@@ -11,7 +12,7 @@ if(isset($_POST['edit_realtor'])){
     $r_state = $_POST['realtor_state'];
     $r_zip = $_POST['realtor_zip'];
     $r_phone = $_POST['realtor_phone'];
-    $update_realtor ="UPDATE realtor SET p_address='$r_address', s_address='$r_address2', city='$r_city', state='$r_state', zip='$r_zip', phone='$r_phone', company='$r_company'";
+    $update_realtor ="UPDATE realtor SET p_address='$r_address', s_address='$r_address2', city='$r_city', state='$r_state', zip='$r_zip', phone='$r_phone', company='$r_company' WHERE userid='$userid'";
     $result=mysqli_query($conn, $update_realtor);
     echo "Your profile has been edited";
     header("Location:realtor-profile.php");
