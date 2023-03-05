@@ -26,7 +26,7 @@ if ($result){
     $img_result = mysqli_query($conn,$sql_img); 
     if (mysqli_num_rows($img_result)>0){
         $fetch_img = mysqli_fetch_assoc($img_result);
-        $home_picture = $fetch_img['image_file']; 
+        $home_picture = $fetch_img['home_image']; 
     }
 }
 //echo $realtor_id;  
