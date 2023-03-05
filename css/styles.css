@@ -328,7 +328,7 @@ pre {
     white-space: -o-pre-wrap;
     word-wrap: break-word;
 }
-.img.img-fluid {
+.conteiner-fluid .row.justify-content-center .col-6.form .img.img-fluid {
     width: 100%;
     height: 100%;
 }
