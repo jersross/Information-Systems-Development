@@ -67,6 +67,9 @@ if(isset($_POST['submit_listing'])){
                     if ($result){
                         //echo "move_uploaded_file success";
                         $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
+                        //changing permisions after database insert
+                        $change_permission = 'uploads/'.$imageName;
+                        chmod($change_permission, 0744);
                         //echo "move uploaded file into db";
                         $query = mysqli_query($conn, $sql);
                         if ($query){
