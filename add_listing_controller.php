@@ -54,6 +54,8 @@ if(isset($_POST['submit_listing'])){
             $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
             if (in_array($home_type, $extension)){
                 $move_home = move_uploaded_file($home_tmp, $home_FilePath);
+                //changing file permissions below
+                chmod($home_img, 0477);
                 //echo "home image uploaded";
                 foreach($_FILES['image']['tmp_name'] as $key => $value){
                     $imageName = basename($_FILES['image']['name'][$key]);
