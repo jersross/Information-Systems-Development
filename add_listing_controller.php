@@ -33,7 +33,7 @@ if(isset($_POST['submit_listing'])){
     $listing_zip = $_POST['zip'];
     $listing_address1 = $_POST['address1'];
     $listing_address2 = $_POST['address2'];
-    if isset($_POST['latitude']){
+    if (isset($_POST['latitude'])){
         $latitude = $_POST['latitude'];
         $longitude = $_POST['longitude'];
     }else{
