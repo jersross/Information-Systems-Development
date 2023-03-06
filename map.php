@@ -36,8 +36,10 @@ require_once "config.php";
 				$name = $data['listingname'];
 				$lat = $data['lat'];
 				$lon = $data['lon'];
-                $url = $data['url'];
-				
+                //$url = $data['url'];
+                $listing_id = $data['id'];
+				$url = "individual-listing.php?name=".$listing_id;
+
 				echo ("addMarker($lat, $lon, '<b>$name</b><b>$url</b>');\n");                        
 			}
           ?>
