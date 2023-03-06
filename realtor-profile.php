@@ -95,11 +95,11 @@ require_once "config.php";
                 $listing_city = $row['city'];
                 $listing_zip = $row['zip'];
                 $listing_type = $row['listingtype'];
-                $sql_images = "SELECT image_file FROM listing_image WHERE listingid = '$listing_id'";
+                $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
                 $img_result = mysqli_query($conn, $sql_images);
-                if (mysqli_num_rows($img_result)>=0){
-                    $fetch_img = mysqli_fetch_object($conn, $img_result);
-                    $home_picture = $fetch_img["image_file"][0];
+                if (mysqli_num_rows($img_result)>0){
+                    $fetch_img = mysqli_fetch_assoc($img_result);
+                    $home_picture = $fetch_img["home_image"];
                 }?>
                 <div class="listing_container">
                     <div class="listing_row">
