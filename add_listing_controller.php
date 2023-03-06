@@ -50,9 +50,11 @@ if(isset($_POST['submit_listing'])){
     $sql1 = "INSERT INTO listing (realtorid, listingname, price, bedrooms, bathrooms, squareft, description, address1, address2, state, city, zip, lat, lon, listingtype) VALUES ('$userid','$listing_name', '$listing_price','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_address1','$listing_address2','$listing_state','$listing_city','$listing_zip','$latitude','$longitude','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
+        echo "result1 works";
         $select_listing = "SELECT * FROM listing WHERE id=(SELECT max(id) FROM listing) and realtorid = '$userid'";
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
+            echo "result 2 works";
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
             $listing_url = "individual-listing.php?name=".$listing_id; 
@@ -80,12 +82,12 @@ if(isset($_POST['submit_listing'])){
                     $result = move_uploaded_file($imageTmpName, $imgs_FilePath);
                     //echo "result not working";
                     if ($result){
-                        //echo "move_uploaded_file success";
+                        echo "move_uploaded_file success";
                         $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
                         //changing permisions after database insert
                         $change_permission = 'uploads/'.$imageName;
                         chmod($change_permission, 0744);
-                        //echo "move uploaded file into db";
+                        echo "chmod works ";
                         $query = mysqli_query($conn, $sql);
                         if ($query){
                             echo "image saved successfully";
