@@ -31,17 +31,18 @@ require_once "config.php";
 
 		<?php
             $query = mysqli_query($conn,"select * from listing");
-			while ($data = mysqli_fetch_array($query))
-			{
-				$name = $data['listingname'];
-				$lat = $data['lat'];
-				$lon = $data['lon'];
-                //$url = $data['url'];
-                $listing_id = $data['id'];
-				$url = "individual-listing.php?name=".$listing_id;
-                //$url = "<a>".$listing_url."</a>";
+			while ($data = mysqli_fetch_array($query)){
+                if (!empty($data['lat']) AND !empty($data['lon'])){
+                    $name = $data['listingname'];
+                    $lat = $data['lat'];
+                    $lon = $data['lon'];
+                    //$url = $data['url'];
+                    $listing_id = $data['id'];
+                    $url = "individual-listing.php?name=".$listing_id;
+                    //$url = "<a>".$listing_url."</a>";
 
-				echo ("addMarker($lat, $lon, '<b>$name</b><br><b><a href=$url>Click here to view listing</a></b>');\n");                        
+                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b><a href=$url>Click here to view listing</a></b>');\n");
+                }                        
 			}
           ?>
 		  
