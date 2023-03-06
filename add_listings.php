@@ -124,6 +124,25 @@ $user_profile = $_SESSION['profile_url'];
                 <input class="form-control" type = "number" name = "zip" min = "0" max = "100000" placeholder="Enter Zipcode here. Ex) 12345" required>
                 </div>
             </div>
+            <div class="row justify-content-center">
+                <div class = "col-12 label">
+                    <p class="text-center">If you would like to add your listing to the map, please add the latitute and longitude below! Follow the link below to convert your address into latitude and longitude.<a href="https://www.latlong.net/convert-address-to-lat-long.html">Click Here!</a></p>
+                </div> 
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-3-label">
+                    <h4 class="listing_desc form-control text-center">Latitude</h4>
+                </div>
+                <div class="col-3 form-group">
+                    <input class="form-control" name = "latitude" type = "number" step=".0001" min="-90" max="90" placeholder="1.0001">
+                </div>
+                <div class="col-3-label">
+                    <h4 class="listing_desc form-control text-center">Longitude</h4>
+                </div>
+                <div class="col-3 form-group">
+                    <input class="form-control" name = "longitude" type = "number" step=".0001" min="-180" max="180" placeholder="1.0001">
+                </div>
+            </div>
             <div class = "row  justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Description</h4>

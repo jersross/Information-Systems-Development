@@ -63,6 +63,9 @@ CREATE TABLE listing (
     state varchar(255) NOT NULL DEFAULT 'Indiana',
     city varchar(255) NOT NULL DEFAULT 'Bloomington',
     zip varchar(255) NOT NULL DEFAULT '',
+    lat float(10,6) NULL,
+    lon float(10,6) NULL,
+    url = varchar(255) NULL DEFAULT '',
     listingtype varchar(50) NOT NULL DEFAULT '',
     FOREIGN KEY (realtorid) REFERENCES user(id),
     PRIMARY KEY(id) 

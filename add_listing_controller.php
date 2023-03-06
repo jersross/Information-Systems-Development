@@ -33,8 +33,10 @@ if(isset($_POST['submit_listing'])){
     $listing_zip = $_POST['zip'];
     $listing_address1 = $_POST['address1'];
     $listing_address2 = $_POST['address2'];
+    $latitude = $_POST['latitude'];
+    $longitude = $_POST['longitude'];
     //echo $listing_type ;
-    $sql1 = "INSERT INTO listing (realtorid, listingname, price, bedrooms, bathrooms, squareft, description, address1, address2, state, city, zip, listingtype) VALUES ('$userid','$listing_name', '$listing_price','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_address1','$listing_address2','$listing_state','$listing_city','$listing_zip','$listing_type')";
+    $sql1 = "INSERT INTO listing (realtorid, listingname, price, bedrooms, bathrooms, squareft, description, address1, address2, state, city, zip, lat, lon, listingtype) VALUES ('$userid','$listing_name', '$listing_price','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_address1','$listing_address2','$listing_state','$listing_city','$listing_zip','$latitude','$longitude','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
         $select_listing = "SELECT * FROM listing WHERE id=(SELECT max(id) FROM listing) and realtorid = '$userid'";
@@ -42,7 +44,8 @@ if(isset($_POST['submit_listing'])){
         if(mysqli_num_rows($result2)){
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
-            echo $listing_id;
+            $listing_url = "individual-listing.php?name=".$listing_id; 
+            $add_url = "UPDATE listing SET url='$listing_url' WHERE id='$listing_id'";
             //echo $listing_id;
             $uploadFolder = 'uploads/';
             //allowed  picture types
