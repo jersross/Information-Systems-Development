@@ -104,7 +104,7 @@ require_once "config.php";
                 <div class="listing_container">
                     <div class="listing_row">
                         <div class="row">
-                            <img class="listing_image" src="uploads/<?php echo $home_picture;?>" alt="listing image">
+                            <img class="listing_image" src="uploads/<?php echo($home_picture);?>" alt="listing image">
                             <div clas="column">
                                 <p class="listing_name"><?php echo $listing_name ?></p>
                                 <p class="listing_price">$<?php echo $listing_price;?>/Month</p>
