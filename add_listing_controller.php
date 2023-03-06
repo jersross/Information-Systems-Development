@@ -42,7 +42,6 @@ if(isset($_POST['submit_listing'])){
     }
     
     //echo $listing_type ;
-   
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
         echo "result1 works";
