@@ -126,7 +126,7 @@ $user_profile = $_SESSION['profile_url'];
             </div>
             <div class="row justify-content-center">
                 <div class = "col-12 label">
-                    <p class="text-center">If you would like to add your listing to the map, please add the latitute and longitude below! Follow the link below to convert your address into latitude and longitude.<a href="https://www.latlong.net/convert-address-to-lat-long.html">Click Here!</a></p>
+                    <div class="form-control"><p class="text-center">If you would like to add your listing to the map, please add the latitute and longitude below! Follow the link below to convert your address into latitude and longitude.<a href="https://www.latlong.net/convert-address-to-lat-long.html">Click Here!</a></p></div>
                 </div> 
             </div>
             <div class="row justify-content-center">

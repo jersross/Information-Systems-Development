@@ -158,18 +158,18 @@ CREATE TABLE listing_log (
 -- ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
-CREATE TABLE IF NOT EXISTS `data_location` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `desc` varchar(255) NOT NULL,
-  `lat` float(10,6) NOT NULL,
-  `lon` float(10,6) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=6 ;
+--CREATE TABLE IF NOT EXISTS `data_location` (
+--  `id` int(11) NOT NULL AUTO_INCREMENT,
+--  `desc` varchar(255) NOT NULL,
+--  `lat` float(10,6) NOT NULL,
+--  `lon` float(10,6) NOT NULL,
+--  PRIMARY KEY (`id`)
+--) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=6 ;
 
 
-INSERT INTO `data_location` (`id`, `desc`, `lat`, `lon`) VALUES
-(1, 'The Village At Muller Park', 39.160640, -86.567870),
-(2, 'The Quarters At Bloomington', 39.163320, -86.552500),
-(3, 'evolve Bloomington', 39.179279, -86.528381),
-(4, 'The Avenue on College', 39.169998, -86.535156),
+--INSERT INTO `data_location` (`id`, `desc`, `lat`, `lon`) VALUES
+--(1, 'The Village At Muller Park', 39.160640, -86.567870),
+--(2, 'The Quarters At Bloomington', 39.163320, -86.552500),
+--(3, 'evolve Bloomington', 39.179279, -86.528381),
+--(4, 'The Avenue on College', 39.169998, -86.535156),
 (5, 'The Dillon', 39.162708, -86.550507);

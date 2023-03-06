@@ -30,14 +30,15 @@ require_once "config.php";
 		var bounds = new google.maps.LatLngBounds();
 
 		<?php
-            $query = mysqli_query($conn,"select * from data_location");
+            $query = mysqli_query($conn,"select * from listing");
 			while ($data = mysqli_fetch_array($query))
 			{
-				$nama = $data['desc'];
+				$name = $data['listingname'];
 				$lat = $data['lat'];
 				$lon = $data['lon'];
+                $url = $data['url'];
 				
-				echo ("addMarker($lat, $lon, '<b>$nama</b>');\n");                        
+				echo ("addMarker($lat, $lon, '<b>$name</b><b>$url</b>');\n");                        
 			}
           ?>
 		  
