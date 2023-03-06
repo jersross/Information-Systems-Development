@@ -41,7 +41,7 @@ require_once "config.php";
 				$url = "individual-listing.php?name=".$listing_id;
                 //$url = "<a>".$listing_url."</a>";
 
-				echo ("addMarker($lat, $lon, '<b>$name</b><br><b><a>$url</a></b>');\n");                        
+				echo ("addMarker($lat, $lon, '<b>$name</b><br><b><a href=$url>Click here to view listing</a></b>');\n");                        
 			}
           ?>
 		  
