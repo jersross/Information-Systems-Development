@@ -44,7 +44,7 @@ if(isset($_POST['submit_listing'])){
     }else{
         $longitude = '';
     }
-    
+    $listing_type = $_POST['listing_type'];
     //echo $listing_type ;
     $sql1 = "INSERT INTO listing (realtorid, listingname, price, bedrooms, bathrooms, squareft, description, address1, address2, state, city, zip, lat, lon, listingtype) VALUES ('$userid','$listing_name', '$listing_price','$listing_beds','$listing_baths', '$listing_sqft','$listing_description','$listing_address1','$listing_address2','$listing_state','$listing_city','$listing_zip','$latitude','$longitude','$listing_type')";
     $result1 = mysqli_query($conn, $sql1);
