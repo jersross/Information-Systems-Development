@@ -130,7 +130,7 @@ require_once "config.php";
                             <div class="row justify-content-center">
                                 <div class="col-5 mr-4 align-left">
                                     <!-- Changed name to image below -->
-                                    <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></a></div>
+                                    <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture" style= "height:auto; width:100% display: block;"></a></div>
                                 </div>
                                 <div class="col-6 ml-5">
                                     <div class = "row">
