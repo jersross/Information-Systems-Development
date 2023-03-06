@@ -134,13 +134,13 @@ $user_profile = $_SESSION['profile_url'];
                     <h4 class="listing_desc form-control text-center">Latitude</h4>
                 </div>
                 <div class="col-3 form-group">
-                    <input class="form-control" name = "latitude" type = "number" step=".0001" min="-90" max="90" placeholder="1.0001">
+                    <input class="form-control" name = "latitude" type = "number" step=".0001" min="-90" max="90" value ="" placeholder="1.0001">
                 </div>
                 <div class="col-3-label">
                     <h4 class="listing_desc form-control text-center">Longitude</h4>
                 </div>
                 <div class="col-3 form-group">
-                    <input class="form-control" name = "longitude" type = "number" step=".0001" min="-180" max="180" placeholder="1.0001">
+                    <input class="form-control" name = "longitude" type = "number" step=".0001" min="-180" max="180" value = "" placeholder="1.0001">
                 </div>
             </div>
             <div class = "row  justify-content-center">
