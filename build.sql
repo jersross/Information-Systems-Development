@@ -172,4 +172,4 @@ CREATE TABLE listing_log (
 --(2, 'The Quarters At Bloomington', 39.163320, -86.552500),
 --(3, 'evolve Bloomington', 39.179279, -86.528381),
 --(4, 'The Avenue on College', 39.169998, -86.535156),
-(5, 'The Dillon', 39.162708, -86.550507);
+--(5, 'The Dillon', 39.162708, -86.550507);
