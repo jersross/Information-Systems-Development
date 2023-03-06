@@ -45,8 +45,8 @@ if(isset($_POST['submit_listing'])){
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
             $listing_url = "individual-listing.php?name=".$listing_id; 
-            $add_url = "UPDATE listing SET url='$listing_url' WHERE id='$listing_id'";
-            $url_query = mysqli_query($conn, $add_url);
+            //$add_url = "UPDATE listing SET url='$listing_url' WHERE id='$listing_id'";
+            //$url_query = mysqli_query($conn, $add_url);
             //echo $listing_id;
             $uploadFolder = 'uploads/';
             //allowed  picture types
