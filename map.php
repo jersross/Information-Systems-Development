@@ -72,6 +72,7 @@ require_once "config.php";
                         }
                     }
                 }
+            }
         ?>
 		  
 		function addMarker(lat, lng, info, color) {
