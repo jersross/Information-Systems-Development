@@ -79,9 +79,13 @@ require_once "config.php";
       google.maps.event.addDomListener(window, 'load', initialize);
     
       <?php
-      if ($realtor_email != 'btownstudenthousing@gmail.com'){
-        ?> 
+      $realtor_query = mysqli_query($conn, "select * from user");
+      while ($row = mysqli_fetch_assoc($realtor_query)){
+        $realtor_email = $row['email'];
+        if ($realtor_email != 'btownstudenthousing@gmail.com'){
+            ?> 
         marker.setIcon('http://maps.google.com/mapfiles/ms/icons/blue-dot.png');
+        <?php } ?>
     <?php } ?>
         
 
