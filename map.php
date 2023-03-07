@@ -68,7 +68,7 @@ require_once "config.php";
                         $realtor_email = $row['email'];
                         if ($realtor_email != 'btownstudenthousing@gmail.com'){
                         ?> 
-                            icon: marker.setIcon('http://maps.google.com/mapfiles/ms/icons/blue-dot.png')
+                            icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
                         <?php } ?>
                     <?php } ?>
 				position: lokasi
