@@ -33,8 +33,13 @@ require_once "config.php";
             $query = mysqli_query($conn,"select * from listing");
 			while ($data = mysqli_fetch_array($query)){
                 if (!empty($data['lat']) AND !empty($data['lon'])){
+<<<<<<< HEAD
                     $listing_id = $data["id"];
                     global $listing_id;
+=======
+                    global $listing_id;
+                    $listing_id = $data['id'];
+>>>>>>> b4743a98e53037d6da9363f8560b52f307e40d6c
                     $realtor_id = $data['realtorid'];
                     $name = $data['listingname'];
                     $price = $data['price'];
@@ -55,12 +60,12 @@ require_once "config.php";
                     $url = "individual-listing.php?name=".$listing_id;
                     //$url = "<a>".$listing_url."</a>";
 
-                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>');\n");                        
+                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', $listing_id);\n");                        
 			    }
             }
           ?>
 		  
-		function addMarker(lat, lng, info) {
+		function addMarker(lat, lng, info, id) {
 			var location = new google.maps.LatLng(lat, lng);
 			bounds.extend(location);
 			var marker = new google.maps.Marker({
