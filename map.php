@@ -72,7 +72,7 @@ require_once "config.php";
                     $realtor_query = mysqli_query($conn, $realtor);
                     while ($row = mysqli_fetch_assoc($realtor_query)){
                         $realtor_email = $row['email'];
-                        if ($realtor_email == 'btownstudenthousing@gmail.com'){
+                        if ($realtor_email != 'btownstudenthousing@gmail.com'){
                         ?> 
                             icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
                         <?php } else { ?>
