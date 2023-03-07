@@ -52,7 +52,7 @@ require_once "config.php";
                     $url = "individual-listing.php?name=".$listing_id;
                     //$url = "<a>".$listing_url."</a>";
 
-                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$price</b><br><b>$squareft</b><br><b>$bedrooms</b><br><b>$bathrooms</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>');\n");                        
+                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>');\n");                        
 			    }
             }
           ?>
