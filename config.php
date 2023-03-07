@@ -62,8 +62,6 @@ if (isset($_SESSION['user_token'])){
                 $main_realtor_state = $main_fetch_realtor['state'];
                 $main_realtor_phone = $main_fetch_realtor['phone'];
                 $main_realtor_company = $main_fetch_realtor['company'];
-                $main_realtor_active = $main_fetch_realtor['active'];
-                $main_realtor_code = $main_fetch_code['code'];
             }
         }
     }
