@@ -64,10 +64,6 @@ if (isset($_SESSION['user_token'])){
                 $main_realtor_company = $main_fetch_realtor['company'];
                 $main_realtor_active = $main_fetch_realtor['active'];
                 $main_realtor_code = $main_fetch_code['code'];
-                // adding function that returns true if realtor is active
-                function is_user_active($realtor){
-                    return (int)$realtor['active'] === 1;
-                }
             }
         }
     }
