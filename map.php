@@ -71,7 +71,7 @@ require_once "config.php";
                     $realtor = "SELECT * FROM user WHERE id='$realtor_id'";
                     $realtor_query = mysqli_query($conn, $realtor);
                     $realtor_assoc = mysqli_fetch_assoc($realtor_query);
-                    $realtor_email = $row['email'];
+                    $realtor_email = $realtor_assoc['email'];
                     if ($realtor_email !== 'btownstudenthousing@gmail.com'){
                     ?> 
                         icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
