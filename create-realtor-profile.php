@@ -144,9 +144,7 @@ if (isset($_SESSION['user_token'])){
                     $r_zip = $_POST['realtor_zip'];
                     $r_phone = $_POST['realtor_phone'];
                     $r_company = $_POST['realtor_company'];
-                    $r_active = $_POST['realtor_active'];
-                    $r_code = $_POST['realtor_code'];
-                    $sql = "INSERT INTO realtor (userid, p_address, s_address, city, state, zip, phone, company, active, code) VALUES ('$userid','$r_p_address','$r_s_address','$r_city','$r_state','$r_zip','$r_phone','$r_company', '$r_active', '$r_code')";
+                    $sql = "INSERT INTO realtor (userid, p_address, s_address, city, state, zip, phone, company) VALUES ('$userid','$r_p_address','$r_s_address','$r_city','$r_state','$r_zip','$r_phone','$r_company')";
                     $result = mysqli_query($conn, $sql);
                     if ($result){
                         echo "Realtor profile created, now verify your account";
