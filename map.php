@@ -78,6 +78,13 @@ require_once "config.php";
         }
       google.maps.event.addDomListener(window, 'load', initialize);
     
+      <?php
+      if ($realtor_email != 'btownstudenthousing@gmail.com'){
+        ?> 
+        marker.setIcon('http://maps.google.com/mapfiles/ms/icons/blue-dot.png');
+    <?php } ?>
+        
+
 	</script>
 </head>
 <body onload="initialize()" class= "body">
