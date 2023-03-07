@@ -87,58 +87,6 @@ if (isset($_SESSION['user_token'])){
                 </div>
             </div>
         </form>
-        <?php
-        // ob_start();
-        //change if statements to redirect to verification.php
-            if(isset($_POST['submit_user'])){
-                $sql1 = "SELECT * FROM user WHERE email='$user_email'";
-                $query1 = mysqli_query($conn, $sql1);
-                if ($query1){
-                    $fetch_assoc =mysqli_fetch_assoc($query1); 
-                    $userid = $fetch_assoc['id'];
-                    echo $userid; 
-                    $r_p_address = $_POST['realtor_primary'];
-                    $r_s_address = $_POST['realtor_secondary'];
-                    $r_city = $_POST['realtor_city'];
-                    $r_state = $_POST['realtor_state'];
-                    $r_zip = $_POST['realtor_zip'];
-                    $r_phone = $_POST['realtor_phone'];
-                    $r_company = $_POST['realtor_company'];
-                    $sql = "INSERT INTO realtor (userid, p_address, s_address, city, state, zip, phone, company) VALUES ('$userid','$r_p_address','$r_s_address','$r_city','$r_state','$r_zip','$r_phone','$r_company')";
-                    $result = mysqli_query($conn, $sql);
-                    if ($result){
-                        echo "query works";
-                        echo "<script>window.location.href='verification.php';</script>";
-                    }
-                }
-            }
-            //     $user_type = $_POST['user_type'];
-            //     $sql = "INSERT INTO user (, full_name, first_name, last_name, email, verifiedEmail, picture, user_type) VALUES ('$user_oauth','$user_full_name','$user_fname','$user_lname','$user_email','$user_verify','$user_picture','$user_type')";
-            //     $result = mysqli_query($conn, $sql);
-            //     $id = '';
-            //     if ($result){
-            //         if ($user_type == "REALTOR"){
-            //             //setting realtor redirect
-            //             //$_SESSION['profile_url'] = "realtor-profile.php"; 
-            //             //echo $_SESSION['profile_url']; 
-            //             echo "<script>window.location.href='verification.php';</script>";
-            //         }      
-            //     }
-            // }
-                //Below updated 2.21 - Blake
-                        // if ($result & $_SESSION['profile_url'] == "realtor-profile.php")
-                        //     {
-                        //         // echo "Your profile has been created!"; 
-                        //         header("Location: verification.php");
-                        //     }
-                        //     elseif ($result & $_SESSION['profile_url'] == "student-profile.php") 
-                        //     {
-                        //         // echo "Your profile has been created!"; 
-                        //         header("Location: home.php");
-                        //     }
-                        
-        // ob_end_flush()       
-        ?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
