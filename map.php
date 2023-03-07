@@ -60,8 +60,8 @@ require_once "config.php";
           ?>
 		  
 		function addMarker(lat, lng, info) {
-			var lokasi = new google.maps.LatLng(lat, lng);
-			bounds.extend(lokasi);
+			var location = new google.maps.LatLng(lat, lng);
+			bounds.extend(location);
 			var marker = new google.maps.Marker({
 				map: map,
                 <?php
@@ -72,14 +72,14 @@ require_once "config.php";
                     $realtor_query = mysqli_query($conn, $realtor);
                     while ($row = mysqli_fetch_assoc($realtor_query)){
                         $realtor_email = $row['email'];
-                        if ($realtor_email = 'btownstudenthousing@gmail.com'){
+                        if ($realtor_email == 'btownstudenthousing@gmail.com'){
                         ?> 
                             icon:'http://maps.google.com/mapfiles/ms/icons/red-dot.png',
                         <?php } else { ?>
                             icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
                         <?php } ?>
                     <?php } ?>
-				position: lokasi
+				position: location
 			});       
 			map.fitBounds(bounds);
 			bindInfoWindow(marker, map, infoWindow, info);
