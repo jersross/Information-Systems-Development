@@ -34,7 +34,7 @@ require_once "config.php";
 			while ($data = mysqli_fetch_array($query)){
                 if (!empty($data['lat']) AND !empty($data['lon'])){
                     global $listing_id;
-                    $listing_id = $data["id"];
+                    $listing_id = $data['id'];
                     $realtor_id = $data['realtorid'];
                     $name = $data['listingname'];
                     $price = $data['price'];
