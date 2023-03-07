@@ -24,6 +24,15 @@ if (isset($_SESSION['user_token'])){
     $user_picture = '';
     $user_oauth = '';
 }
+// $sql_active = "SELECT active FROM realtor";
+// $active_query = mysqli_query($conn, $sql_active);
+// if (mysqli_
+// ($active_query)>0){
+
+// } else{
+
+// }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
