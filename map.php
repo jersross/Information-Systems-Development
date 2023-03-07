@@ -68,7 +68,8 @@ require_once "config.php";
                     $listing_query = mysqli_query($conn, "select * from listing");
                     $listing_assoc = mysqli_fetch_assoc($listing_query);
                     $realtor_id = $listing_assoc['realtorid'];
-                    $realtor_query = mysqli_query($conn, "select * from user where id='$realtor_id'");
+                    $realtor = "SELECT * FROM user WHERE id='$realtor_id'";
+                    $realtor_query = mysqli_query($conn, $realtor);
                     while ($row = mysqli_fetch_assoc($realtor_query)){
                         $realtor_email = $row['email'];
                         if ($realtor_email != 'btownstudenthousing@gmail.com'){
