@@ -33,13 +33,8 @@ require_once "config.php";
             $query = mysqli_query($conn,"select * from listing");
 			while ($data = mysqli_fetch_array($query)){
                 if (!empty($data['lat']) AND !empty($data['lon'])){
-<<<<<<< HEAD
-                    $listing_id = $data["id"];
-                    global $listing_id;
-=======
-                    global $listing_id;
                     $listing_id = $data['id'];
->>>>>>> b4743a98e53037d6da9363f8560b52f307e40d6c
+                    global $listing_id;
                     $realtor_id = $data['realtorid'];
                     $name = $data['listingname'];
                     $price = $data['price'];
