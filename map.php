@@ -55,17 +55,6 @@ require_once "config.php";
                     $url = "individual-listing.php?name=".$listing_id;
                     //$url = "<a>".$listing_url."</a>";
 
-                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', $listing_id);\n");                        
-			    }
-            }
-          ?>
-		  
-		function addMarker(lat, lng, info, id) {
-			var location = new google.maps.LatLng(lat, lng);
-			bounds.extend(location);
-			var marker = new google.maps.Marker({
-				map: map,
-                <?php
                     $listing_query = mysqli_query($conn, "SELECT * FROM listing where id='$listing_id'");
                     if (mysqli_num_rows($listing_query)>0 ){
                         while($row = mysqli_fetch_assoc($listing_query)){
@@ -75,15 +64,46 @@ require_once "config.php";
                             while ($realtor_row = mysqli_fetch_assoc($realtor_query)){
                                 $realtor_email = $realtor_row['email'];
                                 if ($realtor_email !== 'btownstudenthousing@gmail.com'){
-                                ?> 
-                                    icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
-                                <?php } else { ?>
-                                    icon:'http://maps.google.com/mapfiles/ms/icons/red-dot.png',
-                                <?php } ?>
-                            <?php } ?>
-                        <?php } ?>
-                    <?php } ?>
-				position: location
+                                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', 'blue');\n");
+                                } else {
+                                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', 'red');\n");                        
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        ?>
+		  
+		function addMarker(lat, lng, info, color) {
+            let url = "http://maps.google.com/mapfiles/ms/icons/";
+            url += color +"-dot.png";
+			var location = new google.maps.LatLng(lat, lng);
+			bounds.extend(location);
+			var marker = new google.maps.Marker({
+				map: map,
+                position: location,
+                icon:{
+                    url:url
+                }
+                // php
+                //     $listing_query = mysqli_query($conn, "SELECT * FROM listing where id='$listing_id'");
+                //     if (mysqli_num_rows($listing_query)>0 ){
+                //         while($row = mysqli_fetch_assoc($listing_query)){
+                //             $realtor_id = $row['realtorid'];
+                //             $realtor = "SELECT * FROM user WHERE id='$realtor_id'";
+                //             $realtor_query = mysqli_query($conn, $realtor);
+                //             while ($realtor_row = mysqli_fetch_assoc($realtor_query)){
+                //                 $realtor_email = $realtor_row['email'];
+                //                 if ($realtor_email !== 'btownstudenthousing@gmail.com'){
+
+                //                     icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
+                //                 php // } else { 
+                //                     icon:'http://maps.google.com/mapfiles/ms/icons/red-dot.png',
+                //                 php // } 
+                //             php // } 
+                //         php // } 
+                //     php // } 
 			});       
 			map.fitBounds(bounds);
 			bindInfoWindow(marker, map, infoWindow, info);
