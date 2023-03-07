@@ -47,7 +47,7 @@ CREATE TABLE realtor (
     phone char(10) DEFAULT NULL,
     company varchar(128) DEFAULT NULL,
     active tinyint(1) DEFAULT 0,
-    activation_code   varchar(255) NOT NULL,
+    activation_code varchar(255) NOT NULL DEFAULT "",
     FOREIGN KEY (userid) REFERENCES user(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
