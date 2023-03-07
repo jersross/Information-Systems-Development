@@ -70,12 +70,11 @@ require_once "config.php";
                     $realtor_id = $listing_assoc['realtorid'];
                     $realtor = "SELECT * FROM user WHERE id='$realtor_id'";
                     $realtor_query = mysqli_query($conn, $realtor);
-                    while ($row = mysqli_fetch_assoc($realtor_query)){
-                        $realtor_email = $row['email'];
-                        if ($realtor_email != 'btownstudenthousing@gmail.com'){
-                        ?> 
-                            icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
-                        <?php } ?>
+                    $realtor_assoc = mysqli_fetch_assoc($realtor_query);
+                    $realtor_email = $realtor_assoc['email'];
+                    if ($realtor_email != 'btownstudenthousing@gmail.com'){
+                    ?> 
+                        icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
                     <?php } ?>
 				position: lokasi
 			});       
