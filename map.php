@@ -33,8 +33,6 @@ require_once "config.php";
             $query = mysqli_query($conn,"select * from listing");
 			while ($data = mysqli_fetch_array($query)){
                 if (!empty($data['lat']) AND !empty($data['lon'])){
-                    $listing_id = $data["id"];
-                    $realtor_id = $data['realtorid'];
                     $name = $data['listingname'];
                     $price = $data['price'];
                     $bedrooms = $data['bedrooms'];
@@ -65,13 +63,13 @@ require_once "config.php";
 			var marker = new google.maps.Marker({
 				map: map,
                 <?php
-                    $sql_realtor = "SELECT * FROM user WHERE id='$realtor_id'";
-                    $realtor_query = mysqli_query($conn, $sql_realtor);
-                    $realtor = mysqli_fetch_assoc($realtor_query);
-                    $realtor_email = $realtor['email'];
-                    if ($realtor_email != 'btownstudenthousing@gmail.com'){
-                    ?> 
-                        icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
+                    $realtor_query = mysqli_query($conn, "select * from user");
+                    while ($row = mysqli_fetch_assoc($realtor_query)){
+                        $realtor_email = $row['email'];
+                        if ($realtor_email != 'btownstudenthousing@gmail.com'){
+                        ?> 
+                            icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
+                        <?php } ?>
                     <?php } ?>
 				position: lokasi
 			});       
@@ -85,7 +83,6 @@ require_once "config.php";
             infoWindow.open(map, marker);
           });
         }
-
     }
       google.maps.event.addDomListener(window, 'load', initialize);
     
