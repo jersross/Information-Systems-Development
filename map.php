@@ -65,7 +65,7 @@ require_once "config.php";
 			var marker = new google.maps.Marker({
 				map: map,
                 <?php
-                    $listing_query = mysqli_query($conn, "select * from listing");
+                    $listing_query = mysqli_query($conn, "SELECT * FROM listing");
                     $listing_assoc = mysqli_fetch_assoc($listing_query);
                     $realtor_id = $listing_assoc['realtorid'];
                     $realtor = "SELECT * FROM user WHERE id='$realtor_id'";
