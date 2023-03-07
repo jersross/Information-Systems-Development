@@ -53,30 +53,11 @@ require_once "config.php";
                     $listing_id = $data['id'];
                     $url = "individual-listing.php?name=".$listing_id;
                     //$url = "<a>".$listing_url."</a>";
-                    $sql_realtor = "SELECT * FROM user WHERE id='$realtor_id'";
-                    $realtor_query = mysqli_query($conn, $sql_realtor);
-                    $realtor = mysqli_fetch_assoc($realtor_query);
-                    $realtor_email = $realtor['email'];
 
-                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>');\n");    
-                    ?>
-                    function addMarker(lat, lng, info) {
-                        var lokasi = new google.maps.LatLng(lat, lng);
-                        bounds.extend(lokasi);
-                        var marker = new google.maps.Marker({
-                            map: map,
-                            <?php
-                                if ($realtor_email != 'btownstudenthousing@gmail.com'){
-                                ?> 
-                                    icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
-                                <?php } ?>
-                            position: lokasi
-                        });       
-                        map.fitBounds(bounds);
-                        bindInfoWindow(marker, map, infoWindow, info);
-                     }
-			    <?php } ?>
-            <?php }?>
+                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>');\n");                        
+			    }
+            }
+          ?>
 		  
 		function addMarker(lat, lng, info) {
 			var lokasi = new google.maps.LatLng(lat, lng);
@@ -84,6 +65,10 @@ require_once "config.php";
 			var marker = new google.maps.Marker({
 				map: map,
                 <?php
+                    $sql_realtor = "SELECT * FROM user WHERE id='$realtor_id'";
+                    $realtor_query = mysqli_query($conn, $sql_realtor);
+                    $realtor = mysqli_fetch_assoc($realtor_query);
+                    $realtor_email = $realtor['email'];
                     if ($realtor_email != 'btownstudenthousing@gmail.com'){
                     ?> 
                         icon:'http://maps.google.com/mapfiles/ms/icons/blue-dot.png',
