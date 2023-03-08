@@ -27,11 +27,12 @@ if (isset($_SESSION['user_token'])){
     $user_picture = '';
     $user_oauth = '';
 }
-$activation_code = generate_activation_code();
 function generate_activation_code(): string
 {
     return bin2hex(random_bytes(16));
 }
+$activation_code = generate_activation_code();
+
 function send_activation_email($user_email, $activation_code)
 {
     // create the activation link
