@@ -27,7 +27,7 @@ if (isset($_SESSION['user_token'])){
     $user_picture = '';
     $user_oauth = '';
 }
-function generate_activation_code(): string
+function generate_activation_code()
 {
     return bin2hex(random_bytes(16));
 }
@@ -58,13 +58,14 @@ function activate_user(int $main_realtor_id)
             SET active = 1,
             WHERE userid=userid';
 }
-if (isset($main_fetch_realtor)){
-    "SELECT active from realtor WHERE active=== 0";
-    generate_activation_code();
-    send_activation_email($user_email, $activation_code);
+// if (isset($main_fetch_realtor)){
+//     "SELECT active from realtor WHERE active=== 0";
+//     generate_activation_code();
+//     "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
+//     send_activation_email($user_email, $activation_code);
     
 
-}
+// }
  
 // test
 /* $sql_active = "SELECT * FROM user WHERE email='$user_email'"; 
