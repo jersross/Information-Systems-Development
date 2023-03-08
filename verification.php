@@ -2,6 +2,9 @@
 require_once "user_data.php";
 require_once "config.php";
 require_once "login-controller.php";
+const APP_URL = 'https://cgi.luddy.indiana.edu/~team38';
+const SENDER_EMAIL_ADDRESS = 'no-reply@email.com';
+
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");
@@ -24,14 +27,63 @@ if (isset($_SESSION['user_token'])){
     $user_picture = '';
     $user_oauth = '';
 }
-// $sql_active = "SELECT active FROM realtor";
-// $active_query = mysqli_query($conn, $sql_active);
-// if (mysqli_
-// ($active_query)>0){
+function generate_activation_code(): string
+{
+    return bin2hex(random_bytes(16));
+}
+function send_activation_email($user_email, $activation_code)
+{
+    // create the activation link
+    $activation_link = APP_URL . "/verficiation.php?email=$user_email&activation_code=$activation_code";
 
-// } else{
+    // set email subject & body
+    $subject = 'Please activate your account';
+    $message = <<<MESSAGE
+            Hi,
+            Please click the following link to activate your account:
+            $activation_link
+            MESSAGE;
+    // email header
+    $header = "From:" . SENDER_EMAIL_ADDRESS;
 
-// }
+    // send the email
+    mail($user_email, $subject, nl2br($message), $header);
+
+}
+function activate_user(int $main_realtor_id)
+{
+    $sql = 'UPDATE realtor
+            SET active = 1,
+            WHERE userid=userid';
+}
+if (isset($main_fetch_realtor)){
+    "SELECT active from realtor WHERE active=== 0";
+    generate_activation_code();
+    send_activation_email($user_email, $activation_code);
+    
+
+}
+ 
+
+/* $sql_active = "SELECT * FROM user WHERE email='$user_email'"; 
+$active_query = mysqli_query($conn, $sql_active);
+if (mysqli_($active_query)>0){
+
+} else{
+
+}
+$sql2 = "SELECT * FROM user WHERE email='$user_email'";
+$sql3 = "SELECT active FROM realtor";
+$mysqli->multi_query($active);
+$sql2 = "SELECT * FROM user WHERE email='$user_email'";
+$query2 = mysqli_query($conn, $sql2);
+if ($query2){
+    $fetch_assoc =mysqli_fetch_assoc($query1); 
+    $userid = $fetch_assoc['id'];
+    echo $userid;
+        if $sql3 = "SELECT * FROM realtor WHERE active ===0";
+
+} */
 
 ?>
 <!DOCTYPE html>
