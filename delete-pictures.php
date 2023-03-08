@@ -82,8 +82,9 @@ if (isset($_POST['delete_pictures'])){
     //     }
     
     // }
-    $sql = "DELETE FROM listing_image WHERE image_file in ";
-    $sql .= "('".implode("','",array_values($_POST['delete_images']))."')";
+    $sql1 = "DELETE FROM listing_image WHERE image_file in ";
+    $sql1 .= "('".implode("','",array_values($_POST['delete_images']))."')";
+    mysqli_query($conn, $sql1)
 }
 
 ?>
