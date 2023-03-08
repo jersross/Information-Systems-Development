@@ -82,7 +82,9 @@ if (isset($_POST['delete_pictures'])){
     //     }
     
     // }
-    echo $_POST['delete_images']; 
+    foreach($_POST['delete_images']['tmp_name'] as $key){
+        echo $key; 
+    }
     $sql1 = "DELETE FROM listing_image WHERE image_file in ";
     $sql1 .= "('".implode("','",array_values($_POST['delete_images']))."')";
     mysqli_query($conn, $sql1);
