@@ -45,6 +45,7 @@ function send_activation_email($user_email, $activation_code)
             Hi,
             Please click the following link to activate your account:
             $activation_link
+            $activation_code
             MESSAGE;
     // email header
     $header = "From:" . SENDER_EMAIL_ADDRESS;
