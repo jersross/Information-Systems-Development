@@ -32,7 +32,7 @@ $image_query = mysqli_query($conn, $sql);
         <?php } ?>
     </div>
     <div class="container-fluid">
-        <div class="row">
+        <div class="row justify-content-center">
             <?php
             if (mysqli_num_rows($image_query) > 0 ){
                 while ($row = mysqli_fetch_assoc($image_query)){ 
