@@ -40,7 +40,7 @@ $image_query = mysqli_query($conn, $sql);
                     ?>
                     <div class = "col-sm-3">
                         <h3><?php echo $row['image_file'];?></h4>
-                        <img src ="<?php echo 'uploads/'.$image;?>"/>
+                        <img class = "img-fluid delete_image" src ="<?php echo 'uploads/'.$image;?>"/>
                     </div>
             <?php
                 }
