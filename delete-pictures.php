@@ -70,8 +70,8 @@ $image_query = mysqli_query($conn, $sql);
 </html>
 
 <?php
-if (isset($_REQUEST['delete_pictures'])){
-    foreach($_REQUEST['delete_images']['tmp_name'] as $key){
+if (isset($_POST['delete_pictures'])){
+    foreach($_POST['delete_images']['tmp_name'] as $key){
         $image_file = $_REQUEST['delete_images']['tmp_name']; 
         $delete_sql = "DELETE FROM listing_image WHERE image_file = '$image_File'";
         $img_query = mysqli_query($conn, $delete_sql); 
