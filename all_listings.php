@@ -125,7 +125,7 @@ require_once "config.php";
                         <div class="container form justify-content-center mt-4">
                             <div class="d-flex flex-row">
                                 <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
-                                <a href= "favorite_listing.php?name=<?php echo $listing_id;?>"> <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                                <a href= "favorite_listing.php?name=<?php echo $listing_id;?>"> <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div></a>
                             </div>
                             <div class="row justify-content-center">
                                 <div class="col-5 mr-4 align-left">
