@@ -185,7 +185,7 @@ else
             $userid = $fetch_assoc['id'];
             echo $userid;  
             // $main_realtor_code = $main_fetch_realtor['activation_code'];
-            $activation_code = generate_activation_code();
+            // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
             $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
             $result = mysqli_query($conn,$sql);
