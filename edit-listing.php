@@ -236,8 +236,8 @@ if ($result){
                     <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h4 class="text-center button1">Delete Listing</h4></a>
                 </div>
                 <div class ="col-1"></div>
-                <div class = "col-4">
-                    <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h4 class="text-center button1">Delete Listing</h4></a>
+                <div class = "col-4 form-control button">
+                    <a href="delete-listing.php?name=<?php echo $listing_id;?>"><h4 class="text-center button1">Delete Listing</h4></a>
                 </div>
             </div>
         </form>
