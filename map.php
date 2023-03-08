@@ -64,9 +64,9 @@ require_once "config.php";
                             while ($realtor_row = mysqli_fetch_assoc($realtor_query)){
                                 $realtor_email = $realtor_row['email'];
                                 if ($realtor_email !== 'btownstudenthousing@gmail.com'){
-                                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', 'blue');\n");
+                                    echo ("addMarker($lat, $lon, '<div style=”background-color:#99000;”><b style=”color:#EEEDEB;”>$name</b><br><b style=”color:#EEEDEB;”>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b style=”color:#EEEDEB;”>$squareft sq. ft.</b><br><b style=”color:#EEEDEB;”>$bedrooms Bed</b><br><b style=”color:#EEEDEB;”>$bathrooms Bath</b><br><b style=”color:#EEEDEB;”>$type</b><br><b style=”color:#EEEDEB;”><a href=$url>Click here to view listing</a></b></div>', 'blue');\n");
                                 } else {
-                                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', 'red');\n");                        
+                                    echo ("addMarker($lat, $lon, '<div style=”background-color:#99000;”><b style=”color:#EEEDEB;”>$name</b><br><b style=”color:#EEEDEB;”>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b style=”color:#EEEDEB;”>$squareft sq. ft.</b><br><b style=”color:#EEEDEB;”>$bedrooms Bed</b><br><b style=”color:#EEEDEB;”>$bathrooms Bath</b><br><b style=”color:#EEEDEB;”>$type</b><br><b style=”color:#EEEDEB;”><a href=$url>Click here to view listing</a></b></div>', 'red');\n");                        
                                 }
                             }
                         }
