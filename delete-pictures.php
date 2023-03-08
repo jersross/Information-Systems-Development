@@ -3,7 +3,7 @@ require_once "user_data.php";
 require_once "config.php"; 
 $listing_id = $_GET['name'];
 $sql = "SELECT * from listing_image WHERE listingid='$listing_id'";
-$image_query = mysqli_query($conn, $listing_id);
+$image_query = mysqli_query($conn, $sql);
 ?>
 <!DOCTYPE html>
 <html lang="en">
