@@ -165,7 +165,7 @@ if (isset($main_fetch_realtor)){
     $realtor_result1 = mysqli_query($conn, $SQL);
     if(mysqli_num_rows($realtor_result1)>0){
         $fetch_assoc =mysqli_fetch_assoc($realtor_result1); 
-        generate_activation_code();
+        $activation_code = generate_activation_code();
         send_activation_email($user_email, $activation_code);
         $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
         $result = mysqli_query($conn,$sql);
