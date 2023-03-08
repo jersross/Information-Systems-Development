@@ -340,16 +340,14 @@ a.form-control.button .h4 {
     padding: 0px;
     color:#990000;
 }
-form .row.justify-content-center .col-4.form-control.button{
+.col-4.form-group input.form-control.button{
+    background: #ffffff;
     color: #990000;
-    padding: 0px;
-    margin-top: auto;
+    margin-top: 3px;
+    font-weight: bold;
+    text-align:center;
+    transition: all 0.3s ease;
 }
-a {
-    color: #990000;
-}
-.container.form .row .col-4.form-control.button{
-    color: #990000;
-    padding: 0px;
-    margin-top: auto;
+.col-4.form-group input.form-control.button:hover{
+    background: lightgray;
 }
