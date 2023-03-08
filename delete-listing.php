@@ -50,7 +50,7 @@ if ($result){
                     <input class="form-control button" type = "submit" name="delete_listing" value="Delete this listing">
                 </div>
                 <div class = "col-9 form">
-                    <input class="form-control button" type = "submit" name="dont_delete" value="Delete this listing">
+                    <input class="form-control button" type = "submit" name="dont_delete" value="Go Back">
                 </div>
             </div>
         </form>
