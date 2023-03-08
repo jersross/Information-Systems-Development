@@ -65,7 +65,7 @@ if (isset($main_fetch_realtor)){
 
 }
  
-
+// test
 /* $sql_active = "SELECT * FROM user WHERE email='$user_email'"; 
 $active_query = mysqli_query($conn, $sql_active);
 if (mysqli_($active_query)>0){
