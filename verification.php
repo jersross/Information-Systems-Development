@@ -141,7 +141,7 @@ else
                         <h4 class="listing_desc form-control text-center">Realtor Email: </h4>
                     </div>
                     <div class="col-9">
-                        <input class="form-control"><?php echo $user_email; ?></div>
+                        <input class="form-control"
                     </div>
                 </div>
 
