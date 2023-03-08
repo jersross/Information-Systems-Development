@@ -49,6 +49,11 @@ if (isset($_SESSION['user_token']))
                 // setting additional realtor variables
                 $main_realtor_active = $main_fetch_realtor['active'];
                 $main_realtor_code = $main_fetch_realtor['activation_code'];
+                $activation_code = generate_activation_code();
+                send_activation_email($user_email, $activation_code);
+                $sql = "INSERT INTO realtor (activation_code) VALUES ('$main_realtor_code')";
+                $result = mysqli_query($conn,$sql);
+
             }
         }
     }
@@ -160,16 +165,16 @@ else
     }
 
 // send_activation_email($user_email,$activation_code);
-if (isset($main_fetch_realtor)){
-    $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
-    $realtor_result1 = mysqli_query($conn, $SQL);
-    if(mysqli_num_rows($realtor_result1)>0){
-        $fetch_assoc =mysqli_fetch_assoc($realtor_result1); 
-        generate_activation_code();
-        send_activation_email($user_email, $activation_code);
-        $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
-        $result = mysqli_query($conn,$sql);
-    }
+// if (isset($main_fetch_realtor)){
+//     $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
+//     $realtor_result1 = mysqli_query($conn, $SQL);
+//     if(mysqli_num_rows($realtor_result1)>0){
+//         $fetch_assoc =mysqli_fetch_assoc($realtor_result1); 
+//         $activation_code = generate_activation_code();
+//         send_activation_email($user_email, $activation_code);
+//         $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
+//         $result = mysqli_query($conn,$sql);
+//     }
 
     // "SELECT active from realtor WHERE active=== 0";
     // Select statement before Insert statement
@@ -185,7 +190,7 @@ if (isset($main_fetch_realtor)){
 
 
 
-}
+// }
 
 // Need to do a statement to match activation code instead of inserting below. Code should be inserted in database upon launching verification page.
 if (isset($_POST['submit_user']))
