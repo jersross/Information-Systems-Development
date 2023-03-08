@@ -33,6 +33,7 @@ function generate_activation_code()
 }
 $activation_code = generate_activation_code();
 
+
 function send_activation_email($user_email, $activation_code)
 {
     // create the activation link
@@ -58,14 +59,14 @@ function activate_user(int $main_realtor_id)
             SET active = 1,
             WHERE userid=userid';
 }
-// if (isset($main_fetch_realtor)){
-//     "SELECT active from realtor WHERE active=== 0";
-//     generate_activation_code();
-//     "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
-//     send_activation_email($user_email, $activation_code);
+if (isset($main_fetch_realtor)){
+    generate_activation_code();
+    "SELECT active from realtor WHERE active=== 0";
+    "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
+    send_activation_email($user_email, $activation_code);
     
 
-// }
+}
  
 // test
 /* $sql_active = "SELECT * FROM user WHERE email='$user_email'"; 
