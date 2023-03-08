@@ -218,7 +218,7 @@ if ($result){
                     </div>
                 </div>
             </div>
-            <div class = "row  justify-content-center">
+            <div class = "row justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Add Home Image</h4>
                 </div>
@@ -226,9 +226,18 @@ if ($result){
                     <input class="form-control button" type = "file" name="home_image" value="<?php echo $home_picture;?>" required>
                 </div>
             </div>
-            <div class = "row  justify-content-center">
+            <div class = "row justify-content-center">
                 <div class="col-9 form-group">
                     <input class="form-control button" type = "submit" name="edit_listing" Value="Edit this listing!">
+                </div>
+            </div>
+            <div class = "row justify-content-center">
+                <div class = "col-4">
+                    <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Listing</h2></a>
+                </div>
+                <div class ="col-1"></div>
+                <div class = "col-4">
+                    <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Listing</h2></a>
                 </div>
             </div>
         </form>
