@@ -233,11 +233,11 @@ if ($result){
             </div>
             <div class = "row justify-content-center">
                 <div class = "col-4">
-                    <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Listing</h2></a>
+                    <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h4 class="text-center">Delete Listing</h4></a>
                 </div>
                 <div class ="col-1"></div>
                 <div class = "col-4">
-                    <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h2 class="text-center">Delete Listing</h2></a>
+                    <a href="delete-listing.php?name=<?php echo $listing_id;?>" class="form-control button"><h4 class="text-center">Delete Listing</h4></a>
                 </div>
             </div>
         </form>
