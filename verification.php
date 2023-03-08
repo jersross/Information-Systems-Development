@@ -64,8 +64,11 @@ if (isset($main_fetch_realtor)){
     $sql2 = "SELECT active from realtor WHERE active === 0";
     $query2 = mysqli_query($conn, $sql2);
     if ($query2){
-    "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
-    send_activation_email($user_email, $activation_code);
+    $sql3 = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
+    $query3 = mysqli_query($conn, $sql3);
+        if ($query3){
+        send_activation_email($user_email, $activation_code);
+    }
     }
 }
  
