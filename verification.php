@@ -59,6 +59,7 @@ function activate_user(int $main_realtor_id)
 if (isset($main_fetch_realtor)){
     "SELECT active from realtor WHERE active=== 0";
     generate_activation_code();
+    $activation_code = generate_activation_code();
     send_activation_email($user_email, $activation_code);
     
 
