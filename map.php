@@ -62,8 +62,8 @@ require_once "config.php";
                     $listing_id = $data['id'];
                     $url = "individual-listing.php?name=".$listing_id;
                     //$url = "<a>".$listing_url."</a>";
-                    $background = "background-color:#990000; text-align:center;";
-                    $textcolor = "color:#EEEDEB; margin-left:5px;";
+                    $background = "background-color:#990000;";
+                    $textcolor = "color:#EEEDEB; text-align:center;";
 
                     $listing_query = mysqli_query($conn, "SELECT * FROM listing where id='$listing_id'");
                     if (mysqli_num_rows($listing_query)>0 ){
