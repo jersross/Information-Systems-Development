@@ -22,6 +22,36 @@ if (isset($_SESSION['user_token']))
     $user_verify = $_SESSION['user_verify'];
     $user_picture = $_SESSION['user_picture'];
     $user_oauth = $_SESSION['user_token'];
+    $profile_url = $_SESSION['profile_url'];
+    $main_sql = "SELECT * FROM user WHERE email='$user_email'";
+    $user_result1 = mysqli_query($conn, $main_sql);
+    if (mysqli_num_rows($user_result1)>0){
+        $fetch_Users1 = mysqli_fetch_assoc($user_result1);
+        //setting extra user variables, then the logic will set realtor variables if the user is a realtor
+        $MAIN_userid = $fetch_Users1['id']; 
+        $MAIN_usertype = $fetch_Users1['user_type']; 
+        if ($MAIN_usertype == "REALTOR"){
+            $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
+            $realtor_result1 = mysqli_query($conn, $SQL);
+            if(mysqli_num_rows($realtor_result1)>0){
+                //setting assoc variable
+                //to test if user is realtor, call (if(isset($main_realtor_id))){logic}.... this will test if the realtor id is assigned.
+                //meaining, if the realtorid variable is not assigned, the user is not a realtor. 
+                $main_fetch_realtor = mysqli_fetch_assoc($realtor_result1);
+                //setting realtor variables
+                $main_realtor_id = $main_fetch_realtor['userid'];  
+                $main_realtor_address1 = $main_fetch_realtor['p_address'];
+                $main_realtor_address2 = $main_fetch_realtor['s_address'];
+                $main_realtor_city = $main_fetch_realtor['city'];
+                $main_realtor_state = $main_fetch_realtor['state'];
+                $main_realtor_phone = $main_fetch_realtor['phone'];
+                $main_realtor_company = $main_fetch_realtor['company'];
+                // setting additional realtor variables
+                $main_realtor_active = $main_fetch_realtor['active'];
+                $main_realtor_code = $main_fetch_realtor['activation_code'];
+            }
+        }
+    }
 }
 else
 {
@@ -123,24 +153,55 @@ else
         // email header
         $header = "From:" . SENDER_EMAIL_ADDRESS;
 
+        generate_activation_code();
+        //send_activation_email('user_email', 'activation_code');
         // send the email
         mail($user_email, $subject, nl2br($message), $header);
     }
 
+// send_activation_email($user_email,$activation_code);
+if (isset($main_fetch_realtor)){
+    $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
+    $realtor_result1 = mysqli_query($conn, $SQL);
+    if(mysqli_num_rows($realtor_result1)>0){
+        $fetch_assoc =mysqli_fetch_assoc($realtor_result1); 
+        generate_activation_code();
+        send_activation_email($user_email, $activation_code);
+        $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
+        $result = mysqli_query($conn,$sql);
+    }
 
+    // "SELECT active from realtor WHERE active=== 0";
+    // Select statement before Insert statement
+    // generate_activation_code();
+    // send_activation_email($user_email, $activation_code);
+        // $sql1 = "SELECT * FROM user WHERE email='$user_email'";
+        // $query1 = mysqli_query($conn, $sql1);
+        // $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
+        // $realtor_result = mysqli_query($conn, $SQL);
+        // if(mysqli_num_rows($realtor_result)>0){
+        
+        
+
+
+
+}
+
+// Need to do a statement to match activation code instead of inserting below. Code should be inserted in database upon launching verification page.
 if (isset($_POST['submit_user']))
 {
     $user_verify = $_POST['user_verify'];
-    $result = mysqli_query($conn, $sql);
-    generate_activation_code();
-    send_activation_email($user_email, $activation_code);
+    //generate_activation_code();
+    //send_activation_email($user_email, $activation_code);
     //Query
     $sql = "INSERT INTO realtor (activation_code) 
             VALUES ('$activation_code');
             UPDATE realtor
             SET active = 1
             WHERE userid=userid";
+    $result = mysqli_query($conn, $sql);
 }
+
  
 
 ?>
