@@ -11,5 +11,8 @@ if (isset($_POST['delete_listing'])){
         echo "This listing has been deleted";
         header("Location: realtor-profile.php"); 
     }
+}else{
+    $listing_id = $_POST['listing_id'];
+    header("Location: individual-listing.php?name=".$listing_id)
 }
 ?>
