@@ -89,6 +89,23 @@ if(isset($_POST['edit_listing'])){
         }
 if (isset($_POST['delete_listing'])){ 
     $listing_id = $_POST['listing_id'];
+    $listing_name = $_POST['listing_name'];
+    $listing_price = $_POST['listing_price'];
+    //echo $listing_name; 
+    $listing_beds = $_POST['listing_beds'];
+    //echo $listing_beds;
+    $listing_baths = $_POST['listing_baths'];
+    //echo $listing_baths ;
+    $listing_sqft = $_POST['listing_sqft'];
+    //echo $listing_sqft;
+    $listing_description = "<pre>".$_POST['listing_description']."</pre>";
+    //echo $listing_description;
+    $listing_type = $_POST['listing_type'];
+    $listing_state = "Indiana";
+    $listing_city = "Bloomington";
+    $listing_zip = $_POST['zip'];
+    $listing_address1 = $_POST['address1'];
+    $listing_address2 = $_POST['address2'];
     ?>
     <!DOCTYPE html>
     <html lang="en">
