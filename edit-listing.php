@@ -206,7 +206,7 @@ if ($result){
                             <label for="studio">Studio</label>
                         </div>
                         <div class="col-2 radio">
-                            <input  type = "radio" name = "listing_type" id="condo" value="condo" required
+                            <input type = "radio" name = "listing_type" id="condo" value="condo" required
                             <?php
                                 if($listing_type == "condo"){
                                     echo "checked";
@@ -216,14 +216,6 @@ if ($result){
                             <label for="condo">Condo</label>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class = "row justify-content-center">
-                <div class="col-3 label">
-                    <h4 class="listing_desc form-control text-center">Add Home Image</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control button" type = "file" name="home_image" value="<?php echo $home_picture;?>" required>
                 </div>
             </div>
             <div class = "row justify-content-center">
