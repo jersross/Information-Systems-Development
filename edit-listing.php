@@ -67,10 +67,10 @@ if ($result){
             <div class = "col-8 form">
                 <div class="heading"><h3 class="text-center">Edit your listing!</h3></div>
             </div>
-        </div>
+    </div>
         <form action = "edit_listing_controller.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
             <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
-            <div class="container form justify-content-center mt-4">
+        <div class="container form justify-content-center mt-4">
             <div class = "row justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Listing Name</h4>
