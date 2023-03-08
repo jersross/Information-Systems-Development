@@ -65,7 +65,7 @@ require_once "config.php";
                 </div>
             </div>
             <?php
-                $sql_listings = "SELECT * FROM listing WHERE bedrooms = 1 AND bathrooms = 2; 
+                $sql_listings = "SELECT * FROM listing; 
                 $listing_query = mysqli_query($conn, $sql_listings);
                 if (mysqli_num_rows($listing_query)>0 ){
                     while($row = mysqli_fetch_assoc($listing_query)){
