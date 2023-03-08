@@ -50,10 +50,20 @@ require_once "config.php";
                     $type = $data['listingtype'];
                     $lat = $data['lat'];
                     $lon = $data['lon'];
+                    $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
+                    $img_result = mysqli_query($conn, $sql_images);
+                    if (mysqli_num_rows($img_result)>0){
+                        $fetch_img = mysqli_fetch_assoc($img_result);
+                        $home_picture = $fetch_img["home_image"];
+                    }
+                    $upload = "uploads/$home_picture";
+                    $image_style="height:200px; width:auto; justify-content:center;";
                     //$url = $data['url'];
                     $listing_id = $data['id'];
                     $url = "individual-listing.php?name=".$listing_id;
                     //$url = "<a>".$listing_url."</a>";
+                    $background = "background-color:#990000; text-align:center;";
+                    $textcolor = "color:#EEEDEB;";
 
                     $listing_query = mysqli_query($conn, "SELECT * FROM listing where id='$listing_id'");
                     if (mysqli_num_rows($listing_query)>0 ){
@@ -64,9 +74,9 @@ require_once "config.php";
                             while ($realtor_row = mysqli_fetch_assoc($realtor_query)){
                                 $realtor_email = $realtor_row['email'];
                                 if ($realtor_email !== 'btownstudenthousing@gmail.com'){
-                                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', 'blue');\n");
+                                    echo ("addMarker($lat, $lon, '<div style=$background><img style=$image_style src=$upload><br><b style=$textcolor>$name</b><br><b style=$textcolor>$address1, $address2</b><br><b style=$textcolor>$city, $state, $zip</b><br><b style=$textcolor>$$price/month</b><br><b style=$textcolor>$squareft sq. ft.</b><br><b style=$textcolor>$bedrooms Bed</b><br><b style=$textcolor>$bathrooms Bath</b><br><b style=$textcolor>$type</b><br><b style=$textcolor><a href=$url>Click here to view listing</a></b></div>', 'blue');\n");
                                 } else {
-                                    echo ("addMarker($lat, $lon, '<b>$name</b><br><b>$address1, $address2, $city, $state, $zip</b><br><b>$$price/month</b><br><b>$squareft sq. ft.</b><br><b>$bedrooms Bed</b><br><b>$bathrooms Bath</b><br><b>$type</b><br><b><a href=$url>Click here to view listing</a></b>', 'red');\n");                        
+                                    echo ("addMarker($lat, $lon, '<div style=$background><img style=$image_style src=$upload><br><b style=$textcolor>$name</b><br><b style=$textcolor>$address1, $address2</b><br><b style=$textcolor>$city, $state, $zip</b><br><b style=$textcolor>$$price/month</b><br><b style=$textcolor>$squareft sq. ft.</b><br><b style=$textcolor>$bedrooms Bed</b><br><b style=$textcolor>$bathrooms Bath</b><br><b style=$textcolor>$type</b><br><b style=$textcolor><a href=$url>Click here to view listing</a></b></div>', 'red');\n");                        
                                 }
                             }
                         }
