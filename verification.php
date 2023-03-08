@@ -27,7 +27,7 @@ if (isset($_SESSION['user_token'])){
     $user_picture = '';
     $user_oauth = '';
 }
-function generate_activation_code(): string
+function generate_activation_code()
 {
     return bin2hex(random_bytes(16));
 }
