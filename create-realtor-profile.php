@@ -148,7 +148,7 @@ if (isset($_SESSION['user_token'])){
                     $result = mysqli_query($conn, $sql);
                     if ($result){
                         echo "Realtor profile created, now verify your account";
-                        echo "<script>window.location.href='verification.php';</script>";
+                        echo "<script>window.location.href='verification.php?name=$userid';</script>";
                     }
                 }
             }

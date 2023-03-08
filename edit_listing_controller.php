@@ -41,22 +41,24 @@ if(isset($_POST['edit_listing'])){
     $result1 = mysqli_query($conn, $update_listing);
     //add alter home_image sql below
     if ($result1){
-        $uploadFolder = 'uploads/';
-        //allowed  picture types
-        $extension = array('jpeg','jpg','png','pdf');
-        //setting home image
-        $home_img = basename($_FILES['home_image']['name']); 
-        $home_tmp = $_FILES['home_image']['tmp_name'];
-        $home_FilePath = $uploadFolder.$home_img;
-        $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
-        if (in_array($home_type, $extension)){
-            $move_home = move_uploaded_file($home_tmp, $home_FilePath);
-            $update_home_picture = "UPDATE listing_image SET home_image='$home_img' WHERE listingid = '$listing_id'";
-            $query_pic = mysqli_query($conn, $update_home_picture);
-            if ($query_pic){
-                echo '<script> alert ("listing updated successfully!")</script>';
-                echo '<script>window.location.href="individual-listing.php?name='.$listing_id.'";</script>';
-            }
+        echo '<script> alert ("listing updated successfully!")</script>';
+        echo '<script>window.location.href="individual-listing.php?name='.$listing_id.'";</script>';
+        // $uploadFolder = 'uploads/';
+        // //allowed  picture types
+        // $extension = array('jpeg','jpg','png','pdf');
+        // //setting home image
+        // $home_img = basename($_FILES['home_image']['name']); 
+        // $home_tmp = $_FILES['home_image']['tmp_name'];
+        // $home_FilePath = $uploadFolder.$home_img;
+        // $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
+        // if (in_array($home_type, $extension)){
+        //     $move_home = move_uploaded_file($home_tmp, $home_FilePath);
+        //     $update_home_picture = "UPDATE listing_image SET home_image='$home_img' WHERE listingid = '$listing_id'";
+        //     $query_pic = mysqli_query($conn, $update_home_picture);
+        //     if ($query_pic){
+        //         echo '<script> alert ("listing updated successfully!")</script>';
+        //         echo '<script>window.location.href="individual-listing.php?name='.$listing_id.'";</script>';
+        //     }
                 //echo "home image uploaded";
                 // foreach($_FILES['image']['tmp_name'] as $key => $value){
                 //     $imageName = basename($_FILES['image']['name'][$key]);
@@ -81,11 +83,10 @@ if(isset($_POST['edit_listing'])){
                 //     }
                 // }
 
-            } else{
-                echo "home image did not upload";
-            }
+        } else{
+            echo "home image did not upload";
         }
-    }
+        }
 if (isset($_POST['delete_listing'])){ 
     $listing_id = $_POST['listing_id'];
     ?>
