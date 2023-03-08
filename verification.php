@@ -111,7 +111,7 @@ else
         <form action = "" method = "POST" autocomplete="">
             <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
-                    <div class="col-3 label">
+                    <div class="row justify-content-center">
                         <h4 class="listing_desc form-control text-center">Realtor Email: </h4>
                     </div>
                     <div class="col-9">
