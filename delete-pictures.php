@@ -32,15 +32,22 @@ $image_query = mysqli_query($conn, $sql);
         <?php } ?>
     </div>
     <div class="container-fluid">
-        <div class="row justify-content-center">
+        
             <?php
             if (mysqli_num_rows($image_query) > 0 ){
+                $i = 0; 
                 while ($row = mysqli_fetch_assoc($image_query)){ 
                     $image = $row['image_file'];
+                    $i += 1; 
                     ?>
-                    <div class = "col-sm-3">
-                        <h3><?php echo $row['image_file'];?></h4>
-                        <img class = "img-fluid delete_image" src ="<?php echo 'uploads/'.$image;?>"/>
+                    <div class="row justify-content-center">
+                        <div class = "col-sm-1">
+                            <input type = "checkbox" id ="<?php echo $i;?>" name = "delete_images[]" value = "<?php $image;?>" />
+                        </div>
+                        <div class = "col-sm-3">
+                            <h3><?php echo $row['image_file'];?></h4>
+                            <img class = "img-fluid delete_image" src ="<?php echo 'uploads/'.$image;?>"/>
+                        </div>
                     </div>
             <?php
                 }
