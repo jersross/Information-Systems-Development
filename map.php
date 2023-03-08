@@ -57,7 +57,7 @@ require_once "config.php";
                         $home_picture = $fetch_img["home_image"];
                     }
                     $upload = "uploads/$home_picture";
-                    $image_style="height:200px; width:200px; justify-content:center;";
+                    $image_style="height:200px; width:auto; justify-content:center;";
                     //$url = $data['url'];
                     $listing_id = $data['id'];
                     $url = "individual-listing.php?name=".$listing_id;
