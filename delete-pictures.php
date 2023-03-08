@@ -71,16 +71,19 @@ $image_query = mysqli_query($conn, $sql);
 
 <?php
 if (isset($_POST['delete_pictures'])){
-    foreach($_POST['delete_images']['tmp_name'] as $key){
-        $image_file = $_POST['delete_images']['tmp_name'][$key]; 
-        $delete_sql = "DELETE FROM listing_image WHERE image_file = '$image_File'";
-        $img_query = mysqli_query($conn, $delete_sql); 
-        if(mysqli_num_rows($img_query)>0){
-            echo "Image: ".$image_file."has been deleted.";
-        }else{
-            echo "Image: ".$image_file."has not been deleted.";
-        }
-    }
+    // foreach($_POST['delete_images']['tmp_name'] as $key){
+    //     $image_file = $_POST['delete_images']['tmp_name'][$key]; 
+    //     $delete_sql = "DELETE FROM listing_image WHERE image_file = '$image_File'";
+    //     $img_query = mysqli_query($conn, $delete_sql); 
+    //     if(mysqli_num_rows($img_query)>0){
+    //         echo "Image: ".$image_file."has been deleted.";
+    //     }else{
+    //         echo "Image: ".$image_file."has not been deleted.";
+    //     }
+    
+    // }
+    $sql = "DELETE FROM listing_image WHERE image_file in ";
+    $sql .= "('".implode("','",array_values($_POST['delete_images']))."')";
 }
 
 ?>
