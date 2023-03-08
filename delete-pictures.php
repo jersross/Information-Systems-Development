@@ -32,7 +32,7 @@ $image_query = mysqli_query($conn, $sql);
         <?php } ?>
     </div>
     <div class="container-fluid">
-        
+        <form action = "" method = "POST" autocomplete = "">
             <?php
             if (mysqli_num_rows($image_query) > 0 ){
                 $i = 0; 
@@ -44,7 +44,7 @@ $image_query = mysqli_query($conn, $sql);
                         <div class = "col-sm-1">
                             <input type = "checkbox" id ="<?php echo $i;?>" name = "delete_images[]" value = "<?php $image;?>" />
                         </div>
-                        <div class = "col-sm-3">
+                        <div class = "col-sm-3 form">
                             <h3><?php echo $row['image_file'];?></h4>
                             <img class = "img-fluid delete_image" src ="<?php echo 'uploads/'.$image;?>"/>
                         </div>
@@ -60,6 +60,7 @@ $image_query = mysqli_query($conn, $sql);
             <?php
             }
         ?>
+        </form>
 
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
@@ -69,8 +70,8 @@ $image_query = mysqli_query($conn, $sql);
 </html>
 
 <?php
-if (isset($_REQUEST['delete_pictures'])){
-    foreach($_REQUEST['delete_images']['tmp_name'] as $key){
+if (isset($_POST['delete_pictures'])){
+    foreach($_POST['delete_images']['tmp_name'] as $key){
         $image_file = $_REQUEST['delete_images']['tmp_name']; 
         $delete_sql = "DELETE FROM listing_image WHERE image_file = '$image_File'";
         $img_query = mysqli_query($conn, $delete_sql); 
