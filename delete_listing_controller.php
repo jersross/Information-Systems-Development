@@ -13,6 +13,6 @@ if (isset($_POST['delete_listing'])){
     }
 }else{
     $listing_id = $_POST['listing_id'];
-    header("Location: individual-listing.php?name=".$listing_id)
+    header("Location: individual-listing.php?name=".$listing_id); 
 }
 ?>
