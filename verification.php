@@ -61,12 +61,12 @@ function activate_user(int $main_realtor_id)
 }
 if (isset($main_fetch_realtor)){
     generate_activation_code();
-    "SELECT active from realtor WHERE active=== 0";
-    $activation_code = $_POST['activation_code'];
+    $sql2 = "SELECT active from realtor WHERE active === 0";
+    $query2 = mysqli_query($conn, $sql2);
+    if ($query2){
     "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
     send_activation_email($user_email, $activation_code);
-    
-
+    }
 }
  
 // test
