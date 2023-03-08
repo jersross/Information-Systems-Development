@@ -340,7 +340,7 @@ a.form-control.button .h4 {
     padding: 0px;
     color:#990000;
 }
-.col-4.form-control.button{
+form .row.row.justify-content-center .col-4.form-control.button{
     color: #990000;
     padding: 0px;
     margin-top: auto;
