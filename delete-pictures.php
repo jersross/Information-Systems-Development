@@ -32,7 +32,7 @@ $image_query = mysqli_query($conn, $sql);
         <?php } ?>
     </div>
     <div class="container-fluid">
-        
+        <form action = "" method = "POST" autocomplete = "">
             <?php
             if (mysqli_num_rows($image_query) > 0 ){
                 $i = 0; 
@@ -40,7 +40,7 @@ $image_query = mysqli_query($conn, $sql);
                     $image = $row['image_file'];
                     $i += 1; 
                     ?>
-                    <div class="row justify-content-center">
+                    <div class="row form justify-content-center">
                         <div class = "col-sm-1">
                             <input type = "checkbox" id ="<?php echo $i;?>" name = "delete_images[]" value = "<?php $image;?>" />
                         </div>
@@ -60,6 +60,7 @@ $image_query = mysqli_query($conn, $sql);
             <?php
             }
         ?>
+        </form>
 
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
