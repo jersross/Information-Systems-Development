@@ -4,8 +4,6 @@ require_once "config.php";
 $listing_id = $_GET['name'];
 $sql = "SELECT * FROM listing WHERE id = '$listing_id'";
 $result = mysqli_query($conn, $sql);
-$image_grab = "SELECT * from listing_image WHERE listingid = '$listing_id";
-$image_query = mysqli_query($conn, $image_grab);
 //setting listing variables
 if ($result){
     $fetch = mysqli_fetch_assoc($result);
@@ -45,22 +43,14 @@ if ($result){
         </div>
     </div>
     <div class="container-fluid">
-        <div class="row">
-            <?php
-            if (mysqli_num_rows($image_query) > 0 ){
-                while ($row = mysqli_fetch_assoc($image_query)){ 
-                    $image = $row['image_file'];
-                    ?>
-                    <div class = "col-sm-3">
-                        <h3><?php echo $row['image_file'];?></h4>
-                        <img src ="<?php echo 'uploads/'.$image;?>"/>
-                    </div>
-            <?php
-                }
-            }
-
-
-        ?>
+        <form action = "delete_listing_controller.php" method="POST" autocomplete = "">
+            <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
+            <div class = "row justify-content-center mt-4">
+                <div class = "col-9 form">
+                    <input class="form-control button" type = "submit" name="delete_listing" value="Delete this listing">
+                </div>
+            </div>
+        </form>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
