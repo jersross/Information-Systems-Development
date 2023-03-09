@@ -98,18 +98,19 @@ else
     <div class = "container-fluid mt-5">
         <div class = "row justify-content-right">
             <div class="col-2 form">
-                <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image">
-                </div>
+                <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
             </div>
+
             <div class="col-4 offset-sm-2 form">
                 <div class="welcome"><?php echo "<h1 class='text-center'> Welcome ".$user_full_name."</h1>";?></div>
-                </div>
             </div>
+        </div>
         <div class = "row justify-content-center mt-4">
             <div class = "col-8 form">
                 <div class= "heading"><h3 class="text-center">Finish Creating Your Realtor Profile!</h3></div>
             </div>
         </div>
+
         <form action = "" method = "POST" autocomplete="">
             <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
@@ -118,7 +119,6 @@ else
                     </div>
                     <div class="col-9">
                         <input class="form-control"><?php echo $user_email; ?></div>
-                    </div>
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-3 label">
