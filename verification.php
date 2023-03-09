@@ -11,7 +11,6 @@ $user_profile = $_SESSION['profile_url'];
 //    header("login-user.php");
 //}
 // turning session into variables
-<<<<<<< HEAD
 // if (isset($_SESSION['user_token'])){
 //     $user_full_name = $_SESSION['user_full_name'];
 //     $user_fname = $_SESSION['user_fname'];
@@ -29,46 +28,46 @@ $user_profile = $_SESSION['profile_url'];
 //     $user_picture = '';
 //     $user_oauth = '';
 // }
-function generate_activation_code()
-{
-    return bin2hex(random_bytes(16));
-}
-$activation_code = generate_activation_code();
+// function generate_activation_code()
+// {
+//     return bin2hex(random_bytes(16));
+// }
+// $activation_code = generate_activation_code();
 
 
-function send_activation_email($user_email, $activation_code)
-{
-    // create the activation link
-    $activation_link = APP_URL . "/verficiation.php?email=$user_email&activation_code=$activation_code";
+// function send_activation_email($user_email, $activation_code)
+// {
+//     // create the activation link
+//     $activation_link = APP_URL . "/verficiation.php?email=$user_email&activation_code=$activation_code";
 
-    // set email subject & body
-    $subject = 'Please activate your account';
-    $message = <<<MESSAGE
-            Hi,
-            Please click the following link to activate your account:
-            $activation_link
-            MESSAGE;
-    // email header
-    $header = "From:" . SENDER_EMAIL_ADDRESS;
+//     // set email subject & body
+//     $subject = 'Please activate your account';
+//     $message = <<<MESSAGE
+//             Hi,
+//             Please click the following link to activate your account:
+//             $activation_link
+//             MESSAGE;
+//     // email header
+//     $header = "From:" . SENDER_EMAIL_ADDRESS;
 
-    // send the email
-    mail($user_email, $subject, nl2br($message), $header);
+//     // send the email
+//     mail($user_email, $subject, nl2br($message), $header);
 
-}
-function activate_user(int $main_realtor_id)
-{
-    $sql = 'UPDATE realtor
-            SET active = 1,
-            WHERE userid=userid';
-}
-if (isset($main_fetch_realtor)){
-    generate_activation_code();
-    "SELECT active from realtor WHERE active=== 0";
-    "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
-    send_activation_email($user_email, $activation_code);
+// }
+// function activate_user(int $main_realtor_id)
+// {
+//     $sql = 'UPDATE realtor
+//             SET active = 1,
+//             WHERE userid=userid';
+// }
+// if (isset($main_fetch_realtor)){
+//     generate_activation_code();
+//     "SELECT active from realtor WHERE active=== 0";
+//     "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
+//     send_activation_email($user_email, $activation_code);
     
 
-}
+// }
  
 // test
 /* $sql_active = "SELECT * FROM user WHERE email='$user_email'"; 
@@ -91,66 +90,6 @@ if ($query2){
 
 } */
 
-=======
-
-if (isset($_SESSION['user_token']))
-{
-    $user_full_name = $_SESSION['user_full_name'];
-    $user_fname = $_SESSION['user_fname'];
-    $user_lname = $_SESSION['user_lname'];
-    $user_email = $_SESSION['user_email'];
-    $user_verify = $_SESSION['user_verify'];
-    $user_picture = $_SESSION['user_picture'];
-    $user_oauth = $_SESSION['user_token'];
-    $profile_url = $_SESSION['profile_url'];
-    $main_sql = "SELECT * FROM user WHERE email='$user_email'";
-    $user_result1 = mysqli_query($conn, $main_sql);
-    if (mysqli_num_rows($user_result1)>0){
-        $fetch_Users1 = mysqli_fetch_assoc($user_result1);
-        //setting extra user variables, then the logic will set realtor variables if the user is a realtor
-        $MAIN_userid = $fetch_Users1['id']; 
-        $MAIN_usertype = $fetch_Users1['user_type']; 
-        if ($MAIN_usertype == "REALTOR"){
-            $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
-            $realtor_result1 = mysqli_query($conn, $SQL);
-            if(mysqli_num_rows($realtor_result1)>0){
-                //setting assoc variable
-                //to test if user is realtor, call (if(isset($main_realtor_id))){logic}.... this will test if the realtor id is assigned.
-                //meaining, if the realtorid variable is not assigned, the user is not a realtor. 
-                $main_fetch_realtor = mysqli_fetch_assoc($realtor_result1);
-                //setting realtor variables
-                $main_realtor_id = $main_fetch_realtor['userid'];  
-                $main_realtor_address1 = $main_fetch_realtor['p_address'];
-                $main_realtor_address2 = $main_fetch_realtor['s_address'];
-                $main_realtor_city = $main_fetch_realtor['city'];
-                $main_realtor_state = $main_fetch_realtor['state'];
-                $main_realtor_phone = $main_fetch_realtor['phone'];
-                $main_realtor_company = $main_fetch_realtor['company'];
-                // setting additional realtor variables
-                $main_realtor_active = $main_fetch_realtor['active'];
-                $main_realtor_code = $main_fetch_realtor['activation_code'];
-                // $activation_code = generate_activation_code();
-                // send_activation_email($user_email, $activation_code);
-                // $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
-                // $result = mysqli_query($conn,$sql);
-                // if ($result){
-                //     echo "Code has been sent to email";
-                // }
-            }
-        }
-    }
-}
-else
-{
-    $user_full_name = 'full name';
-    $user_fname = 'first name';
-    $user_lname = 'last name';
-    $user_email = 'email ';
-    $user_verify = '';
-    $user_picture = '';
-    $user_oauth = '';
-}
->>>>>>> d9dc3fe9c3ca6c69b1a7c6dc32f42a744599931e
 ?>
 
 <!DOCTYPE html>

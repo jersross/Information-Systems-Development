@@ -41,14 +41,19 @@ if (isset($_POST['edit_home_image'])){
             echo "image saved successfully";
             echo '<scipt> alert ("listing images uploaded successfully!")</script>';
             echo '<script>window.location.href="individual-listing.php?name='.$listing_id.'";</script>';
+        } else {
+            echo "This image type is not allowed"; 
+            header ("Location: individual-listing.php?name=".$listing_id);
         }
-}
+    } else{
+        echo "This image type is not allowed"; 
+        header ("Location: individual-listing.php?name=".$listing_id);
+    }
 }
 if (isset($_POST['nevermind'])){
     $listing_id = $_POST['listing_id'];
     header("Location: individual-listing.php?name=".$listing_id);
 }
-
 
 
 if(isset($_POST['add_images'])){
@@ -84,11 +89,12 @@ if(isset($_POST['add_images'])){
                         echo '<script>window.location.href="realtor-profile.php";</script>';
                     }else{
                         echo "error in saving multiple images";
+                        header ("Location: individual-listing.php?name=".$listing_id);
                     }
-
                 }
             } else{
-                echo "home image did not upload";
+                echo "Image type not allowed";
+                header ("Location: individual-listing.php?name=".$listing_id);
             }
     }
 }
@@ -97,7 +103,5 @@ if (isset($_POST['nevermind'])){
     $listing_id = $_POST['listing_id'];
     header("Location: individual-listing.php".$listing_id);
 }
-
-
 
 ?>
