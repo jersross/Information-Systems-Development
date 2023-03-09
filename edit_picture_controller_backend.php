@@ -34,7 +34,7 @@ if (isset($_POST['edit_home_image'])){
         $move_home = move_uploaded_file($home_tmp, $home_FilePath);
         //changing file permissions below
         $change_permission1 = 'uploads/'.$home_img;
-        chmod($change_permission1, 0477);
+        chmod($change_permission1, 755);
         $sql_home = "UPDATE listing_image SET home_image = '$home_img' WHERE listingid = '$listing_id'"; 
         $home_query = mysqli_query($conn, $sql_home);
         if ($home_query){
@@ -80,7 +80,7 @@ if(isset($_POST['add_images'])){
                     $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
                     //changing permisions after database insert
                     $change_permission = 'uploads/'.$imageName;
-                    chmod($change_permission, 0744);
+                    chmod($change_permission, 755);
                     echo "chmod works ";
                     $query = mysqli_query($conn, $sql);
                     if ($query){
