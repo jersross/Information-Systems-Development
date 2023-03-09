@@ -29,7 +29,7 @@ require_once "config.php";
     </div>
     <div class="container form justify-content-center">
                 <div class="d-flex flex-row">
-                    <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">Apartment Name</h1></div></div>
+                    <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">The Avenue on College</h1></div></div>
                     <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
                 </div>
                 <div class="row justify-content-center">
@@ -40,17 +40,22 @@ require_once "config.php";
                         <div class="col-6 ml-4">
                             <div class = "row">
                                 <div class="form-control d-flex">
-                                    <h1 class="text-center">$1800-3400</h1>
+                                    <h1 class="text-center">$1000 per month</h1>
                                 </div>
                             </div>
                             <div class = "row">
                                 <div class="form-control d-flex">
-                                    <h4 class="text-center">2 Beds</h4>
+                                    <h4 class="text-center">Bedrooms : 3    Bathrooms: 3</h4>
                                 </div>
                             </div>
                             <div class = "row">
                                 <div class="form-control d-flex">
-                                    <p class="text-center">Description of apartment goes here/ maybe description of company testing to see if this adds a new line or not</p>
+                                    <p class="text-center">The Avenue on College is an on-campus apartment option for students. </p>
+                                </div>
+                            </div>
+                            <div class = "row">
+                                <div class="form-control d-flex">
+                                    <a href="https://cgi.luddy.indiana.edu/~team38/individual-listing.php?name=1">View this listing!</a>
                                 </div>
                             </div>
                         </div>
