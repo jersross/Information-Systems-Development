@@ -184,9 +184,10 @@ else
             $fetch_assoc =mysqli_fetch_assoc($realtor_result2);
             $userid = $fetch_assoc['id'];
             echo $userid;  
-            $activation_code = generate_activation_code();
+            // $main_realtor_code = $main_fetch_realtor['activation_code'];
+            // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
-            $sql = "INSERT INTO realtor (activation_code) VALUES ('Test')";
+            $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
             $result = mysqli_query($conn,$sql);
         }
     }
