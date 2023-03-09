@@ -351,7 +351,7 @@ a.form-control.button .h4 {
 .col-4.form-group input.form-control.button:hover{
     background: lightgray;
 }
-a .col-1.p-2.form-control img.img-fluid {
+a .col-1 img.img-fluid {
     min-width: 100%;
     min-height: 100%;
 }
