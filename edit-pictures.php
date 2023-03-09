@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
 require_once "config.php";
+$listing_id = $_GET['name'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
