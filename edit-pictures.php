@@ -38,17 +38,17 @@ $listing_id = $_GET['name'];
                 <div class ="col-5 form">
                     <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
                     <div class = "row justify-content-center mt-2">
-                        <div class = "col-5">
+                        <div class = "col-12">
                             <input class="form-control button" type = "submit" name="edit_home" value="Edit Home Picture">
                         </div>
                     </div>
                     <div class = "row justify-content-center mt-2">
-                        <div class = "col-5">
+                        <div class = "col-12">
                             <input class="form-control button" type = "submit" name="delete_pictures" value="Delete Pictures">
                         </div>
                     </div>
                     <div class = "row justify-content-center mt-2">
-                        <div class = "col-5">
+                        <div class = "col-12">
                             <input class="form-control button" type = "submit" name="add_pictures" value="Add More Pictures">
                             <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
                         </div>
