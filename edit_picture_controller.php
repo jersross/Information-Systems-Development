@@ -265,6 +265,7 @@ if(isset($_POST['add_images'])){
     $home_img_query = mysqli_query($conn, $home_sql);
     if ($home_img_query){
         $fetch_home = mysqli_fetch_assoc($home_img_query);
+        $home_img = $fetch_home['home_image'];
     //allowed  picture types
         $extension = array('jpeg','jpg','png','pdf');
         foreach($_FILES['image']['tmp_name'] as $key => $value){
