@@ -220,11 +220,11 @@ if (isset($_POST['add_pictures'])){
         </div>
         <div class = "container-fluid mt-5">
             <div class ="row justify-content-center mt-4">
-                <div class = "col-8 form">
+                <div class = "col-5  form">
                     <div class="heading"><h3 class="text-center">Add More Pictures To Your Listing!</h3></div>
                 </div>
             </div>
-            <div class="row justify-content-center">
+            <div class="row justify-content-center mt-3">
                 <div class = "col-5 form">
                     <form action = "" method = "POST" autocomplete = "" enctype="multipart/form-data">
                         <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
