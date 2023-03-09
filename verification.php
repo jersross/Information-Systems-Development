@@ -1,7 +1,6 @@
 <?php
 require_once "user_data.php";
 require_once "config.php";
-require_once "login-controller.php";
 const APP_URL = 'https://cgi.luddy.indiana.edu/~team38';
 const SENDER_EMAIL_ADDRESS = 'no-reply@email.com';
 
@@ -10,23 +9,23 @@ const SENDER_EMAIL_ADDRESS = 'no-reply@email.com';
 //    header("login-user.php");
 //}
 // turning session into variables
-if (isset($_SESSION['user_token'])){
-    $user_full_name = $_SESSION['user_full_name'];
-    $user_fname = $_SESSION['user_fname'];
-    $user_lname = $_SESSION['user_lname'];
-    $user_email = $_SESSION['user_email'];
-    $user_verify = $_SESSION['user_verify'];
-    $user_picture = $_SESSION['user_picture'];
-    $user_oauth = $_SESSION['user_token'];
-}else{
-    $user_full_name = 'full name';
-    $user_fname = 'first name';
-    $user_lname = 'last name';
-    $user_email = 'email ';
-    $user_verify = '';
-    $user_picture = '';
-    $user_oauth = '';
-}
+// if (isset($_SESSION['user_token'])){
+//     $user_full_name = $_SESSION['user_full_name'];
+//     $user_fname = $_SESSION['user_fname'];
+//     $user_lname = $_SESSION['user_lname'];
+//     $user_email = $_SESSION['user_email'];
+//     $user_verify = $_SESSION['user_verify'];
+//     $user_picture = $_SESSION['user_picture'];
+//     $user_oauth = $_SESSION['user_token'];
+// }else{
+//     $user_full_name = 'full name';
+//     $user_fname = 'first name';
+//     $user_lname = 'last name';
+//     $user_email = 'email ';
+//     $user_verify = '';
+//     $user_picture = '';
+//     $user_oauth = '';
+// }
 function generate_activation_code()
 {
     return bin2hex(random_bytes(16));
