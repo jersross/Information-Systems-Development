@@ -165,6 +165,7 @@ if (isset($_POST['edit_home'])){
 
 <?php
 if (isset($_POST['edit_home_image'])){
+    echo "post works"
     $listing_id = $_POST['listing_id'];
     $uploadFolder = 'uploads/';
     //allowed  picture types
