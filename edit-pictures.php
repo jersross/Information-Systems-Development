@@ -33,6 +33,7 @@ $listing_id = $_GET['name'];
         <div class="row justify-content-center mt-4">
             <div class = "col-5 form"><div class="heading"><h3 class="text-center">What would you like to do?</h3></div></div>
         </div>
+        <div class = "row justify-content-center">
             <form action = "edit_picture_controller.php" method="POST" autocomplete = "">
                 <div class ="col-5 form">
                     <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
@@ -54,6 +55,7 @@ $listing_id = $_GET['name'];
                     </div>
                 </div>
             </form>
+        </div>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
