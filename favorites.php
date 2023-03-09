@@ -28,7 +28,7 @@ require_once "config.php";
         <?php } ?>
     </div>
     <?php
-                $sql_listings = "SELECT * FROM listing WHERE listingid = 1"; 
+                $sql_listings = "SELECT * FROM listing WHERE listingid = '1'"; 
                 $listing_query = mysqli_query($conn, $sql_listings);
                 if (mysqli_num_rows($listing_query)>0 ){
                     while($row = mysqli_fetch_assoc($listing_query)){
