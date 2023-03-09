@@ -130,7 +130,7 @@ if (isset($_POST['edit_home'])){
         <div class = "container-fluid mt-5">
             <div class ="row justify-content-center mt-4">
                 <div class = "col-8 form">
-                    <div class="heading"><h3 class="text-center">Edit your listing's home picture</h3></div>
+                    <div class="heading"><h3 class="text-center">Edit Your Listing's Home Picture</h3></div>
                 </div>
             </div>
             <form action = "" method = "POST" autocomplete = "" enctype="multipart/form-data">
@@ -145,7 +145,7 @@ if (isset($_POST['edit_home'])){
                 </div>
                 <div class = "row  justify-content-center">
                 <div class="col-9 form-group">
-                    <input class="form-control button" type = "submit" name="edit_home_image" Value="Add the listing!">
+                    <input class="form-control button" type = "submit" name="edit_home_image" Value="Change Home Picture!">
                 </div>
                 <div class="col-9 form-group">
                     <input class="form-control button" type = "submit" name="nevermind" Value="Go back">
@@ -186,11 +186,116 @@ if (isset($_POST['edit_home_image'])){
 }
 if (isset($_POST['nevermind'])){
     $listing_id = $_POST['listing_id'];
-    header("Location: individual-listing.php?name=$listing_id");
+    header("Location: individual-listing.php?name=".$listing_id);
 }
 }
 if (isset($_POST['add_pictures'])){
     $listing_id = $_POST['listing_id'];
+    ?>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href = "css/styles.css"> 
+        <link rel="stylesheet" href = "https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+        <title>B-Town Student Housing Home Page</title>
+    </head>
+    <body class="body">
+        <div class="navbar">
+            <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
+            <a class="btn btn" href="home.php"> Home </a>
+            <a class = "btn btn" href= "map.php">Map </a>
+            <a class = "btn active" href = "add_listing.php">Add a Listing!</a>
+            <?php 
+                if (!isset($_SESSION['user_token'])){
+            ?>
+                <a class = "btn btn" href = "login-user.php">Sign-in</a>
+            <?php } else { ?>
+                <a class = "btn btn" href= "favorites.php">Favorites </a>
+                <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
+                <a class = "btn btn" href = "logout-user.php">Logout </a> 
+            <?php } ?>
+        </div>
+        <div class = "container-fluid mt-5">
+            <div class ="row justify-content-center mt-4">
+                <div class = "col-8 form">
+                    <div class="heading"><h3 class="text-center">Add More Pictures To Your Listing!</h3></div>
+                </div>
+            </div>
+            <form action = "" method = "POST" autocomplete = "" enctype="multipart/form-data">
+                <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
+                <div class = "row  justify-content-center">
+                    <div class="col-3 label">
+                        <h4 class="listing_desc form-control text-center">Add Images</h4>
+                    </div>
+                    <div class="col-9 form-group">
+                        <input class="form-control button" type = "file" multiple name="image[]" required>
+                    </div>
+                </div>
+                <div class = "row  justify-content-center">
+                <div class="col-9 form-group">
+                    <input class="form-control button" type = "submit" name="add_images" Value="Add Pictures!!">
+                </div>
+                <div class="col-9 form-group">
+                    <input class="form-control button" type = "submit" name="nevermind" Value="Go Back">
+                </div>
+            </div>
+            </form>
+        </div>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+</body>
+</html>
+
+<?php
+if(isset($_POST['add_images'])){
+    $listing_id = $_POST['listing_id'];
+    $uploadFolder = 'uploads/';
+    $home_sql = "SELECT * from listing_image WHERE listindid = '$listing_id'";
+    $home_img_query = mysqli_query($conn, $home_sql);
+    if ($home_img_query){
+        $fetch_home = mysqli_fetch_assoc($home_img_query);
+    //allowed  picture types
+        $extension = array('jpeg','jpg','png','pdf');
+        foreach($_FILES['image']['tmp_name'] as $key => $value){
+            $imageName = basename($_FILES['image']['name'][$key]);
+            //echo $imageName;
+            $imageTmpName = $_FILES['image']['tmp_name'][$key];
+            $imgs_FilePath = $uploadFolder.$imageName;
+            $img_type = pathinfo($imgs_FilePath, PATHINFO_EXTENSION);
+            if (in_array($img_type, $extension)){
+                $result = move_uploaded_file($imageTmpName, $imgs_FilePath);
+                //echo "result not working";
+                if ($result){
+                    echo "move_uploaded_file success";
+                    $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
+                    //changing permisions after database insert
+                    $change_permission = 'uploads/'.$imageName;
+                    chmod($change_permission, 0744);
+                    echo "chmod works ";
+                    $query = mysqli_query($conn, $sql);
+                    if ($query){
+                        echo "image saved successfully";
+                        echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+                        echo '<script>window.location.href="realtor-profile.php";</script>';
+                    }else{
+                        echo "error in saving multiple images";
+                    }
+
+                }
+            } else{
+                echo "home image did not upload";
+            }
+    }
+}
+}
+if (isset($_POST['nevermind'])){
+    $listing_id = $_POST['listing_id'];
+    header("Location: individual-listing.php".$listing_id);
 }
 
+}
 ?>
