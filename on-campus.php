@@ -17,7 +17,7 @@ require_once "config.php";
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
-        <a class = "btn active" href = "all_listings.php">All Listings</a>
+        <a class = "btn active" href = "all_listings.php">On-Campus Listings</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
@@ -145,7 +145,7 @@ require_once "config.php";
                                 <div class="row justify-content-center">
                                     <div class="col-5 mr-4 align-left">
                                         <!-- Changed name to image below -->
-                                        <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></a></div>
+                                        <a href="individual-listing.php?name=<?php echo $listing_id;?>"><div class="form-control d-flex"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></div></a>
                                     </div>
                                     <div class="col-6 ml-5">
                                         <div class = "row">
