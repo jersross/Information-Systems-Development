@@ -142,7 +142,7 @@ if (isset($_POST['edit_home'])){
                                 <h4 class="listing_desc form-control text-center">Change Home Image</h4>
                             </div>
                             <div class="col-9 form-group">
-                                <input class="form-control button" type = "file" name="home_image" required>
+                                <input class="form-control button" type = "file" name="home_image[]" required>
                             </div>
                         </div>
                         <div class = "row  justify-content-center">
@@ -176,7 +176,7 @@ if (isset($_POST['edit_home_image'])){
     if (in_array($home_type, $extension)){
         $move_home = move_uploaded_file($home_tmp, $home_FilePath);
         //changing file permissions below
-        $change_permission1 = 'uploads/'.$homeimg;
+        $change_permission1 = 'uploads/'.$home_img;
         chmod($change_permission1, 0477);
         $sql_home = "UPDATE listing_image SET home_image = '$home_img' WHERE listingid = '$listing_id'"; 
         $home_query = mysqli_query($conn, $sql_home);
@@ -265,6 +265,7 @@ if(isset($_POST['add_images'])){
     $home_img_query = mysqli_query($conn, $home_sql);
     if ($home_img_query){
         $fetch_home = mysqli_fetch_assoc($home_img_query);
+        $home_img = $fetch_home['home_image'];
     //allowed  picture types
         $extension = array('jpeg','jpg','png','pdf');
         foreach($_FILES['image']['tmp_name'] as $key => $value){
