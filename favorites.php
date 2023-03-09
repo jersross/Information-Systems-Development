@@ -35,7 +35,7 @@ require_once "config.php";
                 <div class="row justify-content-center">
                     <div class="row">
                         <div class="col-5 ml-3">
-                            <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
+                            <div class="form-control d-flex"><img class="img-fluid" src="images/avenue.jpeg"></div>
                         </div>
                         <div class="col-6 ml-4">
                             <div class = "row">
