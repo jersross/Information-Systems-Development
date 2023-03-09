@@ -40,6 +40,7 @@ if (isset($_SESSION['user_token'])){
 <body class= "body">
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
+        <a class = "btn btn" href= "home.php">Home</a>
         <a class = "btn btn" href= "map.php">Map</a>
         <a class = "btn active" href= "contact-form.php">Contact Form</a>
         <?php 
