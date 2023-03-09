@@ -218,32 +218,34 @@ if (isset($_POST['add_pictures'])){
                 <a class = "btn btn" href = "logout-user.php">Logout </a> 
             <?php } ?>
         </div>
-        <div class = "container-fluid justify-content-center mt-5">
+        <div class = "container-fluid mt-5">
             <div class ="row justify-content-center mt-4">
                 <div class = "col-8 form">
                     <div class="heading"><h3 class="text-center">Add More Pictures To Your Listing!</h3></div>
                 </div>
             </div>
-            <div class = "col-5 form">
-                <form action = "" method = "POST" autocomplete = "" enctype="multipart/form-data">
-                    <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
-                    <div class = "row  justify-content-center">
-                        <div class="col-3 label">
-                            <h4 class="listing_desc form-control text-center">Add Images</h4>
+            <div class="row justify-content-center">
+                <div class = "col-5 form">
+                    <form action = "" method = "POST" autocomplete = "" enctype="multipart/form-data">
+                        <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
+                        <div class = "row  justify-content-center">
+                            <div class="col-3 label">
+                                <h4 class="listing_desc form-control text-center">Add Images</h4>
+                            </div>
+                            <div class="col-9 form-group">
+                                <input class="form-control button" type = "file" multiple name="image[]" required>
+                            </div>
+                        </div>
+                        <div class = "row  justify-content-center">
+                        <div class="col-9 form-group">
+                            <input class="form-control button" type = "submit" name="add_images" Value="Add Pictures!!">
                         </div>
                         <div class="col-9 form-group">
-                            <input class="form-control button" type = "file" multiple name="image[]" required>
+                            <input class="form-control button" type = "submit" name="nevermind" Value="Go Back">
                         </div>
                     </div>
-                    <div class = "row  justify-content-center">
-                    <div class="col-9 form-group">
-                        <input class="form-control button" type = "submit" name="add_images" Value="Add Pictures!!">
-                    </div>
-                    <div class="col-9 form-group">
-                        <input class="form-control button" type = "submit" name="nevermind" Value="Go Back">
-                    </div>
+                    </form>
                 </div>
-                </form>
             </div>
         </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
