@@ -4,7 +4,6 @@ require_once "config.php";
 require_once "login-controller.php";
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
-// const SENDER_EMAIL_ADDRESS = $user_email;
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");
@@ -42,7 +41,6 @@ if (isset($_SESSION['user_token'])){
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map</a>
-        <a class = "btn btn" href= "create-profile.php">Profile Creation</a>
         <a class = "btn active" href= "contact-form.php">Contact Form</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
@@ -100,21 +98,18 @@ if (isset($_SESSION['user_token'])){
             </div>
         </form>
         <?php
-        //   function send_activation_email($user_email,$user_fname)
+        //   function send_activation_email($user_email)
         //   {
         //       // set email subject & body
         //       $subject = 'Student wants to contact you!';
         //       $message = <<<MESSAGE
         //               Hi!
-        //               $user_fname
+        //               $user_email
         //               sent you a contact form!
         //               MESSAGE;
         //       // email header
-        //       $header = "From:" . SENDER_EMAIL_ADDRESS;
+        //       $header = "From:" . $user_email;
       
-        //       generate_activation_code();
-        //       //send_activation_email('user_email', 'activation_code');
-        //       // send the email
         //       mail($user_email, $subject, nl2br($message), $header);
         //   }
             if(isset($_POST['submit_email'])) {
@@ -122,8 +117,8 @@ if (isset($_SESSION['user_token'])){
                 $form_message = $_POST['contact_message'];
                 $subject = 'Student wants to contact you!';
                 // email header
-                $header = "From:" . SENDER_EMAIL_ADDRESS;
-              mail($user_email & $form_email, $subject, ($form_message), $header);
+                $header = "From:" . $user_email;
+              mail($form_email, $subject, $form_message, $header);
             }
         ?>
     </div>
