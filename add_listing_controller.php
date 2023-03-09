@@ -65,37 +65,44 @@ if(isset($_POST['submit_listing'])){
             $home_type = pathinfo($home_FilePath, PATHINFO_EXTENSION);
             if (in_array($home_type, $extension)){
                 $move_home = move_uploaded_file($home_tmp, $home_FilePath);
-                //changing file permissions below
-                $change_permission1 = 'uploads/'.$home_img;
-                chmod($change_permission1, 0477);
-                //echo "home image uploaded";
-                foreach($_FILES['image']['tmp_name'] as $key => $value){
-                    $imageName = basename($_FILES['image']['name'][$key]);
-                    //echo $imageName;
-                    $imageTmpName = $_FILES['image']['tmp_name'][$key];
-                    $imgs_FilePath = $uploadFolder.$imageName;
-                    $result = move_uploaded_file($imageTmpName, $imgs_FilePath);
-                    //echo "result not working";
-                    if ($result){
-                        echo "move_uploaded_file success";
-                        $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
-                        //changing permisions after database insert
-                        $change_permission = 'uploads/'.$imageName;
-                        chmod($change_permission, 0644);
-                        echo "chmod works ";
-                        $query = mysqli_query($conn, $sql);
-                        if ($query){
-                            echo "image saved successfully";
-                            echo '<scipt> alert ("listing images uploaded successfully!")</script>';
-                            echo '<script>window.location.href="realtor-profile.php";</script>';
-                        }else{
-                            echo "error in saving multiple images";
+                if ($move_home){
+                    //changing file permissions below
+                    $change_permission1 = 'uploads/'.$home_img;
+                    chmod($change_permission1, 0477);
+                    //echo "home image uploaded";
+                    foreach($_FILES['image']['tmp_name'] as $key => $value){
+                        $imageName = basename($_FILES['image']['name'][$key]);
+                        //echo $imageName;
+                        $imageTmpName = $_FILES['image']['tmp_name'][$key];
+                        $imgs_FilePath = $uploadFolder.$imageName;
+                        $result = move_uploaded_file($imageTmpName, $imgs_FilePath);
+                        //echo "result not working";
+                        if ($result){
+                            echo "move_uploaded_file success";
+                            $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
+                            //changing permisions after database insert
+                            $change_permission = 'uploads/'.$imageName;
+                            chmod($change_permission, 0644);
+                            echo "chmod works ";
+                            $query = mysqli_query($conn, $sql);
+                            if ($query){
+                                echo "image saved successfully";
+                                echo '<scipt> alert ("listing images uploaded successfully!")</script>';
+                                echo '<script>window.location.href="realtor-profile.php";</script>';
+                            }else{
+                                echo "error in saving multiple images";
+                                header ("Location: realtor-profile.php"); 
+                            }
+        
                         }
-    
                     }
+                } else{
+                    echo "error uploading home image!";
+                    header ("Location: realtor-profile.php");
                 }
             } else{
-                echo "home image did not upload";
+                echo "image type not allowed";
+                header ("Location: add_listings.php");
             }
         }
     }
