@@ -218,7 +218,7 @@ if (isset($_POST['add_pictures'])){
                 <a class = "btn btn" href = "logout-user.php">Logout </a> 
             <?php } ?>
         </div>
-        <div class = "container-fluid mt-5">
+        <div class = "container-fluid justify-content-center mt-5">
             <div class ="row justify-content-center mt-4">
                 <div class = "col-8 form">
                     <div class="heading"><h3 class="text-center">Add More Pictures To Your Listing!</h3></div>
