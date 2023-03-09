@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
 require_once "config.php"; 
+ini_set('display_errors', 1);
 //$listing_id = $_GET['name'];
 if (isset($_POST['delete_pictures'])){
     $listing_id = $_POST['listing_id'];
@@ -142,7 +143,7 @@ if (isset($_POST['edit_home'])){
                                 <h4 class="listing_desc form-control text-center">Change Home Image</h4>
                             </div>
                             <div class="col-9 form-group">
-                                <input class="form-control button" type = "file" name="home_image[]" required>
+                                <input class="form-control button" type = "file" name="home_image" required>
                             </div>
                         </div>
                         <div class = "row  justify-content-center">
