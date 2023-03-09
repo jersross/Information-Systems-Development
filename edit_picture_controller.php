@@ -35,7 +35,7 @@ if (isset($_POST['delete_pictures'])){
             <?php } ?>
         </div>
         <div class="container-fluid">
-            <form action = "edit_picture_controller_backend" method = "POST" autocomplete = "">
+            <form action = "edit_picture_controller_backend.php" method = "POST" autocomplete = "">
                 <?php
                 if (mysqli_num_rows($image_query) > 0 ){
                     $i = 0; 
@@ -134,7 +134,7 @@ if (isset($_POST['edit_home'])){
                     <div class="heading"><h3 class="text-center">Edit Your Listing's Home Picture</h3></div>
                 </div>
             </div>
-            <form action = "edit_picture_controller_backend" method = "POST" autocomplete = "" enctype="multipart/form-data">
+            <form action = "edit_picture_controller_backend.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
                 <div class="row justify-content-center mt-3">
                     <div class = "col-5 form">
                         <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
@@ -231,7 +231,7 @@ if (isset($_POST['add_pictures'])){
             </div>
             <div class="row justify-content-center mt-3">
                 <div class = "col-5 form">
-                    <form action = "edit_picture_controller_backend" method = "POST" autocomplete = "" enctype="multipart/form-data">
+                    <form action = "edit_picture_controller_backend.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
                         <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
                         <div class = "row  justify-content-center">
                             <div class="col-3 label">
