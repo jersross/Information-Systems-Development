@@ -94,6 +94,9 @@ if(isset($_POST['submit_listing'])){
                                 header ("Location: realtor-profile.php"); 
                             }
         
+                        }  else{
+                            echo "error uploading home image!";
+                            header ("Location: realtor-profile.php");
                         }
                     }
                 } else{
