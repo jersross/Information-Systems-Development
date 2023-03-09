@@ -30,12 +30,12 @@ require_once "config.php";
     <div class="container form justify-content-center">
                 <div class="d-flex flex-row">
                     <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center">The Avenue on College</h1></div></div>
-                    <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                    <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite1.png"></div>
                 </div>
                 <div class="row justify-content-center">
                     <div class="row">
                         <div class="col-5 ml-3">
-                            <div class="form-control d-flex"><img class="img-fluid" src="images/bloomington.jpg"></div>
+                            <div class="form-control d-flex"><img class="img-fluid" src="images/avenue.jpeg"></div>
                         </div>
                         <div class="col-6 ml-4">
                             <div class = "row">
