@@ -15,7 +15,7 @@ if (isset($_POST['delete_picture'])){
     foreach($_POST['delete_images']['tmp_name'] as $key){
         echo $key; 
     }
-    $sql1 = "UPDATE image_file SET listing_image = '' WHERE image_file in ";
+    $sql1 = "UPDATE listing_image SET image_file = '' WHERE image_file in ";
     $sql1 .= "('".implode("','",array_values($_POST['delete_images']))."')";
     mysqli_query($conn, $sql1);
 }
@@ -54,7 +54,7 @@ if (isset($_POST['nevermind'])){
 if(isset($_POST['add_images'])){
     $listing_id = $_POST['listing_id'];
     $uploadFolder = 'uploads/';
-    $home_sql = "SELECT * from listing_image WHERE listindid = '$listing_id'";
+    $home_sql = "SELECT * from listing_image WHERE listingid = '$listing_id'";
     $home_img_query = mysqli_query($conn, $home_sql);
     if ($home_img_query){
         $fetch_home = mysqli_fetch_assoc($home_img_query);
