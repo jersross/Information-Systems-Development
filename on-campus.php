@@ -125,8 +125,8 @@ require_once "config.php";
                         if (mysqli_num_rows($img_result)>0){
                             $fetch_img = mysqli_fetch_assoc($img_result);
                             $home_picture = $fetch_img["home_image"];
-                            $change_permission = 'uploads/'.$home_picture;
-                            chmod($change_permission, 0744);
+                            //$change_permission = 'uploads/'.$home_picture;
+                            //chmod($change_permission, 0744);
                         }
                         if ($realtor_email == 'btownstudenthousing@gmail.com'){ 
                         ?>
