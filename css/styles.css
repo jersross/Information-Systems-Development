@@ -336,3 +336,22 @@ pre {
     min-width: 100%;
     min-height:100%;
 }
+a.form-control.button .h4 {
+    padding: 0px;
+    color:#990000;
+}
+.col-4.form-group input.form-control.button{
+    background: #ffffff;
+    color: #990000;
+    margin-top: 3px;
+    font-weight: bold;
+    text-align:center;
+    transition: all 0.3s ease;
+}
+.col-4.form-group input.form-control.button:hover{
+    background: lightgray;
+}
+img.img-fluid {
+    min-width: 100%;
+    min-height: 100%;
+}

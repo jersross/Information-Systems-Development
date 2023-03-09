@@ -17,7 +17,7 @@ require_once "config.php";
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
         <a class = "btn btn" href= "map.php">Map </a>
         <a class="btn btn" href="home.php"> Home </a>
-        <a class = "btn active" href = "all_listings.php">All Listings</a>
+        <a class = "btn active" href = "all_listings.php">On-Campus Listings</a>
         <?php 
             if (!isset($_SESSION['user_token'])){
         ?>
@@ -31,43 +31,36 @@ require_once "config.php";
     <div class="container-fluid mt-5">
         <div class = "row justify-content-center">
             <div class="col-8 form">
-                <div class="welcome"><h1 class="text-center">All B-Town Listings</h1></div>
+                <div class="welcome"><h1 class="text-center">On-Campus Listings</h1></div>
             </div>
         </div>
         <div class = "row justify-content-center mt-2">
             <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
-                <form action="preferences.php">
-                    <label for="bedroom" style = "color: white">How many bedrooms?</label>
-                    <select id="bedrooms" name="bedrooms">
-                        <option value="1">1 Bed</option>
-                        <option value="2">2 Bed</option>
-                        <option value="3">3 Bed</option>
-                        <option value="4">4 Bed</option>
-                    </select>
-                    <input type="submit">
-                </form>
-                <form action="preferences.php">
-                    <label for="bath" style = "color: white">How many bathrooms?</label>
-                    <select id="bathrooms" name="bathrooms">
-                        <option value="1">1 bathrooms</option>
-                        <option value="2">2 bathrooms</option>
-                        <option value="3">3 bathrooms</option>
-                        <option value="4">4 bathrooms</option>
-                    </select>
-                    <input type="submit">
-                </form>
-                <form action="preferences.php">
-                    <label for="bedroom" style = "color: white" >Location</label>
-                    <select id="location" name="location">
-                        <option value="1">On Campus</option>
-                        <option value="2">Off Campus</option>
-                    </select>
-                    <input type="submit">
-                </form>
-                <form action="preferences.php">
-                    <label for="rent" style = "color: white" >Max Rent</label><br>
-                    <input type="int" id="rent" name="rent"><br><br>
-                    <input type="submit" value="Submit">
+            
+            <form method="post" action="">
+                <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
+                <input type="int" id="bedroom" name="bedroom" required>
+
+                <label for="bathroom" style = "color: white"># Bathrooms:</label>
+                <input type="int" id="bathroom" name="bathroom" required>
+
+                <label for="age" style = "color: white">Location:</label>
+                <select id="location" name="location" required>
+                    <option value="on-campus">On-Campus</option>
+                    <option value="off-campus">Off-Campus</option>
+                </select>
+
+                <label for="type" style = "color: white" >Listing Type:</label>
+                <select id="type" name="type" required>
+                    <option value="apartment">Apartment</option>
+                    <option value="townhouse">Townhouse</option>
+                    <option value="house">House</option>
+                </select>
+
+                <label for="max_rent" style = "color: white" >Max Rent:</label>
+                <input type="int" id="max_rent" name="max_rent">
+
+                <input type="submit" value="Submit">
                 </form>
 
             </div>
@@ -145,7 +138,7 @@ require_once "config.php";
                                 <div class="row justify-content-center">
                                     <div class="col-5 mr-4 align-left">
                                         <!-- Changed name to image below -->
-                                        <div class="form-control d-flex"><a href="individual-listing.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></a></div>
+                                        <a href="individual-listing.php?name=<?php echo $listing_id;?>"><div class="form-control d-flex"><img class="img-fluid" src="uploads/<?php echo($home_picture);?>"alt="home picture"></div></a>
                                     </div>
                                     <div class="col-6 ml-5">
                                         <div class = "row">

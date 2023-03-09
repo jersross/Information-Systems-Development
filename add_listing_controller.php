@@ -44,11 +44,11 @@ if(isset($_POST['submit_listing'])){
     //echo $listing_type ;
     $result1 = mysqli_query($conn, $sql1);
     if ($result1){
-        echo "result1 works";
+        //echo "result1 works";
         $select_listing = "SELECT * FROM listing WHERE id=(SELECT max(id) FROM listing) and realtorid = '$userid'";
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
-            echo "result 2 works";
+            //echo "result 2 works";
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
             $listing_url = "individual-listing.php?name=".$listing_id; 
@@ -66,7 +66,7 @@ if(isset($_POST['submit_listing'])){
             if (in_array($home_type, $extension)){
                 $move_home = move_uploaded_file($home_tmp, $home_FilePath);
                 //changing file permissions below
-                $change_permission1 = 'uploads/'.$homeimg;
+                $change_permission1 = 'uploads/'.$home_img;
                 chmod($change_permission1, 0477);
                 //echo "home image uploaded";
                 foreach($_FILES['image']['tmp_name'] as $key => $value){

@@ -37,7 +37,7 @@ require_once "config.php";
         <div class = "row justify-content-center mt-2">
             <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
             
-            <form method="post" action="preferences.php">
+            <form method="post" action="preference.php">
                 <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
 
@@ -125,7 +125,7 @@ require_once "config.php";
                         <div class="container form justify-content-center mt-4">
                             <div class="d-flex flex-row">
                                 <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
-                                <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div>
+                                <a href= "favorites.php?name=<?php echo $listing_id;?>"> <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png"></div></a>
                             </div>
                             <div class="row justify-content-center">
                                 <div class="col-5 mr-4 align-left">

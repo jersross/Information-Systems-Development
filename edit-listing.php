@@ -67,10 +67,10 @@ if ($result){
             <div class = "col-8 form">
                 <div class="heading"><h3 class="text-center">Edit your listing!</h3></div>
             </div>
-        </div>
+    </div>
         <form action = "edit_listing_controller.php" method = "POST" autocomplete = "" enctype="multipart/form-data">
             <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
-            <div class="container form justify-content-center mt-4">
+        <div class="container form justify-content-center mt-4">
             <div class = "row justify-content-center">
                 <div class="col-3 label">
                     <h4 class="listing_desc form-control text-center">Listing Name</h4>
@@ -206,7 +206,7 @@ if ($result){
                             <label for="studio">Studio</label>
                         </div>
                         <div class="col-2 radio">
-                            <input  type = "radio" name = "listing_type" id="condo" value="condo" required
+                            <input type = "radio" name = "listing_type" id="condo" value="condo" required
                             <?php
                                 if($listing_type == "condo"){
                                     echo "checked";
@@ -218,17 +218,18 @@ if ($result){
                     </div>
                 </div>
             </div>
-            <div class = "row  justify-content-center">
-                <div class="col-3 label">
-                    <h4 class="listing_desc form-control text-center">Add Home Image</h4>
-                </div>
-                <div class="col-9 form-group">
-                    <input class="form-control button" type = "file" name="home_image" value="<?php echo $home_picture;?>" required>
-                </div>
-            </div>
-            <div class = "row  justify-content-center">
+            <div class = "row justify-content-center">
                 <div class="col-9 form-group">
                     <input class="form-control button" type = "submit" name="edit_listing" Value="Edit this listing!">
+                </div>
+            </div>
+            <div class = "row justify-content-center">
+                <div class="col-4 form-group">
+                    <input class="form-control button" type = "submit" name="delete_listing" Value="Delete this listing!">
+                </div>
+                <div class ="col-1"></div>
+                <div class="col-4 form-group">
+                    <input class="form-control button" type = "submit" name="go_back" Value="Go back to the listing page">
                 </div>
             </div>
         </form>
