@@ -68,7 +68,7 @@ if(isset($_POST['submit_listing'])){
                 if ($move_home){
                     //changing file permissions below
                     $change_permission1 = 'uploads/'.$home_img;
-                    chmod($change_permission1, 0477);
+                    chmod($change_permission1, 0644);
                     //echo "home image uploaded";
                     foreach($_FILES['image']['tmp_name'] as $key => $value){
                         $imageName = basename($_FILES['image']['name'][$key]);
