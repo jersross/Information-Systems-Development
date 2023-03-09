@@ -1,4 +1,5 @@
 <?php
+require_once "config.php";
 if (isset($_POST['delete_picture'])){
     // foreach($_POST['delete_images']['tmp_name'] as $key){
     //     $image_file = $_POST['delete_images']['tmp_name'][$key]; 
