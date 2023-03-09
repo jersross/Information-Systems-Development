@@ -102,8 +102,14 @@ CREATE TABLE messages (
 CREATE TABLE listing_image (
     id int(11) NOT NULL AUTO_INCREMENT,
     listingid int(11) NOT NULL,
-    home_image varchar(255) NOT NULL DEFAULT "",
     image_file varchar(255) NOT NULL DEFAULT "",
+    PRIMARY KEY(id),
+    FOREIGN KEY (listingid) REFERENCES listing(id)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+CREATE TABLE home_image (
+    id int(11) NOT NULL AUTO_INCREMENT,
+    listingid int(11) NOT NULL,
+    image varchar(255) NOT NULL DEFAULT "",
     PRIMARY KEY(id),
     FOREIGN KEY (listingid) REFERENCES listing(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
