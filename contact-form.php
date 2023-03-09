@@ -4,6 +4,7 @@ require_once "config.php";
 require_once "login-controller.php";
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
+// const SENDER_EMAIL_ADDRESS = $user_email;
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");
@@ -93,21 +94,38 @@ if (isset($_SESSION['user_token'])){
                 </div>
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
-                        <input class="form-control button" type = "submit" name="submit_user" Value="Send Email">
+                        <input class="form-control button" type = "submit" name="submit_email" Value="Send Email">
                     </div>
                 </div>
             </div>
         </form>
-     <!--    <form method="POST" action="contact-form.php">
-            <textarea name="message"></textarea>
-            <input type="submit">
-        </form>
-        php
-            if($_POST["message"]) {
-                mail("blakeshannon11@gmail.com", "Here is the subject line",
-                $_POST["Realtor Code"]. "From: beshanno@iu.edu");
+        <?php
+        //   function send_activation_email($user_email,$user_fname)
+        //   {
+        //       // set email subject & body
+        //       $subject = 'Student wants to contact you!';
+        //       $message = <<<MESSAGE
+        //               Hi!
+        //               $user_fname
+        //               sent you a contact form!
+        //               MESSAGE;
+        //       // email header
+        //       $header = "From:" . SENDER_EMAIL_ADDRESS;
+      
+        //       generate_activation_code();
+        //       //send_activation_email('user_email', 'activation_code');
+        //       // send the email
+        //       mail($user_email, $subject, nl2br($message), $header);
+        //   }
+            if(isset($_POST['submit_email'])) {
+                $form_email = $_POST['realtor_email'];
+                $form_message = $_POST['contact_message'];
+                $subject = 'Student wants to contact you!';
+                // email header
+                $header = "From:" . SENDER_EMAIL_ADDRESS;
+              mail($user_email & $form_email, $subject, ($form_message), $header);
             }
-        ?> -->
+        ?>
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
