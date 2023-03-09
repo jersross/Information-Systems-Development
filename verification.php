@@ -107,7 +107,7 @@ else
         </div>
         <div class = "row justify-content-center mt-4">
             <div class = "col-8 form">
-                <div class= "heading"><h3 class="text-center">Finish Creating Your Realtor Profile!</h3></div>
+                <div class= "heading"><h3 class="text-center">Validate Your Realtor Profile!</h3></div>
             </div>
         </div>
 
@@ -118,20 +118,19 @@ else
                         <h4 class="listing_desc form-control text-center">Realtor Email: </h4>
                     </div>
                     <div class="col-9">
-                        <div class="form-control"><?php echo $user_email; ?></div>
-                </div>
+                        <div class="form-control"><?php echo $user_email;?></div>
+                    </div>
                 <div class="row justify-content-center">
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">Authorization Code: </h4>
                     </div>
                     <div class="col-9">
-                        <input class="form-control" type = "text" name = "realtor_secondary" placeholder = "Enter your code here" required>
+                        <input class="form-control" type = "text" name = "realtor_secondary" placeholder = "Enter verfication code here" required>
                     </div>
                 </div>
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
-                        <input class="form-control button" type = "submit" name="submit_user" Value="Verify your account now!">
-                    </div><!--value was "Finish Registration and Get Verified!" which is same as realtor prof so i changed it-->
+                        <input class="form-control button" type = "submit" name="submit_user" Value="Verify your account now!"></div><!--value was "Finish Registration and Get Verified!" which is same as realtor prof so i changed it-->
                 </div>
             </div>
         </div>
