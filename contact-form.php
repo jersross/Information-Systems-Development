@@ -2,8 +2,8 @@
 require_once "user_data.php"; /* Don't need to double check this file */
 require_once "config.php";
 require_once "login-controller.php";
-$user_fname = $_SESSION['user_fname'];
-$user_profile = $_SESSION['profile_url'];
+// $user_fname = $_SESSION['user_fname'];
+// $user_profile = $_SESSION['profile_url'];
 const SENDER_EMAIL_ADDRESS = $user_email;
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
