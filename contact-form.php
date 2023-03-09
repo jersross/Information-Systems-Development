@@ -122,8 +122,8 @@ if (isset($_SESSION['user_token'])){
                 $form_message = $_POST['contact_message'];
                 $subject = 'Student wants to contact you!';
                 // email header
-                $header = "From:" . SENDER_EMAIL_ADDRESS;
-              mail($user_email & $form_email, $subject, ($form_message), $header);
+                $header = "From:" . $user_email;
+              mail($user_email & $form_email, $subject, $form_message, $header);
             }
         ?>
     </div>
