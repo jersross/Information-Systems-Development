@@ -83,7 +83,7 @@ require_once "config.php";
                         $listing_city = $row['city'];
                         $listing_zip = $row['zip'];
                         $listing_type = $row['listingtype'];
-                        $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id';
+                        $sql_images = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
                         $img_result = mysqli_query($conn, $sql_images);
                         if (mysqli_num_rows($img_result)>0){
                             $fetch_img = mysqli_fetch_assoc($img_result);
