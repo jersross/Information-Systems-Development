@@ -39,7 +39,8 @@ $image_query = mysqli_query($conn, $sql);
                 $image = $row['image_file'];
                 $i += 1; 
                 ?>
-                    <div class = "col-sm-5 form">
+                <div class = "row-justify-content-center">
+                    <div class = "col-sm-4 form">
                         <h3><?php echo $row['image_file'];?></h4>
                         <img class = "img-fluid delete_image" src ="<?php echo 'uploads/'.$image;?>"/>
                     </div>
