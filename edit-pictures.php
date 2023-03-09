@@ -34,7 +34,7 @@ $listing_id = $_GET['name'];
             <div class = "col-5 form"><div class="heading"><h3 class="text-center">What would you like to do?</h3></div></div>
         </div>
             <form action = "edit_picture_controller.php" method="POST" autocomplete = "">
-                <div class = "row justify-content-center">
+                <div class = "row justify-content-center mt-3">
                     <div class ="col-5 form">
                         <input type="hidden" name = "listing_id" value="<?php echo $listing_id;?>">
                         <div class = "row justify-content-center mt-2">
