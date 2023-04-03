@@ -80,6 +80,7 @@ if (isset($_SESSION['user_token'])){
                         <h4 class="listing_desc form-control text-center">Realtor email: </h4>
                     </div>
                     <div class="col-9">
+                        <!-- Realtor email should autofill from the listing page -->
                         <input class="form-control" type = "email" name = "realtor_email" placeholder = "Enter realtor email" required>
                      </div>
                 </div>
@@ -88,7 +89,7 @@ if (isset($_SESSION['user_token'])){
                         <h4 class="listing_desc form-control text-center">Message: </h4>
                     </div>
                     <div class="col-9">
-                        <!-- Realtor email should autofill from the listing page -->
+                        <!-- Message should be an automated prompt -->
                         <input class="form-control" type = "text" name = "contact_message" placeholder = "Write message..." required>
                      </div>
                 </div>
