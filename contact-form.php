@@ -4,6 +4,7 @@ require_once "config.php";
 require_once "login-controller.php";
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
+$listing_id = $_GET['name'];
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");
