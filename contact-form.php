@@ -119,13 +119,13 @@ if (isset($_SESSION['user_token'])){
         //       mail($user_email, $subject, nl2br($message), $header);
         //   }
             if(isset($_POST['submit_email'])) {
-                $form_email = $user_email & $_POST['realtor_email'];
+                $form_email = $_POST['realtor_email'];
                 $form_message = $_POST['contact_message'];
                 $subject = 'Student wants to contact you!';
                 // email header
                 $header = "From:" . $user_email;
                 // email needs to send to both student and realtor
-              mail($form_email, $subject, $form_message, $header);
+              mail($form_email & $user_email, $subject, $form_message, $header);
             }
         ?>
     </div>
