@@ -230,19 +230,20 @@ if ($query2){
 // }
 
 // Need to do a statement to match activation code instead of inserting below. Code should be inserted in database upon launching verification page.
-if (isset($_POST['submit_user']))
-{
-    $user_verify = $_POST['user_verify'];
-    //generate_activation_code();
-    //send_activation_email($user_email, $activation_code);
-    //Query
-    $sql = "INSERT INTO realtor (activation_code) 
-            VALUES ('$activation_code');
-            UPDATE realtor
-            SET active = 1
-            WHERE userid=userid";
-    $result = mysqli_query($conn, $sql);
-}
+// Upon submitting the form, sql should see if activation code matches the code in the database that was updated prior, and if matched, set realtor active to 1.
+// if (isset($_POST['submit_user']))
+// {
+//     $user_verify = $_POST['user_verify'];
+//     //generate_activation_code();
+//     //send_activation_email($user_email, $activation_code);
+//     //Query
+//     $sql = "INSERT INTO realtor (activation_code) 
+//             VALUES ('$activation_code');
+//             UPDATE realtor
+//             SET active = 1
+//             WHERE userid=userid";
+//     $result = mysqli_query($conn, $sql);
+// }
 
  
 
