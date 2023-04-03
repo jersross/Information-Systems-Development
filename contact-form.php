@@ -128,7 +128,7 @@ if (isset($_SESSION['user_token'])){
                 $header = "From:" . $user_email;
                 // email needs to send to both student and realtor
               mail($form_email, $subject, $form_message, $header);
-              mail($user_email, $subject, $student_message, $header);
+              mail($user_email, $student_subject, $student_message, $header);
             }
         ?>
     </div>
