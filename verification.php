@@ -5,6 +5,7 @@ const APP_URL = 'https://cgi.luddy.indiana.edu/~team38';
 const SENDER_EMAIL_ADDRESS = 'no-reply@email.com';
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
+$user_email = $_SESSION['user_email'];
 
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
