@@ -207,14 +207,12 @@ if ($query2){
             $userid = $fetch_assoc['id'];
             echo $userid;  
             echo "Hello";  
-            flush();
-            ob_flush();
             // $main_realtor_code = $main_fetch_realtor['activation_code'];
             // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
             // SQL statement below should be update instead of insert.
-            $sql = "UPDATE realtor SET activation_code = $activation_code WHERE userid = $userid";
-            $result = mysqli_query($conn,$sql);
+            $verification_sql = "UPDATE realtor SET activation_code = $activation_code WHERE userid = $userid";
+            $verification_result = mysqli_query($conn,$verification_sql);
             
         }
     }
