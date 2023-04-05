@@ -207,6 +207,8 @@ if ($query2){
             $userid = $fetch_assoc['id'];
             echo $userid;  
             echo "Hello";  
+            flush();
+            ob_flush();
             // $main_realtor_code = $main_fetch_realtor['activation_code'];
             // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
