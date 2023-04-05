@@ -206,6 +206,7 @@ if ($query2){
             $fetch_assoc =mysqli_fetch_assoc($realtor_result2);
             $userid = $fetch_assoc['id'];
             echo $userid;  
+            echo "Hello";  
             // $main_realtor_code = $main_fetch_realtor['activation_code'];
             // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
