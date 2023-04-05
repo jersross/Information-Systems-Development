@@ -205,13 +205,13 @@ if ($query2){
         if(mysqli_num_rows($realtor_result2)>0){
             $fetch_assoc =mysqli_fetch_assoc($realtor_result2);
             $userid = $fetch_assoc['id'];
-            echo $userid;  
+            echo '$userid';  
             echo "Hello";  
             // $main_realtor_code = $main_fetch_realtor['activation_code'];
             // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
             // SQL statement below should be update instead of insert.
-            $verification_sql = "UPDATE realtor SET activation_code = '$activation_code' WHERE userid = 1";
+            $verification_sql = "UPDATE realtor SET activation_code = '$activation_code' WHERE userid = '$userid'";
             $verification_result = mysqli_query($conn,$verification_sql);
             
         }
