@@ -211,7 +211,7 @@ if ($query2){
             // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
             // SQL statement below should be update instead of insert.
-            $verification_sql = "UPDATE realtor SET activation_code = $activation_code WHERE userid = 1";
+            $verification_sql = "UPDATE realtor SET activation_code = '$activation_code' WHERE userid = 1";
             $verification_result = mysqli_query($conn,$verification_sql);
             
         }
