@@ -210,20 +210,21 @@ if ($query2){
             // $activation_code = generate_activation_code();
             send_activation_email($user_email, $activation_code);
             // SQL statement below should be update instead of insert.
-            $sql = "INSERT INTO realtor (activation_code) VALUES ('$activation_code')";
+            $sql = "UPDATE realtor SET activation_code = $activation_code WHERE userid = $userid";
             $result = mysqli_query($conn,$sql);
+            
         }
     }
 
-    // "SELECT active from realtor WHERE active=== 0";
-    // Select statement before Insert statement
-    // generate_activation_code();
-    // send_activation_email($user_email, $activation_code);
-        // $sql1 = "SELECT * FROM user WHERE email='$user_email'";
-        // $query1 = mysqli_query($conn, $sql1);
-        // $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
-        // $realtor_result = mysqli_query($conn, $SQL);
-        // if(mysqli_num_rows($realtor_result)>0){
+    // -- // "SELECT active from realtor WHERE active=== 0";
+    // -- // Select statement before Insert statement
+    // -- // generate_activation_code();
+    // -- // send_activation_email($user_email, $activation_code);
+    // --     // $sql1 = "SELECT * FROM user WHERE email='$user_email'";
+    // --     // $query1 = mysqli_query($conn, $sql1);
+    // --     // $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
+    // --     // $realtor_result = mysqli_query($conn, $SQL);
+    // --     // if(mysqli_num_rows($realtor_result)>0){
         
         
 
