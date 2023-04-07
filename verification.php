@@ -213,6 +213,8 @@ if ($query2){
             // SQL statement below should be update instead of insert.
             $verification_sql = "UPDATE realtor SET activation_code = '$activation_code' WHERE userid = '$userid'";
             $verification_result = mysqli_query($conn,$verification_sql);
+            mysqli_close($conn);
+
             
         }
     }
@@ -263,7 +265,7 @@ if ($query2){
 // }
 
  
-mysqli_close($conn);
+
 ?>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
