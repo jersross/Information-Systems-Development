@@ -223,8 +223,8 @@ if ($query2){
         if ($realtor_result3){
             $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
             $active_result = mysqli_query($conn, $active_sql);
-            echo "<script>window.location.href='home.php';</script>";
-        }
+            header('Location: home.php');
+            }
         else{
                 echo "Error";
             }       
