@@ -231,41 +231,6 @@ if ($query2){
                 echo "Error";
             }       
         }
-mysqli_close($conn);
-    // -- // "SELECT active from realtor WHERE active=== 0";
-    // -- // Select statement before Insert statement
-    // -- // generate_activation_code();
-    // -- // send_activation_email($user_email, $activation_code);
-    // --     // $sql1 = "SELECT * FROM user WHERE email='$user_email'";
-    // --     // $query1 = mysqli_query($conn, $sql1);
-    // --     // $SQL = "SELECT * FROM realtor WHERE userid = '$MAIN_userid'"; 
-    // --     // $realtor_result = mysqli_query($conn, $SQL);
-    // --     // if(mysqli_num_rows($realtor_result)>0){
-        
-        
-
-
-
-// }
-
-// Need to do a statement to match activation code instead of inserting below. Code should be inserted in database upon launching verification page.
-// Upon submitting the form, sql should see if activation code matches the code in the database that was updated prior, and if matched, set realtor active to 1.
-// if (isset($_POST['submit_user']))
-// {
-//     $user_verify = $_POST['user_verify'];
-//     //generate_activation_code();
-//     //send_activation_email($user_email, $activation_code);
-//     //Query
-//     $sql = "INSERT INTO realtor (activation_code) 
-//             VALUES ('$activation_code');
-//             UPDATE realtor
-//             SET active = 1
-//             WHERE userid=userid";
-//     $result = mysqli_query($conn, $sql);
-// }
-
- 
-
 ?>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
