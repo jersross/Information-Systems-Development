@@ -224,13 +224,14 @@ if ($query2){
         if ($realtor_result3){
             $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
             $active_result = mysqli_query($conn, $active_sql);
+
             header('Location: home.php');
             }
         else{
                 echo "Error";
             }       
         }
-
+mysqli_close($conn);
     // -- // "SELECT active from realtor WHERE active=== 0";
     // -- // Select statement before Insert statement
     // -- // generate_activation_code();
