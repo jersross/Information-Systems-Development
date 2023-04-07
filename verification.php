@@ -223,7 +223,7 @@ if ($query2){
         $sql4 = "SELECT * FROM realtor WHERE activation_code = '$activation_code'";
         $realtor_result3 = mysqli_query($conn, $sql4);
         if ($realtor_result3){
-            if ($code == $activation_code){
+            if ($code == "$activation_code"){
                 $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
                 $active_result = mysqli_query($conn, $active_sql);
                 header('Location: home.php');
