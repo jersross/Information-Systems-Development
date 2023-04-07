@@ -223,7 +223,6 @@ if ($query2){
         if ($realtor_result3){
             $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
             $active_result = mysqli_query($conn, $active_sql);
-            mysqli_close($conn);
             header('Location: home.php');
             }
         else{
@@ -264,7 +263,7 @@ if ($query2){
 // }
 
  
-
+mysqli_close($conn);
 ?>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
