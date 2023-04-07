@@ -195,7 +195,7 @@ if ($query2){
         generate_activation_code();
         //send_activation_email('user_email', 'activation_code');
         // send the email
-        mail($user_email, $subject, nl2br($message), $header);
+        mail($user_email, $subject, ($message), $header);
     }
 
 // send_activation_email($user_email,$activation_code);
