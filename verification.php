@@ -147,7 +147,7 @@ if ($query2){
                         <h4 class="listing_desc form-control text-center">Authorization Code: </h4>
                     </div>
                     <div class="col-9">
-                        <input class="form-control" type = "text" name = "realtor_secondary" placeholder = "Enter verfication code here" required>
+                        <input class="form-control" type = "text" name = "realtor_code" placeholder = "Enter verfication code here" required>
                     </div>
                 </div>
                 <div class = "row justify-content-center">
@@ -216,6 +216,18 @@ if ($query2){
             
         }
     }
+    if(isset($_POST['submit_user'])){
+        $code = $_POST['realtor_code'];
+        $sql4 = "SELECT * FROM realtor WHERE activation_code = '$code'";
+        $realtor_result3 = mysqli_query($conn, $sql4);
+        if ($realtor_result3){
+            $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
+            echo "<script>window.location.href='home.php';</script>";
+        }
+        else{
+                echo "Error";
+            }       
+        }
 
     // -- // "SELECT active from realtor WHERE active=== 0";
     // -- // Select statement before Insert statement
