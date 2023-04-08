@@ -56,15 +56,13 @@ $user_email = $_SESSION['user_email'];
         $sql4 = "SELECT * FROM realtor WHERE activation_code = '$activation_code'";
         $realtor_result3 = mysqli_query($conn, $sql4);
         if (mysqli_num_rows($realtor_result3)>0){
-            // $fetch_assoc =mysqli_fetch_assoc($realtor_result3);
-            // $userid = $fetch_assoc['id'];
-            // if ($code == "$activation_code"){
-            $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
-            $active_result = mysqli_query($conn, $active_sql);
-            header('Location: home.php');
-            }
+            if ($code == "$activation_code"){
+                $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
+                $active_result = mysqli_query($conn, $active_sql);
+                header('Location: home.php');
+                }
             }    
-        // }
+        }
     ?>
 <!DOCTYPE html>
 <html lang="en">
