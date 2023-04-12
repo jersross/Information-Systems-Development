@@ -51,8 +51,8 @@ $user_email = $_SESSION['user_email'];
             $verification_result = mysqli_query($conn,$verification_sql);            
         }
     }
-    if(isset($_POST['submit_user'])){
-        $code = $_POST['realtor_code'];
+    if(isset($_GET['submit_user'])){
+        $code = $_GET['realtor_code'];
         $sql4 = "SELECT $userid FROM realtor WHERE activation_code = '$code'";
         $realtor_result3 = mysqli_query($conn, $sql4);
         if ($realtor_result3){
@@ -102,7 +102,7 @@ $user_email = $_SESSION['user_email'];
             </div>
         </div>
 
-        <form action = "" method = "POST" autocomplete="">
+        <form action = "" method = "GET" autocomplete="">
             <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
                     <div class="col-3 label">
