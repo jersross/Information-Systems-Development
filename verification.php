@@ -53,7 +53,7 @@ $user_email = $_SESSION['user_email'];
     }
     if(isset($_POST['submit_user'])){
         $code = $_POST['realtor_code'];
-        $sql4 = "SELECT $userid FROM realtor WHERE activation_code = '$activation_code'";
+        $sql4 = "SELECT $userid FROM realtor WHERE activation_code = '$code'";
         $realtor_result3 = mysqli_query($conn, $sql4);
         if ($realtor_result3){
                 $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
