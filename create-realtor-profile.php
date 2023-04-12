@@ -128,6 +128,33 @@ if (isset($_SESSION['user_token'])){
             </div>
         </form>
         <?php
+        function generate_activation_code()
+        {
+            return bin2hex(random_bytes(16));
+        }
+        $activation_code = generate_activation_code();
+    
+    
+        function send_activation_email($user_email, $activation_code)
+        {
+            // create the activation link
+            $activation_link = APP_URL . "/verficiation.php?email=$user_email&activation_code=$activation_code";
+    
+            // set email subject & body
+            $subject = 'Please activate your account';
+            $message = <<<MESSAGE
+                    Hi! Your realtor activation code is:
+                    $activation_code
+                    Please write down or copy this code to use in activating your account.
+                    MESSAGE;
+            // email header
+            $header = "From:" . SENDER_EMAIL_ADDRESS;
+    
+            generate_activation_code();
+            //send_activation_email('user_email', 'activation_code');
+            // send the email
+            mail($user_email, $subject, ($message), $header);
+        }
         // ob_start();
         //change if statements to redirect to verification.php
             if(isset($_POST['submit_user'])){
@@ -147,6 +174,15 @@ if (isset($_SESSION['user_token'])){
                     $sql = "INSERT INTO realtor (userid, p_address, s_address, city, state, zip, phone, company) VALUES ('$userid','$r_p_address','$r_s_address','$r_city','$r_state','$r_zip','$r_phone','$r_company')";
                     $result = mysqli_query($conn, $sql);
                     if ($result){
+                        $sql3 = "SELECT * FROM user WHERE email = '$user_email'"; 
+                        $realtor_result2 = mysqli_query($conn, $sql3);
+                        if(mysqli_num_rows($realtor_result2)>0){
+                            $fetch_assoc =mysqli_fetch_assoc($realtor_result2);
+                            $userid = $fetch_assoc['id'];
+                            send_activation_email($user_email, $activation_code);
+                            $verification_sql = "UPDATE realtor SET activation_code = '$activation_code' WHERE userid = '$userid'";
+                            $verification_result = mysqli_query($conn,$verification_sql);
+                        }
                         echo "Realtor profile created, now verify your account";
                         echo "<script>window.location.href='verification.php?name=$userid';</script>";
                     }

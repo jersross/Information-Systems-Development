@@ -6,57 +6,17 @@ const SENDER_EMAIL_ADDRESS = 'no-reply@email.com';
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
 $user_email = $_SESSION['user_email'];
+$main_realtor_id = $main_fetch_realtor['userid'];
+
 ?>
 <?php
-    function generate_activation_code()
-    {
-        return bin2hex(random_bytes(16));
-    }
-    $activation_code = generate_activation_code();
 
-
-    function send_activation_email($user_email, $activation_code)
-    {
-        // create the activation link
-        $activation_link = APP_URL . "/verficiation.php?email=$user_email&activation_code=$activation_code";
-
-        // set email subject & body
-        $subject = 'Please activate your account';
-        $message = <<<MESSAGE
-                Hi! Your realtor activation code is:
-                $activation_code
-                Please write down or copy this code to use in activating your account.
-                MESSAGE;
-        // email header
-        $header = "From:" . SENDER_EMAIL_ADDRESS;
-
-        generate_activation_code();
-        //send_activation_email('user_email', 'activation_code');
-        // send the email
-        mail($user_email, $subject, ($message), $header);
-    }
-
-// send_activation_email($user_email,$activation_code);
-    if (isset($main_fetch_realtor)){
-        $sql3 = "SELECT * FROM user WHERE email = '$user_email'"; 
-        $realtor_result2 = mysqli_query($conn, $sql3);
-        if(mysqli_num_rows($realtor_result2)>0){
-            $fetch_assoc =mysqli_fetch_assoc($realtor_result2);
-            $userid = $fetch_assoc['id'];
-            // $main_realtor_code = $main_fetch_realtor['activation_code'];
-            // $activation_code = generate_activation_code();
-            send_activation_email($user_email, $activation_code);
-            // SQL statement below should be update instead of insert.
-            $verification_sql = "UPDATE realtor SET activation_code = '$activation_code' WHERE userid = '$userid'";
-            $verification_result = mysqli_query($conn,$verification_sql);            
-        }
-    }
     if(isset($_GET['submit_user'])){
         $code = $_GET['realtor_code'];
-        $sql4 = "SELECT $userid FROM realtor WHERE activation_code = '$code'";
+        $sql4 = "SELECT $main_realtor_id FROM realtor WHERE activation_code = '$code'";
         $realtor_result3 = mysqli_query($conn, $sql4);
         if ($realtor_result3){
-                $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$userid'";
+                $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$main_realtor_id'";
                 $active_result = mysqli_query($conn, $active_sql);
                 header('Location: home.php');
             }    
