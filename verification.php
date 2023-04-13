@@ -16,10 +16,17 @@ $main_realtor_id = $main_fetch_realtor['userid'];
         $sql4 = "SELECT * FROM realtor WHERE activation_code = '$code' AND userid = '$main_realtor_id'";
         $realtor_result3 = mysqli_query($conn, $sql4);
         if ($realtor_result3){
-                $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$main_realtor_id' AND activation_code = '$code'";
-                $active_result = mysqli_query($conn, $active_sql);
-                header('Location: home.php');
-            }    
+            $realtor_fetch = mysqli_fetch_assoc($realtor_result3);
+            $fetch_code = $realtor_fetch['activation_code'];
+        }    
+        if($fetch_code == $code){
+            $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$main_realtor_id' AND activation_code = '$code'";
+            $active_result = mysqli_query($conn, $active_sql);
+            header('Location: home.php');
+        }
+        else {
+            echo "<script>alert('Wrong code');</script>";
+        }
         }
     ?>
 <!DOCTYPE html>
