@@ -2,6 +2,7 @@
 require_once "user_data.php";
 require_once "config.php";
 require_once "login-controller.php";
+const SENDER_EMAIL_ADDRESS = 'BTownStudentHousing@email.com';
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");

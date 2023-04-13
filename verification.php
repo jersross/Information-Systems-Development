@@ -2,7 +2,6 @@
 require_once "user_data.php";
 require_once "config.php";
 const APP_URL = 'https://cgi.luddy.indiana.edu/~team38';
-const SENDER_EMAIL_ADDRESS = 'no-reply@email.com';
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
 $user_email = $_SESSION['user_email'];
@@ -13,7 +12,8 @@ $main_realtor_id = $main_fetch_realtor['userid'];
 
     if(isset($_GET['submit_user'])){
         $code = $_GET['realtor_code'];
-        $sql4 = "SELECT $main_realtor_id FROM realtor WHERE activation_code = '$code'";
+        // $sql4 = "SELECT '$main_realtor_id' FROM realtor WHERE activation_code = '$code'";
+        $sql4 = "SELECT * FROM realtor WHERE activation_code = '$code' AND userid = '$main_realtor_id'";
         $realtor_result3 = mysqli_query($conn, $sql4);
         if ($realtor_result3){
                 $active_sql = "UPDATE realtor SET active = 1 WHERE userid = '$main_realtor_id'";
