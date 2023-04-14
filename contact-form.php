@@ -108,7 +108,7 @@ if (isset($_SESSION['user_token'])){
             $email_query = mysqli_query($conn,$sql_realtor_email);
             if (mysqli_num_rows($email_query)>0 ){
                 while($row = mysqli_fetch_assoc($email_query)){
-                    $realtor_email = $row["email"];}
+                    $realtor_email = $row["user.email"];}
                 }         
             if(isset($_POST['submit_email'])) {
                 $form_email = $_POST['realtor_email'];
