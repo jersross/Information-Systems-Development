@@ -40,17 +40,14 @@ if(isset($_POST['credential'])){
             $_SESSION['user_type'] = $user['user_type'];
             if ($_SESSION['user_type']=="REALTOR"){
                 $_SESSION['profile_url'] = "realtor-profile.php";
-                $sql5 = "SELECT * FROM realtor WHERE userid = '$main_realtor_id'";
+                $sql5 = "SELECT active FROM realtor Where userid = '$main_realtor_id'";
                 $realtor_restriction = mysqli_query($conn, $sql5);
-                if($realtor_restriction){
-                    $restriction_fetch = mysqli_fetch_assoc($realtor_restriction);
-                    $active_fetch = $restriction_fetch['active'];
-                    if($active_fetch == 0){
-                        header("Location: verification.php");
-                    }
-                    else{
-                        header("Location: home.php");
-                    }
+                if($realtor_restriction == 0){
+                    header("Location: verification.php");
+                }
+                else{
+                    header("Location: home.php");
+                }
                 }
             }else{
                 $_SESSION['profile_url'] = "student-profile.php";
@@ -62,7 +59,6 @@ if(isset($_POST['credential'])){
         }
         //header("Location: home.php"); 
     }
-}
 //     //get data from google
 //     $google_oauth = new Google_Service_Oauth2($gClient);
 //     //$google_account_info = get(userinfo_v2_me($google_oauth));
