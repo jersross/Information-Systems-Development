@@ -43,7 +43,7 @@ if(isset($_POST['credential'])){
                 $sql5 = "SELECT active FROM realtor WHERE userid = '$main_realtor_id' AND active = 0";
                 $realtor_restriction = mysqli_query($conn, $sql5);
                 if($realtor_restriction){
-                    header("Location:verification.php");
+                    header("Location: verification.php");
                 }
                 else{
                     header("Location: home.php");
@@ -52,7 +52,6 @@ if(isset($_POST['credential'])){
                 $_SESSION['profile_url'] = "student-profile.php";
                 header("Location: home.php");
             }
-            header("Location: home.php");
         } else{
             //flow for redirecting user to create profile
             header("Location: create-profile.php");
