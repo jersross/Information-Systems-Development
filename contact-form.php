@@ -84,7 +84,7 @@ if (isset($_SESSION['user_token'])){
                     </div>
                     <div class="col-9">
                         <!-- Realtor email should autofill from the listing page -->
-                        <input class="form-control" type = "email" name = "realtor_email" placeholder = "Enter realtor email" required>
+                        <div class="form-control"><?php echo $realtor_email; ?></div>
                      </div>
                 </div>
                 <div class="row justify-content-center">
@@ -104,20 +104,12 @@ if (isset($_SESSION['user_token'])){
             </div>
         </form>
         <?php
-        //   function send_activation_email($user_email)
-        //   {
-        //       // set email subject & body
-        //       $subject = 'Student wants to contact you!';
-        //       $message = <<<MESSAGE
-        //               Hi!
-        //               $user_email
-        //               sent you a contact form!
-        //               MESSAGE;
-        //       // email header
-        //       $header = "From:" . $user_email;
-      
-        //       mail($user_email, $subject, nl2br($message), $header);
-        //   }
+            $realtor_email = "SELECT user.id, user.email, listing.realtorid FROM user INNER JOIN listing ON user.id = listing.realtorid";
+            $email_query = mysqli_query($conn,$realtor_email);
+            if (mysqli_num_rows($email_query)>0 ){
+                while($row = mysqli_fetch_assoc($email_query)){
+                    $realtor_email = $row["email"];}
+                }         
             if(isset($_POST['submit_email'])) {
                 $form_email = $_POST['realtor_email'];
                 $form_message = $_POST['contact_message'];
