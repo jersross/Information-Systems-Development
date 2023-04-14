@@ -90,7 +90,7 @@ if (isset($_SESSION['user_token'])){
                 <div class= "heading"><h3 class="text-center">Contact a Realtor!</h3></div>
             </div>
         </div>
-        <form action = "" method = "POST" autocomplete="">
+        <form action = <a href="individual-listing.php?name=<?php echo $listing_id;?>" method = "POST" autocomplete="">
             <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
                     <div class="col-3 label">
@@ -120,7 +120,7 @@ if (isset($_SESSION['user_token'])){
                 </div>
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
-                    <a href="individual-listing.php?name=<?php echo $listing_id;?>" class="form-control button" type = "submit" name="submit_email" Value="Send Email">
+                        <input class="form-control button" type = "submit" name="submit_email" Value="Send Email">
                     </div>
                 </div>
             </div>
