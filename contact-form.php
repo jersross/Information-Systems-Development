@@ -115,7 +115,7 @@ if (isset($_SESSION['user_token'])){
                     </div>
                     <div class="col-9">
                         <!-- Message should be an automated prompt -->
-                        <input class="form-control" type = "text" name = "contact_message" placeholder = "Write message..." required>
+                        <input class="form-control" type = "text" name = "contact_message" value = "Hi, I'm interested in this property.">
                      </div>
                 </div>
                 <div class = "row justify-content-center">
