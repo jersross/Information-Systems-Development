@@ -120,7 +120,7 @@ if (isset($_SESSION['user_token'])){
                 </div>
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
-                        <input class="form-control button" type = "submit" name="submit_email" Value="Send Email">
+                    <a href="individual-listing.php?name=<?php echo $listing_id;?>" class="form-control button" type = "submit" name="submit_email" Value="Send Email">
                     </div>
                 </div>
             </div>
@@ -137,7 +137,6 @@ if (isset($_SESSION['user_token'])){
                 // email needs to send to both student and realtor
               mail($realtor_email, $subject, $form_message, $header);
               mail($user_email, $student_subject, $student_message, $header);
-              header('Location: home.php');
             }
         ?>
     </div>
