@@ -26,11 +26,13 @@ require_once "config.php";
             <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
         <?php } ?>
-        <?php if (isset($_SESSION['favorites'])){
-            foreach($_SESSION['favorites'] as $item){
-                $sql = 'SELECT * FROM listing WHERE '
+        <?php 
+            if (isset($_SESSION['favorites'])){
+                $favoritesArr=array();
+                $_SESSION['favorites']=$favoritesArr;
             }
-        } 
+            array_push($_SESSION['favorites'],$listing_id);
+        ?> 
     </div>
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
