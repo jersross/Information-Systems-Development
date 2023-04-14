@@ -40,11 +40,13 @@ if(isset($_POST['credential'])){
             $_SESSION['user_type'] = $user['user_type'];
             if ($_SESSION['user_type']=="REALTOR"){
                 $_SESSION['profile_url'] = "realtor-profile.php";
-                header("Location: home.php");
                 $sql5 = "SELECT active FROM realtor WHERE userid = '$main_realtor_id' AND active = 0";
                 $realtor_restriction = mysqli_query($conn, $sql5);
                 if($realtor_restriction){
                     header("Location: verification.php");
+                }
+                else{
+                    header("Location: home.php");
                 }
             }else{
                 $_SESSION['profile_url'] = "student-profile.php";
