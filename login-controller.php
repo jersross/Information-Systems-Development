@@ -43,9 +43,11 @@ if(isset($_POST['credential'])){
                 $sql5 = "SELECT active FROM realtor WHERE userid = '$main_realtor_id' AND active = 0";
                 $realtor_restriction = mysqli_query($conn, $sql5);
                 if($realtor_restriction){
+                    $_SESSION['profile_url'] = "realtor-profile.php";
                     header("Location: verification.php");
                 }
                 else{
+                    $_SESSION['profile_url'] = "realtor-profile.php";
                     header("Location: home.php");
                 }
             }else{
