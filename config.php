@@ -65,6 +65,9 @@ if (isset($_SESSION['user_token'])){
                 // setting additional realtor variables
                 $main_realtor_active = $main_fetch_realtor['active'];
                 $main_realtor_code = $main_fetch_realtor['activation_code'];
+                if ($main_realtor_active == 0){
+                    header("Location: verification.php");
+                }
             }
         }
     }
