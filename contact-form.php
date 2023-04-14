@@ -7,6 +7,28 @@ $user_profile = $_SESSION['profile_url'];
 $listing_id = $_GET['name'];
 $sql = "SELECT * FROM listing WHERE id = '$listing_id'";
 $result = mysqli_query($conn,$sql);
+if ($result){
+    $fetch = mysqli_fetch_assoc($result);
+    $realtor_id = $fetch['realtorid'];
+    $listing_name = $fetch['listingname'];
+    $listing_price = $fetch['price'];
+    $listing_bedrooms = $fetch['bedrooms'];
+    $listing_bathrooms = $fetch['bathrooms'];
+    $listing_squareft = $fetch['squareft'];
+    $listing_description = $fetch['description'];
+    $listing_address1 = $fetch['address1'];
+    $listing_address2 = $fetch['address2'];
+    $listing_state = $fetch['state'];
+    $listing_city = $fetch['city'];
+    $listing_zip = $fetch['zip'];
+    $listing_type = $fetch['listingtype'];
+    $sql_realtor_email = "SELECT * FROM user WHERE userid = $realtor_id";
+    $email_query = mysqli_query($conn,$sql_realtor_email);
+        if($email_query){
+            $email_fetch = mysqli_fetch_assoc($email_query);
+            $realtor_email = $email_fetch['email'];
+        }
+}
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");
@@ -103,13 +125,7 @@ if (isset($_SESSION['user_token'])){
                 </div>
             </div>
         </form>
-        <?php
-            $sql_realtor_email = "SELECT user.id, user.email, listing.realtorid FROM user INNER JOIN listing ON user.id = listing.realtorid";
-            $email_query = mysqli_query($conn,$sql_realtor_email);
-            if (mysqli_num_rows($email_query)>0 ){
-                while($row = mysqli_fetch_assoc($email_query)){
-                    $realtor_email = $row["user.email"];}
-                }         
+        <?php     
             if(isset($_POST['submit_email'])) {
                 $form_email = $_POST['realtor_email'];
                 $form_message = $_POST['contact_message'];
@@ -119,7 +135,7 @@ if (isset($_SESSION['user_token'])){
                 // email header
                 $header = "From:" . $user_email;
                 // email needs to send to both student and realtor
-              mail($form_email, $subject, $form_message, $header);
+              mail($realtor_email, $subject, $form_message, $header);
               mail($user_email, $student_subject, $student_message, $header);
             }
         ?>
