@@ -104,8 +104,8 @@ if (isset($_SESSION['user_token'])){
             </div>
         </form>
         <?php
-            $realtor_email = "SELECT user.id, user.email, listing.realtorid FROM user INNER JOIN listing ON user.id = listing.realtorid";
-            $email_query = mysqli_query($conn,$realtor_email);
+            $sql_realtor_email = "SELECT user.id, user.email, listing.realtorid FROM user INNER JOIN listing ON user.id = listing.realtorid";
+            $email_query = mysqli_query($conn,$sql_realtor_email);
             if (mysqli_num_rows($email_query)>0 ){
                 while($row = mysqli_fetch_assoc($email_query)){
                     $realtor_email = $row["email"];}
