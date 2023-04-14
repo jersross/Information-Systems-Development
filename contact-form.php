@@ -22,7 +22,7 @@ if ($result){
     $listing_city = $fetch['city'];
     $listing_zip = $fetch['zip'];
     $listing_type = $fetch['listingtype'];
-    $sql_realtor_email = "SELECT * FROM user WHERE userid = $realtor_id";
+    $sql_realtor_email = "SELECT * FROM user WHERE id = $realtor_id";
     $email_query = mysqli_query($conn,$sql_realtor_email);
         if($email_query){
             $email_fetch = mysqli_fetch_assoc($email_query);
