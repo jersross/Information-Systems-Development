@@ -53,7 +53,8 @@ if(isset($_POST['credential'])){
                 $_SESSION['profile_url'] = "student-profile.php";
                 header("Location: home.php");
             }
-        } else{
+        } 
+        else{
             //flow for redirecting user to create profile
             header("Location: create-profile.php");
         }
