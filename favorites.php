@@ -34,7 +34,7 @@ require_once "config.php";
             array_push($_SESSION['favorites'],$listing_id); 
         ?> 
         <?php
-                $sql_listings = "SELECT * FROM listing WHERE id=$listing_id"; 
+                $sql_listings = "SELECT * FROM listing; 
                 $listing_query = mysqli_query($conn, $sql_listings);
                 if (mysqli_num_rows($listing_query)>0 ){
                     while($row = mysqli_fetch_assoc($listing_query)){
