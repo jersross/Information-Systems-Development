@@ -137,7 +137,7 @@ if (isset($_SESSION['user_token'])){
                 // email needs to send to both student and realtor
               mail($realtor_email, $subject, $form_message, $header);
               mail($user_email, $student_subject, $student_message, $header);
-              header("Location:<a href=individual-listing.php?name=<?php echo $listing_id;?>");
+              header("Location: individual-listing.php?name=<?php echo $listing_id;?>");
             }
         ?>
     </div>
