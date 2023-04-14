@@ -49,15 +49,17 @@ if(isset($_POST['credential'])){
                     header("Location: home.php");
                 }
                 }
-            }else{
+            else{
                 $_SESSION['profile_url'] = "student-profile.php";
                 header("Location: home.php");
+            }    
             }
-        } 
         else{
             //flow for redirecting user to create profile
             header("Location: create-profile.php");
-        }
+        }    
+        } 
+            
         //header("Location: home.php"); 
     }
 //     //get data from google
