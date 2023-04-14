@@ -40,13 +40,13 @@ if(isset($_POST['credential'])){
             $_SESSION['user_type'] = $user['user_type'];
             if ($_SESSION['user_type']=="REALTOR"){
                 $_SESSION['profile_url'] = "realtor-profile.php";
-                $sql5 = "SELECT active FROM realtor Where userid = '$main_realtor_id'";
+                $sql5 = "SELECT * FROM realtor WHERE userid = '$main_realtor_id' AND active = 0";
                 $realtor_restriction = mysqli_query($conn, $sql5);
-                if($realtor_restriction == 1){
-                    header("Location: home.php");
+                if(mysqli_num_rows($realtor_restriction)> 0){
+                    header("Location: verification.php");
                 }
                 else{
-                    header("Location: verification.php");
+                    header("Location: home.php");
                 }
                 }
             else{
@@ -59,7 +59,6 @@ if(isset($_POST['credential'])){
             header("Location: create-profile.php");
         }    
         } 
-            
         //header("Location: home.php"); 
     }
 //     //get data from google
