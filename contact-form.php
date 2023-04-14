@@ -90,7 +90,7 @@ if (isset($_SESSION['user_token'])){
                 <div class= "heading"><h3 class="text-center">Contact a Realtor!</h3></div>
             </div>
         </div>
-        <form action = <a href="individual-listing.php?name=<?php echo $listing_id;?>" method = "POST" autocomplete="">
+        <form action = "" method = "POST" autocomplete="">
             <div class="container form justify-content-center mt-4">
                 <div class="row justify-content-center">
                     <div class="col-3 label">
@@ -137,6 +137,7 @@ if (isset($_SESSION['user_token'])){
                 // email needs to send to both student and realtor
               mail($realtor_email, $subject, $form_message, $header);
               mail($user_email, $student_subject, $student_message, $header);
+              header("Location:<a href=individual-listing.php?name=<?php echo $listing_id;?>");
             }
         ?>
     </div>
