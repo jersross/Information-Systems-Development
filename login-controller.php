@@ -45,13 +45,14 @@ if(isset($_POST['credential'])){
                 if($realtor_restriction){
                     $email_fetch =  mysqli_fetch_assoc($realtor_restriction);
                     $fetch_email = $email_fetch['active'];
+                    if($fetch_email == 0){
+                        header("Location: verification.php");
+                    }
+                    else{
+                        header("Location: home.php");
+                    }
                 }
-                if($fetch_email == 0){
-                    header("Location: verification.php");
-                }
-                else{
-                    header("Location: home.php");
-                }
+                    
                 }
             else{
                 $_SESSION['profile_url'] = "student-profile.php";
