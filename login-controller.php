@@ -41,7 +41,7 @@ if(isset($_POST['credential'])){
             if ($_SESSION['user_type']=="REALTOR"){
                 $main_realtor_id = $main_fetch_realtor['userid'];
                 $_SESSION['profile_url'] = "realtor-profile.php";
-                $sql5 = "SELECT active FROM realtor WHERE userid = '$main_realtor_id'";
+                $sql5 = "SELECT active FROM realtor WHERE userid = $main_realtor_id";
                 $realtor_restriction = mysqli_query($conn, $sql5);
                 if($realtor_restriction == 0){
                     header("Location: verification.php");
