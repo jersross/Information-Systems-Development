@@ -64,6 +64,7 @@ require_once "config.php";
                         <p class="realtor_info"> <?php echo $r_state; ?> </p>
                         <p class="realtor_info"> <?php echo $r_zip; ?> </p>
                         <p class="realtor_info"> <?php echo $user_email; ?></p>
+                        <svg fill="currentColor" width="16" height="16" viewBox="0 0 16 16" id="rvt-icon-check" style="width: 32px; height: 32px;"><path d="m14.914 4-9.47 9.47L1.09 8.393 2.608 7.09l2.948 3.44L13.5 2.585 14.914 4Z"></path></svg>
                     </div>
                 </div>
                 <div class="button_container">
