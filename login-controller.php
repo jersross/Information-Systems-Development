@@ -43,14 +43,12 @@ if(isset($_POST['credential'])){
                 $_SESSION['profile_url'] = "realtor-profile.php";
                 $sql5 = "SELECT active FROM realtor WHERE userid = '$main_realtor_id'"; /* Putting quotes around this variable lets any realtor (verified or not) have access to home page. Without the quotes, it doesn't let verified realtor to home page */
                 $realtor_restriction = mysqli_query($conn, $sql5);
-                if($realtor_restriction){
-                    $active_fetch = mysqli_fetch_assoc($realtor_restriction);
-                    if($active_fetch == 0){
-                        header("Location: verification.php");
-                    }
-                    else{
-                        header("Location: home.php");
-                    }
+                $realtor_restriction = intval($realtor_restriction);
+                if($realtor_restriction == 0){
+                    header("Location: verification.php");
+                }
+                else{
+                    header("Location: home.php");
                 }
                 }
             else{
