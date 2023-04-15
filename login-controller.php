@@ -45,6 +45,7 @@ if(isset($_POST['credential'])){
                 $result = mysqli_query($conn, $sql5);
                 $row = mysqli_fetch_assoc($result);
                 $realtor_restriction = intval($row['active']);
+                var_dump($realtor_restriction == 0);
                 if($realtor_restriction == 0){
                     header("Location: verification.php");
                     exit;
