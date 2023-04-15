@@ -49,7 +49,7 @@ if(isset($_POST['credential'])){
                     header("Location: verification.php");
                     exit;
                 }
-                else{
+                elseif($realtor_restriction === 1){
                     header("Location: home.php");
                     exit;
                 }
