@@ -78,7 +78,6 @@ $main_realtor_id = $main_fetch_realtor['userid'];
                     <div class="col-9">
                         <div class="form-control"><?php echo $user_email;?></div>
                     </div>
-                <div class="row justify-content-center">
                     <div class="col-3 label">
                         <h4 class="listing_desc form-control text-center">Authorization Code: </h4>
                     </div>
@@ -91,7 +90,6 @@ $main_realtor_id = $main_fetch_realtor['userid'];
                         <input class="form-control button" type = "submit" name="submit_user" Value="Verify your account now!"></div><!--value was "Finish Registration and Get Verified!" which is same as realtor prof so i changed it-->
                 </div>
             </div>
-        </div>
         </form>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
