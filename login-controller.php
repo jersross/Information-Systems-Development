@@ -1,9 +1,6 @@
 <?php
 //require_once "user_data.php";
 //ini_set('display_errors', 1);
-ob_start();
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 require_once "config.php";
 require_once "login-controller-base.php";
 $main_realtor_id = $main_fetch_realtor['userid'];
@@ -48,7 +45,7 @@ if(isset($_POST['credential'])){
                 $result = mysqli_query($conn, $sql5);
                 $row = mysqli_fetch_assoc($result);
                 $realtor_restriction = intval($row['active']);
-                if($realtor_restriction == 1){
+                if($realtor_restriction == 0){
                     header("Location: verification.php");
                     exit;
                 }
