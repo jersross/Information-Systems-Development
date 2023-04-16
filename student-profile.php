@@ -55,7 +55,7 @@ require_once "config.php";
                     </div>
                 </div>
                 <div class="button_container">
-                    <p><a type="button" class="user_button" href="edit-profile.php"> Edit or Delete Profile </a></p>
+                    <p><a type="button" class="user_button" href="edit-profile.php"> Edit Profile </a></p>
                 </div>
             </div>
         </div>
