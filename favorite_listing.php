@@ -12,17 +12,17 @@ if ($db->connect_error) {
 }
 
 // Check if the user is logged in
-if (!isset($_SESSION['user_id'])) {
+if (!isset($_SESSION['userid'])) {
     echo "You must be logged in to add favorites.";
     exit;
 }
 
 // Get the item ID from the URL
-$item_id = $_GET['item_id'];
+$listingid = $_GET['listingid'];
 
 // Insert the favorite into the database
-$user_id = $_SESSION['user_id'];
-$sql = "INSERT INTO favorite_listings (user_id, item_id) VALUES ('$user_id', '$item_id')";
+$userid = $_SESSION['userid'];
+$sql = "INSERT INTO favorite_listings (userid, listingid) VALUES ('$userid', '$listingid')";
 $result = $db->query($sql);
 
 // Check for errors

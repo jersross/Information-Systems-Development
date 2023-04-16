@@ -61,6 +61,9 @@ require_once "config.php";
                     <option value="apartment">Apartment</option>
                     <option value="townhouse">Townhouse</option>
                     <option value="house">House</option>
+                    <option value="studio">Studio</option>
+                    <option value="condo">Condo</option>
+
                 </select>
 
                 <label for="max_rent" style = "color: white" >Max Rent:</label>
