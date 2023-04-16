@@ -32,13 +32,8 @@ require_once "config.php";
         <div class = "row justify-content-center">
             <div class="col-8 form">
                 <div class="welcome"><h1 class="text-center">Selected Listings</h1></div>
-            </div>
-            <?php
-            if(isset($_POST['submit'])) {
-                $retrived_result = $listing->filter_listing($_POST); 
-            }
-            ?>            
-            <form action ="preferences.php" method="POST" enctype="multipart/form-data">
+            </div>           
+            <form action ="" method="POST" enctype="multipart/form-data">
                 <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
 
@@ -69,7 +64,7 @@ require_once "config.php";
 
             </div>
             <?php
-                $sql_listings = "SELECT * FROM listing WHERE bedrooms=3 "; 
+                $sql_listings = "SELECT * FROM listing WHERE bedrooms=$_POST["bedroom "] AND bathrooms=$_POST["bathroom"] AND listingtype=$_POST["type"]"; 
                 $listing_query = mysqli_query($conn, $sql_listings);
                 if (mysqli_num_rows($listing_query)>0 ){
                     while($row = mysqli_fetch_assoc($listing_query)){
