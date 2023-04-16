@@ -37,7 +37,7 @@ require_once "config.php";
         </div>
         
         <div class = "row justify-content-center mt-2">
-            <div class = "row">
+            <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
             <a class="text-center" href= "preferences.php">Search Filters</h1>
             </div>
         </div>
