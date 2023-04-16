@@ -1,15 +1,6 @@
 <?php
 
 // Start a session
-session_start();
-
-// Connect to the database
-$db = new mysqli('localhost', 'username', 'password', 'database_name');
-
-// Check for errors
-if ($db->connect_error) {
-    die("Connection failed: " . $db->connect_error);
-}
 
 // Check if the user is logged in
 if (!isset($_SESSION['userid'])) {
