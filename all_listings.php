@@ -12,6 +12,7 @@ require_once "config.php";
     <link rel="stylesheet" href = "https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <title>B-Town Student Housing Home Page</title>
 </head>
+
 <body class= "body">
     <div class="navbar">
         <span class="navbar-brand mb-0 h1">B-Town Student Housing</span>
@@ -34,10 +35,14 @@ require_once "config.php";
                 <div class="welcome"><h1 class="text-center">All B-Town Listings</h1></div>
             </div>
         </div>
+        
         <div class = "row justify-content-center mt-2">
             <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
+            if(isset($_POST['submit'])) {
+                $retrived_result = $donar->search_donar($_POST);
+            }
             
-            <form method="post" action="preference.php">
+            <form action ="preference.php" method="POST" enctype="multipart/form-data">
                 <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
 
@@ -60,8 +65,8 @@ require_once "config.php";
                 <label for="max_rent" style = "color: white" >Max Rent:</label>
                 <input type="int" id="max_rent" name="max_rent">
 
-                <input type="submit" value="Submit">
-                </form>
+                <input class = "form-control-button" type="submit" value="Submit">
+            </form>
 
             </div>
         </div>

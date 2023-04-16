@@ -22,7 +22,7 @@ $item_id = $_GET['item_id'];
 
 // Insert the favorite into the database
 $user_id = $_SESSION['user_id'];
-$sql = "INSERT INTO favorites (user_id, item_id) VALUES ('$user_id', '$item_id')";
+$sql = "INSERT INTO favorite_listings (user_id, item_id) VALUES ('$user_id', '$item_id')";
 $result = $db->query($sql);
 
 // Check for errors
