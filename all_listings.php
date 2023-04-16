@@ -37,41 +37,35 @@ require_once "config.php";
         </div>
         
         <div class = "row justify-content-center mt-2">
-            <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
-            <?php
-            if(isset($_POST['submit'])) {
-                $retrived_result = $listing->filter_listing($_POST); 
-            }
-            ?>            
-            <form action ="preferences.php" method="POST" enctype="multipart/form-data">
-                <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
-                <input type="int" id="bedroom" name="bedroom" required>
+            <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">           
+                <form action ="search.php" method="POST">
+                    <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
+                    <input type="int" id="bedroom" name="bedroom" required>
 
-                <label for="bathroom" style = "color: white"># Bathrooms:</label>
-                <input type="int" id="bathroom" name="bathroom" required>
+                    <label for="bathroom" style = "color: white"># Bathrooms:</label>
+                    <input type="int" id="bathroom" name="bathroom" required>
 
-                <label for="age" style = "color: white">Location:</label>
-                <select id="location" name="location" required>
-                    <option value="on-campus">On-Campus</option>
-                    <option value="off-campus">Off-Campus</option>
-                </select>
+                    <label for="age" style = "color: white">Location:</label>
+                    <select id="location" name="location" required>
+                        <option value="on-campus">On-Campus</option>
+                        <option value="off-campus">Off-Campus</option>
+                    </select>
 
-                <label for="type" style = "color: white" >Listing Type:</label>
-                <select id="type" name="type" required>
-                    <option value="apartment">Apartment</option>
-                    <option value="townhouse">Townhouse</option>
-                    <option value="house">House</option>
-                    <option value="studio">Studio</option>
-                    <option value="condo">Condo</option>
+                    <label for="type" style = "color: white" >Listing Type:</label>
+                    <select id="type" name="type" required>
+                        <option value="apartment">Apartment</option>
+                        <option value="townhouse">Townhouse</option>
+                        <option value="house">House</option>
+                        <option value="studio">Studio</option>
+                        <option value="condo">Condo</option>
 
-                </select>
+                    </select>
 
-                <label for="max_rent" style = "color: white" >Max Rent:</label>
-                <input type="int" id="max_rent" name="max_rent">
+                    <label for="max_rent" style = "color: white" >Max Rent:</label>
+                    <input type="int" id="max_rent" name="max_rent">
 
-                <input class = "form-control-button" type="submit" value="Submit">
-            </form>
-
+                    <input class = "form-control-button" type="submit" value="Submit">
+                </form>
             </div>
         </div>
             <!-- <div class="container form justify-content-center">
