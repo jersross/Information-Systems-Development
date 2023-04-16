@@ -38,10 +38,11 @@ require_once "config.php";
         
         <div class = "row justify-content-center mt-2">
             <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">
+            <?php
             if(isset($_POST['submit'])) {
-                $retrived_result = $donar->search_donar($_POST);
+                $retrived_result = $listing->filter_listing($_POST); 
             }
-            
+            ?>            
             <form action ="preference.php" method="POST" enctype="multipart/form-data">
                 <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
