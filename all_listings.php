@@ -43,7 +43,7 @@ require_once "config.php";
                 $retrived_result = $listing->filter_listing($_POST); 
             }
             ?>            
-            <form action ="preference.php" method="POST" enctype="multipart/form-data">
+            <form action ="preferences.php" method="POST" enctype="multipart/form-data">
                 <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
                 <input type="int" id="bedroom" name="bedroom" required>
 
