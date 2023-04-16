@@ -2,12 +2,6 @@
 
 // Start a session
 
-// Check if the user is logged in
-if (!isset($_SESSION['userid'])) {
-    echo "You must be logged in to add favorites.";
-    exit;
-}
-
 // Get the item ID from the URL
 $listingid = $_GET['listingid'];
 
