@@ -28,6 +28,13 @@ $main_realtor_id = $main_fetch_realtor['userid'];
             echo "<script>alert('Wrong code');</script>";
         }
         }
+    if(isset($_GET['resubmit_user'])){
+        $fetch_assoc =mysqli_fetch_assoc($realtor_result2);
+        $userid = $fetch_assoc['id'];
+        send_activation_email($user_email, $activation_code);
+        $verification_sql = "UPDATE realtor SET activation_code = '$activation_code' WHERE userid = '$userid'";
+        $verification_result = mysqli_query($conn,$verification_sql);
+    }
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -88,6 +95,7 @@ $main_realtor_id = $main_fetch_realtor['userid'];
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
                         <input class="form-control button" type = "submit" name="submit_user" Value="Verify your account now!"></div><!--value was "Finish Registration and Get Verified!" which is same as realtor prof so i changed it-->
+                        <input class="form-control button" type = "submit" name="resubmit_user" Value="Reset Your Code!"></div>
                 </div>
             </div>
         </form>
