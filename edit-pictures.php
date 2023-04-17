@@ -65,7 +65,7 @@ $listing_id = $_GET['name'];
 
 <?php 
 if (isset($_POST['delete_pictures'])){
-    $listing_id = $_POSt['listing_id'];
+    $listing_id = $_POST['listing_id'];
     $sql = "SELECT * from listing_image WHERE listingid='$listing_id'";
     $image_query = mysqli_query($conn, $sql);
 }

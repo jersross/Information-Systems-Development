@@ -38,7 +38,7 @@ require_once "config.php";
         
         <div class = "row justify-content-center mt-2">
             <div class = "col-sm-8 col-md-8 col-lg-9 form mx-2">           
-                <form action ="preferences.php" method="POST">
+                <form action ="" method="POST">
                     <label for="bedrooms" style = "color: white" ># Bedrooms:</label>
                     <input type="int" id="bedroom" name="bedroom" required>
 
@@ -99,6 +99,7 @@ require_once "config.php";
                 </div>
             </div> -->
             <?php
+                    
                 $sql_listings = "SELECT * FROM listing"; 
                 $listing_query = mysqli_query($conn, $sql_listings);
                 if (mysqli_num_rows($listing_query)>0 ){
