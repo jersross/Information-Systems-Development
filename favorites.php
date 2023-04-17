@@ -26,6 +26,7 @@ require_once "config.php";
             <a class = "btn active" href= "favorites.php">Favorites </a>
             <a class = "btn btn" href = "<?php echo $profile_url; ?>" >Profile</a>
             <a class = "btn btn" href = "logout-user.php">Logout </a> 
+        </div>
         <?php } ?>
         <?php
                 $sql_listings = "SELECT * FROM listing"; 
