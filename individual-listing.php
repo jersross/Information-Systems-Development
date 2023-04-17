@@ -83,7 +83,7 @@ if ($result){
                     <h4 class = "text-center">Type: <?php echo $listing_type ;?></h4>
                 </div>
                 <div class = "row form-control ml-0">
-                    <p class = "text-center"><?php echo $listing_description ;?></p>
+                    <p class = "description text-center"><?php echo $listing_description ;?></p>
                 </div>
                 <div class = "row form-control ml-0">
                     <h4 class = "text-center"><?php echo $listing_address1.' '.$listing_city.', '.$listing_state.', '.$listing_zip ;?></h4>
