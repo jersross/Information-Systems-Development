@@ -143,7 +143,7 @@ if (isset($_POST['edit_home'])){
                                 <h4 class="listing_desc form-control text-center">Change Home Image</h4>
                             </div>
                             <div class="col-9 form-group">
-                                <input class="form-control button" type = "file" name="home_image" required>
+                                <input class="form-control button" type = "file" name="home_image">
                             </div>
                         </div>
                         <div class = "row  justify-content-center">
@@ -239,7 +239,7 @@ if (isset($_POST['add_pictures'])){
                                 <h4 class="listing_desc form-control text-center">Add Images</h4>
                             </div>
                             <div class="col-9 form-group">
-                                <input class="form-control button" type = "file" multiple name="image[]" required>
+                                <input class="form-control button" type = "file" multiple name="image[]">
                             </div>
                         </div>
                         <div class = "row  justify-content-center">
