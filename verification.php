@@ -95,8 +95,10 @@ $main_realtor_id = $main_fetch_realtor['userid'];
                 <div class = "row justify-content-center">
                     <div class="col-9 form-group">
                         <input class="form-control button" type = "submit" name="submit_user" Value="Verify your account now!"></div><!--value was "Finish Registration and Get Verified!" which is same as realtor prof so i changed it-->
-                        <input class="form-control button" type = "submit" name="resubmit_user" Value="Reset Your Code!"></div>
                 </div>
+                <div class = "row justify-content-center">
+                    <div class="col-9 form-group">
+                        <input class="form-control button" type = "submit" name="resubmit_user" Value="Reset Your Code!"></div>
             </div>
         </form>
 
