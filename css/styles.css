@@ -327,6 +327,7 @@ pre {
     white-space: -pre-wrap;
     white-space: -o-pre-wrap;
     word-wrap: break-word;
+    font-size: 16px;
 }
 .container-fluid.mt-5 .row.justify-content-center .col-6.form.mx-4 .img.img-fluid {
     width: 100%;
@@ -356,8 +357,5 @@ img.img-fluid {
     min-height: 100%;
 }
 .p.pre.description {
-    font-size: 16px;
-}
-pre {
     font-size: 16px;
 }
