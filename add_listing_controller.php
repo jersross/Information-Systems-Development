@@ -48,7 +48,7 @@ if(isset($_POST['submit_listing'])){
         $select_listing = "SELECT * FROM listing WHERE id=(SELECT max(id) FROM listing) and realtorid = '$userid'";
         $result2 = mysqli_query($conn, $select_listing); 
         if(mysqli_num_rows($result2)){
-            //echo "result 2 works";
+            echo "result 2 works";
             $fetch_listingid = mysqli_fetch_assoc($result2);
             $listing_id = $fetch_listingid['id'];
             $listing_url = "individual-listing.php?name=".$listing_id; 
@@ -59,7 +59,6 @@ if(isset($_POST['submit_listing'])){
             //allowed  picture types
             $extension = array('jpeg','jpg','png','pdf');
             //setting home image
-            
             $home_img = basename($_FILES['home_image']['name']); 
             $home_tmp = $_FILES['home_image']['tmp_name'];
             $home_FilePath = $uploadFolder.$home_img;
