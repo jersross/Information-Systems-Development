@@ -40,7 +40,7 @@ require_once "config.php";
                     $bathroom = $_POST['bathroom'];
                     $location = $_POST['location'];
                     $type = $_POST['type'];
-                    $rent= $_POST['max_rent']
+                    $rent= $_POST['max_rent'];
                     
                     $search_query = "SELECT * FROM listing WHERE bedrooms LIKE '%$bedroom%' AND bathrooms LIKE '%$bathroom%' AND listingtype LIKE '%$type%' AND  price <= '%$rent%' ";
                     
