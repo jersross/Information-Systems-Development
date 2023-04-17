@@ -82,7 +82,7 @@ if(isset($_POST['submit_listing'])){
                             $sql = "INSERT INTO listing_image (listingid, home_image, image_file) VALUES ('$listing_id','$home_img','$imageName')";
                             //changing permisions after database insert
                             $change_permission = 'uploads/'.$imageName;
-                            chmod($change_permission, 0755);
+                            chmod($change_permission, 755);
                             echo "chmod works ";
                             $query = mysqli_query($conn, $sql);
                             if ($query){
