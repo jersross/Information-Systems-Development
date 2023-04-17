@@ -130,7 +130,7 @@ require_once "config.php";
                             <div class="d-flex flex-row">
                                 <div class="col-11 p-2 form-control ml-0"><div class="align-middle"><h1 class="text-center"><?php echo $listing_name;?></h1></div></div>
                                 <!--<td><a href="favorite_listing.php"><img src="images/favorite.png" width="70" height="70"></a></td>-->
-                                <a href= "favorites.php?name=<?php echo $listing_id;?>"> <div class="col-1 p-2 form-control ml-1"><img class="img-fluid" src="images/favorite.png" width="70" height="70"></div></a> 
+                                <div class="col-1 p-2 form-control ml-1"><a href= "favorites.php?name=<?php echo $listing_id;?>"><img class="img-fluid" src="images/favorite.png" width="70" height="70"></div></a> 
                                 
                             </div>
                             <div class="row justify-content-center">
