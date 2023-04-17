@@ -23,10 +23,10 @@ if ($result){
     $listing_zip = $fetch['zip'];
     $listing_type = $fetch['listingtype'];
     $sql_img = "SELECT * FROM listing_image WHERE listingid = '$listing_id'";
-    $img_result = mysqli_query($conn,$sql_img); 
+    $img_result = mysqli_query($conn, $sql_img); 
     if (mysqli_num_rows($img_result)>0){
         $fetch_img = mysqli_fetch_assoc($img_result);
-        $home_picture = $fetch_img['home_image']; 
+        $home_picture = $fetch_img["home_image"]; 
     }
 }
 //echo $realtor_id;  
@@ -67,7 +67,7 @@ if ($result){
         </div>
         <div class="row justify-content-center mt-4">
             <div class="col-6 form mx-4">
-                <div class="form-control"><img class="img-fluid" src = "uploads/<?php echo ($home_picture);?>"></div>
+                <div class="form-control"><img class="img-fluid" src ="uploads/<?php echo($home_picture);?>" alt="home picture"></div>
             </div>
             <div class ="col-5 form mx-3">
                 <div class = "row form-control ml-0">
