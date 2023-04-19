@@ -3,7 +3,7 @@
 //ini_set('display_errors', 1);
 require_once "config.php";
 require_once "login-controller-base.php";
-$main_realtor_id = $main_fetch_realtor['userid'];
+//$main_realtor_id = $main_fetch_realtor['userid'];
 //new stuff
 if (!$oauth_credentials = getOAuthCredentialsFile()){
     echo "missing Oauth2 credentials file";
@@ -42,13 +42,13 @@ if(isset($_POST['credential'])){
                 $main_realtor_id = $main_fetch_realtor['userid'];
                 $_SESSION['profile_url'] = "realtor-profile.php";
                 //$sql5 = "SELECT active FROM realtor WHERE userid = '$main_realtor_id'"; /* Putting quotes around this variable lets any realtor (verified or not) have access to home page. Without the quotes, it doesn't let verified realtor to home page */
-                $sql5 = "SELECT * FROM realtor WHERE userid = '$main_realtor_id'";
-                $result = mysqli_query($conn, $sql5);
-                $row = mysqli_fetch_assoc($result);
-                $realtor_restriction = intval($row['active']);
+                //$sql5 = "SELECT * FROM realtor WHERE userid = '$main_realtor_id'";
+                //$result = mysqli_query($conn, $sql5);
+                //$row = mysqli_fetch_assoc($result);
+                //$realtor_restriction = intval($row['active']);
                 //$realtor_restriction = $row['active'];
                 //var_dump($realtor_restriction == 0);
-                if($realtor_restriction == 0){
+                if($main_realtor_active === 0){
                     header("Location: verification.php");
                     exit;
                 }
