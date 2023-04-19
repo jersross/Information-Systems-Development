@@ -2,6 +2,7 @@
 require_once "user_data.php"; /* Don't need to double check this file */
 require_once "config.php";
 require_once "login-controller.php";
+require_once "login_check.php";
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
 //    header("login-user.php");

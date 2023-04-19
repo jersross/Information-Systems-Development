@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
 require_once "config.php";
+require_once "login_check.php";
 
 $sql="SELECT * FROM user WHERE email = '$user_email'";
             $result=mysqli_query($conn,$sql);

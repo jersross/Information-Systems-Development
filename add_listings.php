@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
 require_once "config.php"; 
+require_once "login_check.php";
 ini_set('display_errors', 1);
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];

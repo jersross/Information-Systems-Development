@@ -2,6 +2,7 @@
 require_once "user_data.php"; /* Don't need to double check this file */
 require_once "config.php";
 require_once "login-controller.php";
+require_once "login_check.php";
 $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
 $listing_id = $_GET['name'];

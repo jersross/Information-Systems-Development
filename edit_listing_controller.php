@@ -2,6 +2,7 @@
 ini_set('display_errors', 1);
 require_once 'user_data.php';
 require_once "config.php";
+require_once "login_check.php";
 //require_once "edit-listing.php";
 if(isset($_POST['edit_listing'])){
     //first pull user from db

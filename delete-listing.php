@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
 require_once "config.php";
+require_once "login_check.php";
 $listing_id = $_GET['name'];
 $sql = "SELECT * FROM listing WHERE id = '$listing_id'";
 $result = mysqli_query($conn, $sql);

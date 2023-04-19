@@ -2,6 +2,7 @@
 require_once "user_data.php";
 require_once "config.php";
 require_once "login-controller.php";
+require_once "login_check.php";
 const SENDER_EMAIL_ADDRESS = 'BTownStudentHousing@email.com';
 //ini_set('display_errors', 1);
 //if(!isset($_SESSION['user_token'])){
@@ -16,14 +17,6 @@ if (isset($_SESSION['user_token'])){
     $user_verify = $_SESSION['user_verify'];
     $user_picture = $_SESSION['user_picture'];
     $user_oauth = $_SESSION['user_token'];
-}else{
-    $user_full_name = 'full name';
-    $user_fname = 'first name';
-    $user_lname = 'last name';
-    $user_email = 'email ';
-    $user_verify = '';
-    $user_picture = '';
-    $user_oauth = '';
 }
 ?>
 <!DOCTYPE html>

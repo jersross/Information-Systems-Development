@@ -1,6 +1,7 @@
 <?php
 require_once "user_data.php";
-require_once "config.php"; 
+require_once "config.php";
+require_once "login_check.php"; 
 //ini_set('display_errors', 1);
 //$listing_id = $_GET['name'];
 if (isset($_POST['delete_pictures'])){
