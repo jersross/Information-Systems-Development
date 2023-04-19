@@ -45,8 +45,8 @@ if(isset($_POST['credential'])){
                 $sql5 = "SELECT * FROM realtor WHERE userid = '$main_realtor_id'";
                 $result = mysqli_query($conn, $sql5);
                 $row = mysqli_fetch_assoc($result);
-                //$realtor_restriction = intval($row['active']);
-                $realtor_restriction = $row['active'];
+                $realtor_restriction = intval($row['active']);
+                //$realtor_restriction = $row['active'];
                 //var_dump($realtor_restriction == 0);
                 if($realtor_restriction == 0){
                     header("Location: verification.php");

@@ -55,6 +55,7 @@ $main_realtor_id = $main_fetch_realtor['userid'];
         <?php } ?>
     </div>
     <div class = "container-fluid mt-5">
+        <?php echo $code ; ?>
         <div class = "row justify-content-right">
             <div class="col-2 form">
                 <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
