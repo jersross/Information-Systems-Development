@@ -48,7 +48,7 @@ if(isset($_POST['credential'])){
                 //$realtor_restriction = intval($row['active']);
                 //$realtor_restriction = $row['active'];
                 //var_dump($realtor_restriction == 0);
-                if($main_realtor_active == '1'){
+                if($main_realtor_active == 1){
                     //header("Location: verification.php");
                     header("Location: home.php");
                 }
