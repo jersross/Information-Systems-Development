@@ -64,6 +64,7 @@ if (isset($_SESSION['user_token'])){
                 $main_realtor_company = $main_fetch_realtor['company'];
                 // setting additional realtor variables
                 $main_realtor_active = $main_fetch_realtor['active'];
+                $_SESSION['active_code'] = $main_realtor_active;
                 $main_realtor_code = $main_fetch_realtor['activation_code'];
             }
         }
