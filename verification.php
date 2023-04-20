@@ -48,7 +48,7 @@ $main_realtor_id = $main_fetch_realtor['userid'];
         <a class = "btn btn" href= "map.php">Map</a> -->
         <a class = "btn active" href= "verification.php">Realtor Verification</a>
         <?php 
-            if (!isset($_SESSION['user_token'])){
+            if(!isset($_SESSION['user_token'])){
         ?>
             <a class = "btn btn" href = "login-user.php">Sign-in</a>
         <?php } else { ?>
@@ -56,7 +56,6 @@ $main_realtor_id = $main_fetch_realtor['userid'];
         <?php } ?>
     </div>
     <div class = "container-fluid mt-5">
-        <?php echo $code ; ?>
         <div class = "row justify-content-right">
             <div class="col-2 form">
                 <div class="form-control"><img src ='<?php echo $user_picture; ?>' alt = "profile image"></div>
