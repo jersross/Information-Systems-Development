@@ -52,8 +52,7 @@ if(isset($_POST['credential'])){
                 if($main_realtor_active1 === 1){
                     //header("Location: verification.php");
                     header("Location: home.php");
-                }
-                else{
+                } else{
                     //header("Location: home.php");
                     header("Location: verification.php");
                 }
