@@ -7,8 +7,8 @@ $user_fname = $_SESSION['user_fname'];
 $user_profile = $_SESSION['profile_url'];
 $user_email = $_SESSION['user_email'];
 $main_realtor_id = $main_fetch_realtor['userid'];
-$main_realtor_active = intval($main_realtor_active);
-echo gettype($main_realtor_active);
+//$main_realtor_active = intval($main_realtor_active);
+//echo gettype($main_realtor_active);
 ?>
 <?php
 
